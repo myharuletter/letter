@@ -1258,13 +1258,15 @@ function today(){
 let ac,on=0,src=null,want=0;const tape=new Map();
 const load=i=>{if(!tape.has(i)){if(tape.size>1)tape.delete(tape.keys().next().value);tape.set(i,fetch("m"+i+".mp3").then(q=>{if(!q.ok)throw Error(q.status);return q.arrayBuffer()}).then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))).catch(e=>{tape.delete(i);throw e}))}return tape.get(i)};
 function stop(){want++;on=0;if(!src)return;const{b,g}=src,t=ac.currentTime;src=null;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,.25);try{b.stop(t+1.8)}catch(e){}}
-function music(i){stop();const C=window.AudioContext||window.webkitAudioContext;if(!MU[i]||!C)return;ac=ac||new C({latencyHint:"playback"});ac.resume();on=i;const me=++want;
- load(i).then(d=>{if(me!==want)return;const b=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime+.05;b.buffer=d;b.loop=true;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.25);b.connect(g).connect(ac.destination);b.start(t);src={b,g}})
+/* flow: 매일 편지는 곡이 끝나면 다음 곡으로, 받은 편지는 고른 곡을 반복 */
+function music(i,flow){stop();const C=window.AudioContext||window.webkitAudioContext;if(!MU[i]||!C)return;ac=ac||new C({latencyHint:"playback"});ac.resume();on=i;const me=++want;
+ load(i).then(d=>{if(me!==want)return;const b=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime+.05;b.buffer=d;b.loop=!flow;if(flow)b.onended=()=>{if(me===want)skip()};g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.25);b.connect(g).connect(ac.destination);b.start(t);src={b,g}})
  .catch(()=>{if(me!==want)return;on=0;if(view==="today")today();toast(_("음악을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.","The music could not load. Please check your connection."))})}
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&on){stop();if(view==="today")today()}});
 const daily=()=>MU[st.tune]?st.tune:1;
-$("play").onclick=()=>{on?stop():music(LT(cur)?.m||daily());today()};
-$("next").onclick=()=>{st.tune=daily()%(MU.length-1)+1;save();music(st.tune);today()};
+$("play").onclick=()=>{const m=LT(cur)?.m;if(on)stop();else m?music(m):music(daily(),true);today()};
+const skip=()=>{st.tune=daily()%(MU.length-1)+1;save();music(st.tune,true);today()};
+$("next").onclick=skip;
 /* 편지 쓰기 */
 let trying=0,pick=0,occg=-1;const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const letter=()=>{const d=st.draft;return{...d,l:EN,to:d.to.trim(),from:d.from.trim(),msg:d.msg.trim(),m:HOME?d.m:0,d:HOME&&d.d>num(new Date())?d.d:0}};
