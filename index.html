@@ -3,11 +3,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>하루 한 통</title>
 <meta name="description" content="봉투를 눌러 열어 보세요.">
+<meta property="og:url" content="https://burntpizzaking.github.io/letter/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="하루 한 통">
 <meta property="og:title" content="말씀 편지가 도착했어요">
 <meta property="og:description" content="봉투를 눌러 열어 보세요.">
-<meta property="og:image" content="thumb.png">
+<meta property="og:image" content="https://burntpizzaking.github.io/letter/thumb.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="robots" content="noindex">
 <link rel="icon" href="thumb.png">
@@ -80,7 +81,7 @@ nav button[aria-current=page]{background:none;color:var(--gold)}#toast{bottom:96
 #reply label{font:700 17px "Gowun Batang",serif}
 #note{display:block;width:100%;min-height:96px;margin-top:8px;padding:0;border:0;background:repeating-linear-gradient(#0000 0 31px,#d9cfd4 31px 32px);background-attachment:local;font:400 16px/32px "Gowun Batang",serif;resize:vertical;color-scheme:light}
 #note::placeholder{color:#7b6d77}
-#tune{margin:18px 0 0}#answer,#back{min-height:50px;padding:0 28px;font-size:17px}
+#tune{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:440px}#song{flex-basis:100%;text-align:center;font-size:15px;text-shadow:0 1px 8px #000b}#answer,#back{min-height:50px;padding:0 28px;font-size:17px}
 #saved{font-size:14px;color:#6a5a66;display:block;min-height:22px}
 </style>
 <section id="today" aria-live="off">
@@ -94,7 +95,7 @@ nav button[aria-current=page]{background:none;color:var(--gold)}#toast{bottom:96
 <svg id="seal" viewBox="0 0 74 74" aria-hidden="true"><path d="M37 3c9-3 13 5 20 7s13 7 12 16 4 14-1 22-7 15-16 17-13 7-22 4-17-2-21-11S1 44 4 35 5 18 13 13 28 6 37 3Z" fill="var(--gold)"/><circle cx="37" cy="37" r="23" fill="none" stroke="#b98532" stroke-width="2"/><g id="sym"></g></svg>
 <span id="to"></span>
 </button></div>
-<p id="tune" hidden><button id="play" class="pill"></button></p>
+<div id="tune" hidden><button id="play" class="pill"></button><button id="next" class="pill">다른 곡</button><span id="song"></span></div>
 <div id="after" hidden>
 <div id="acts"><button id="keep" aria-pressed="false">간직하기</button><button id="share">편지로 보내기</button><button id="fold">편지 접기</button></div><button class="pill" id="answer" hidden>답장 편지 쓰기</button><button class="pill" id="back" hidden>편지 계속 쓰기</button>
 <div id="reply"><label for="note">나의 묵상과 기도</label><textarea id="note" placeholder="이 말씀을 읽고 떠오른 생각이나 기도를 적어 보세요."></textarea><span id="saved" role="status"></span></div>
@@ -110,14 +111,14 @@ nav button[aria-current=page]{background:none;color:var(--gold)}#toast{bottom:96
 .slip p{margin:0;font:400 var(--fs,18px)/1.8 "Gowun Batang",serif}
 .slip cite{display:block;font:400 15px "Gowun Batang",serif;color:#6a5a66;margin:10px 0 6px}
 .slip button{padding:0 14px 0 0;color:var(--env);font-weight:700}
-#groups{gap:4px 18px;margin-bottom:12px}#groups button{border:0;border-radius:0;padding:0 2px;border-bottom:3px solid #0000;font-size:17px}#groups button[aria-pressed=true]{background:none;color:var(--gold);border-color:var(--gold)}
+.line{gap:4px 18px;margin-bottom:12px}.line button{border:0!important;border-radius:0;padding:0 2px;border-bottom:3px solid #0000!important;font-size:17px}.line button[aria-pressed=true]{background:none;color:var(--gold)!important;border-color:var(--gold)!important}
 #care{background:var(--gold);color:var(--ink);border-radius:8px;padding:16px 20px;margin-bottom:18px}
 #care p{margin:0}#care a{color:inherit;font-weight:700}
 #found{font-size:15px;color:#d8dcec;margin:0 0 12px}
 </style>
 <section id="find" class="wide" hidden><h2>지금 마음이 어떠세요?</h2>
 <form id="qf" role="search"><input id="q" type="search" autocomplete="off" aria-label="마음이나 낱말로 말씀 찾기" placeholder="예: 요즘 너무 불안해요"></form>
-<div class="tabs" id="groups"></div><div class="tabs" id="topics"></div>
+<div class="tabs line" id="groups"></div><div class="tabs" id="topics"></div>
 <div id="care" hidden><p id="careText"></p></div>
 <p id="found" role="status"></p><div id="res"></div></section>
 
@@ -140,7 +141,7 @@ nav button[aria-current=page]{background:none;color:var(--gold)}#toast{bottom:96
 <style>
 #write form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:36px;align-items:start}
 .step{border:0;margin:0 0 28px;padding:0}.step legend,.step>label{font:700 19px/1.4 "Gowun Batang",serif;padding:0;margin-bottom:10px;display:block}
-.step .tabs{margin:0}
+.step .tabs{margin:0}.step .line{margin-bottom:12px}.line button[aria-pressed=true]{background:none!important}
 .names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #write input,#wmsg{width:100%;border:0;border-radius:8px;background:#fff;color:var(--ink);color-scheme:light;padding:0 14px;min-height:50px;font-size:17px}
 #wmsg{padding:12px 14px;min-height:110px;resize:vertical;display:block}
@@ -162,11 +163,11 @@ nav button[aria-current=page]{background:none;color:var(--gold)}#toast{bottom:96
 </style>
 <section id="write" class="wide" hidden><h2>말씀 편지 쓰기</h2>
 <form id="wf"><div>
-<fieldset class="step"><legend>어떤 마음을 보내나요?</legend><div class="tabs" id="occ"></div></fieldset>
+<fieldset class="step"><legend>어떤 마음을 보내나요?</legend><div class="tabs line" id="occg"></div><div class="tabs" id="occ"></div></fieldset>
 <div class="step names"><label for="wto">받는 사람<input id="wto" maxlength="12" autocomplete="off" placeholder="지은"></label><label for="wfrom">보내는 사람<input id="wfrom" maxlength="12" autocomplete="off" placeholder="엄마"></label></div>
 <div class="step"><label for="wmsg">전하고 싶은 말</label><textarea id="wmsg" maxlength="150"></textarea><p class="small" id="wcount"></p></div>
 <fieldset class="step"><legend>함께 보낼 말씀</legend><div id="picks"></div><div class="two"><button type="button" id="other">다른 추천 보기</button><button type="button" id="more">말씀 찾기에서 고르기</button></div></fieldset>
-<fieldset class="step" id="tuneStep"><legend>편지에 담을 음악</legend><div class="tabs" id="tunes"></div></fieldset>
+<fieldset class="step" id="tuneStep"><legend>편지에 담을 음악</legend><div class="tabs" id="tunes"></div><p class="small" style="margin:14px 0 8px">잔잔한 클래식</p><div class="tabs" id="tunes2"></div></fieldset>
 <fieldset class="step" id="dateStep"><legend>언제 열 수 있게 할까요?</legend><div class="tabs" id="whenopen"></div><input type="date" id="wdate" aria-label="열 수 있는 날" hidden></fieldset>
 </div><div id="prev"><div class="sheet"><p id="pto"></p><p id="pmsg"></p><p class="v" id="pv"></p><cite id="pr"></cite><p class="f" id="pf"></p></div>
 <svg viewBox="0 0 100 40" preserveAspectRatio="none" style="height:150px" aria-hidden="true"><path d="M0 0 36 20H64L100 0V40H0Z" fill="var(--env)"/><path d="M0 40 36 20H64L100 40Z" fill="var(--envl)"/></svg>
@@ -692,15 +693,46 @@ const OC=[["위로하고 싶어요","sea",["#24568a","#17406b","#3a70a8"],HEART,
 ["잘 다녀와요","sea",["#b5542a", "#8f3d1b", "#cc6b3d"],STAR,"어디에 있든 평안하길 기도할게.",["창세기 28:15", "시편 139:9-10", "시편 121:7-8", "출애굽기 33:14", "시편 91:11", "신명기 28:6"]],
 ["메리 크리스마스","winter",["#a8283a", "#87192b", "#bf3d4e"],STAR,"따뜻하고 기쁜 성탄 보내요.",["누가복음 2:10-11", "이사야 9:6", "누가복음 2:14", "마태복음 1:23", "요한복음 1:14", "요한복음 3:16"]],
 ["부활을 축하해요","field",["#8f6216", "#6f4a0d", "#a87626"],CROSS,"다시 사신 주님 안에서 기뻐해요.",["마태복음 28:6", "요한복음 11:25", "고린도전서 15:20", "베드로전서 1:3", "고린도전서 15:57", "고린도후서 5:17"]]].map(([n,k,e,y,m,l])=>({n,k,e,y,m,l:l.map(at)}));
+/* 상대방의 상황. 말씀은 찾기의 같은 상황에서 가져옵니다. */
+const OF=OC.length;OC.push(...[["우울할 때", "sea", ["#24568a", "#17406b", "#3a70a8"],HEART,"괜찮은 척하지 않아도 돼. 곁에 있을게."],
+["불안하고 걱정될 때", "sea", ["#256069", "#17474f", "#357a84"],LEAF,"마음이 조금이라도 놓이길 바라며 보내."],
+["두려울 때", "winter", ["#3f4a8c", "#2d366d", "#5863a8"],STAR,"무서워도 혼자가 아니야. 함께 기도할게."],
+["기도가 필요할 때", "sea", ["#7a3a78", "#5e2a5d", "#96539a"],CROSS,"나도 같이 기도하고 있어."],
+["도움이 필요할 때", "field", ["#b5542a", "#8f3d1b", "#cc6b3d"],CROSS,"혼자 다 짊어지지 말고 언제든 말해 줘."],
+["외로울 때", "winter", ["#a83a56", "#862740", "#c4546f"],HEART,"멀리 있어도 늘 네 생각을 해."],
+["지쳤을 때", "field", ["#256069", "#17474f", "#357a84"],LEAF,"오늘은 조금 쉬어도 괜찮아. 정말 수고했어."],
+["잠이 오지 않을 때", "winter", ["#3f4a8c", "#2d366d", "#5863a8"],STAR,"오늘 밤은 편히 잠들기를 기도할게."],
+["실패하고 낙심될 때", "field", ["#b5542a", "#8f3d1b", "#cc6b3d"],STAR,"결과보다 여기까지 온 네가 더 소중해."],
+["고난이 길어질 때", "sea", ["#3f4a8c", "#2d366d", "#5863a8"],CROSS,"긴 시간 버티느라 애썼어. 끝까지 함께할게."],
+["사람에게 상처받았을 때", "sea", ["#a83a56", "#862740", "#c4546f"],HEART,"많이 속상했지. 나는 네 편이야."],
+["자신이 초라하게 느껴질 때", "field", ["#a83a56", "#862740", "#c4546f"],HEART,"너는 있는 그대로 참 귀한 사람이야."],
+["후회와 죄책감이 들 때", "sea", ["#24568a", "#17406b", "#3a70a8"],CROSS,"지난 일에 너무 오래 매이지 않길 바라."],
+["용서하기 어려울 때", "field", ["#256069", "#17474f", "#357a84"],LEAF,"쉽지 않은 마음인 걸 알아. 천천히 가도 돼."],
+["화가 날 때", "sea", ["#256069", "#17474f", "#357a84"],LEAF,"속상했겠다. 마음이 가라앉기를 기도할게."],
+["길을 정해야 할 때", "field", ["#8f6216", "#6f4a0d", "#a87626"],STAR,"어떤 길을 가든 응원할게."],
+["기다림이 길어질 때", "winter", ["#256069", "#17474f", "#357a84"],STAR,"기다리는 시간도 헛되지 않을 거야."],
+["일과 직장에서 힘들 때", "field", ["#b5542a", "#8f3d1b", "#cc6b3d"],LEAF,"오늘도 애썼어. 네 수고를 알아."],
+["돈 때문에 걱정될 때", "field", ["#8f6216", "#6f4a0d", "#a87626"],LEAF,"필요한 것들이 잘 채워지길 기도할게."],
+["믿음이 흔들릴 때", "winter", ["#7a3a78", "#5e2a5d", "#96539a"],CROSS,"흔들려도 괜찮아. 같이 걸어가자."],
+["유혹에 흔들릴 때", "sea", ["#3f4a8c", "#2d366d", "#5863a8"],CROSS,"힘들 때 떠올릴 말씀을 보내."]].map(([n,k,e,y,m])=>({n,k,e,y,m,l:T.find(t=>t.n===n).l})));
 /* 추천을 더 풍성하게: 처음 7종류에 관련 상황의 말씀을 더합니다. */
 [[0,0,4,6],[1,19,15],[2,26],[3,23],[4,25],[5,3,2],[6,31]].forEach(([o,...t])=>OC[o].l=[...new Set([...OC[o].l,...t.flatMap(i=>T[i].l)])]);
-/* 음악: 저작권이 끝난 옛 선율을 이 앱이 직접 연주합니다. [음, 박자]씩 적습니다. */
-const MU=[null,{n:"나 같은 죄인 살리신",o:"New Britain, 1829",b:3,s:.62,p:1,
-m:"D4 1 G4 2 B4 .5 G4 .5 B4 2 A4 1 G4 2 E4 1 D4 2 D4 1 G4 2 B4 .5 G4 .5 B4 2 A4 1 D5 5 B4 1 D5 2 B4 .5 G4 .5 B4 2 A4 1 G4 2 E4 1 D4 2 D4 1 G4 2 B4 .5 G4 .5 B4 2 A4 1 G4 5",c:"G G C G G G D D G G C G G D G G"},
-{n:"기뻐하며 경배하세",o:"L. v. Beethoven, 1824",b:4,s:.5,p:0,
-m:"E4 1 E4 1 F4 1 G4 1 G4 1 F4 1 E4 1 D4 1 C4 1 C4 1 D4 1 E4 1 E4 1.5 D4 .5 D4 2 E4 1 E4 1 F4 1 G4 1 G4 1 F4 1 E4 1 D4 1 C4 1 C4 1 D4 1 E4 1 D4 1.5 C4 .5 C4 2 D4 1 D4 1 E4 1 C4 1 D4 1 E4 .5 F4 .5 E4 1 C4 1 D4 1 E4 .5 F4 .5 E4 1 D4 1 C4 1 D4 1 G3 2 E4 1 E4 1 F4 1 G4 1 G4 1 F4 1 E4 1 D4 1 C4 1 C4 1 D4 1 E4 1 D4 1.5 C4 .5 C4 2",c:"C G C G C G C C G G G G C G C C"},
-{n:"고요한 밤 거룩한 밤",o:"F. X. Gruber, 1818",b:3,s:.62,p:0,
-m:"G4 1.5 A4 .5 G4 1 E4 3 G4 1.5 A4 .5 G4 1 E4 3 D5 2 D5 1 B4 3 C5 2 C5 1 G4 3 A4 2 A4 1 C5 1.5 B4 .5 A4 1 G4 1.5 A4 .5 G4 1 E4 3 A4 2 A4 1 C5 1.5 B4 .5 A4 1 G4 1.5 A4 .5 G4 1 E4 3 D5 2 D5 1 F5 1.5 D5 .5 B4 1 C5 3 E5 3 C5 1 G4 1 E4 1 G4 1.5 F4 .5 D4 1 C4 6",c:"C C C C G G C C F F C C F F C C G G C C C G C C"}];
+/* 음악: 저작권이 끝난 옛 선율을 이 앱이 직접 연주합니다. 링크가 순서 번호를 쓰므로 새 곡은 맨 끝에 추가하세요.
+   n 제목, o 출처, b 한 마디 박자, s 한 박 길이(초), p 못갖춘마디, m [음 박자] 선율, c 마디별 화음, v 음색 */
+const MU=[null,
+{n:"나 같은 죄인 살리신",g:1.1,o:"New Britain, 1829",b:3,s:.86,p:1,m:"D4 1 G4 2 B4 .5 G4 .5 B4 2 A4 1 G4 2 E4 1 D4 2 D4 1 G4 2 B4 .5 G4 .5 B4 2 A4 1 D5 5 B4 1 D5 2 B4 .5 G4 .5 B4 2 A4 1 G4 2 E4 1 D4 2 D4 1 G4 2 B4 .5 G4 .5 B4 2 A4 1 G4 5",c:"G G C G G Em D D G G C G Em D G G"},
+{n:"기뻐하며 경배하세",g:1,o:"L. v. Beethoven, 1824",b:4,s:.74,p:0,m:"E4 1 E4 1 F4 1 G4 1 G4 1 F4 1 E4 1 D4 1 C4 1 C4 1 D4 1 E4 1 E4 1.5 D4 .5 D4 2 E4 1 E4 1 F4 1 G4 1 G4 1 F4 1 E4 1 D4 1 C4 1 C4 1 D4 1 E4 1 D4 1.5 C4 .5 C4 2 D4 1 D4 1 E4 1 C4 1 D4 1 E4 .5 F4 .5 E4 1 C4 1 D4 1 E4 .5 F4 .5 E4 1 D4 1 C4 1 D4 1 G3 2 E4 1 E4 1 F4 1 G4 1 G4 1 F4 1 E4 1 D4 1 C4 1 C4 1 D4 1 E4 1 D4 1.5 C4 .5 C4 2",c:"C G Am G C G Am C G G G G C G Am C"},
+{n:"고요한 밤 거룩한 밤",g:1.1,o:"F. X. Gruber, 1818",b:3,s:.8,p:0,m:"G4 1.5 A4 .5 G4 1 E4 3 G4 1.5 A4 .5 G4 1 E4 3 D5 2 D5 1 B4 3 C5 2 C5 1 G4 3 A4 2 A4 1 C5 1.5 B4 .5 A4 1 G4 1.5 A4 .5 G4 1 E4 3 A4 2 A4 1 C5 1.5 B4 .5 A4 1 G4 1.5 A4 .5 G4 1 E4 3 D5 2 D5 1 F5 1.5 D5 .5 B4 1 C5 3 E5 3 C5 1 G4 1 E4 1 G4 1.5 F4 .5 D4 1 C4 6",c:"C C C C G G C C F F C C F F C C G G C C C G C C"},
+{n:"죄짐 맡은 우리 구주",g:1.1,o:"C. C. Converse, 1868",b:4,s:.92,p:0,m:"C5 1.5 C5 .5 D5 .5 C5 .5 A4 .5 F4 .5 F4 2 D4 2 C4 1.5 F4 .5 A4 .5 F4 .5 C5 .5 A4 .5 G4 4 C5 1.5 C5 .5 D5 .5 C5 .5 A4 .5 F4 .5 F4 2 D4 2 C4 1.5 F4 .5 A4 .5 G4 .5 F4 .5 E4 .5 F4 4 G4 1.5 F#4 .5 G4 .5 A4 .5 Bb4 .5 G4 .5 A4 2 C5 2 D5 1.5 D5 .5 C5 .5 A4 .5 Bb4 .5 A4 .5 G4 4 C5 1.5 C5 .5 D5 .5 C5 .5 A4 .5 F4 .5 F4 2 D4 2 C4 1.5 F4 .5 A4 .5 G4 .5 F4 .5 E4 .5 F4 4",c:"F Bb F C F Bb F F C F Bb C F Bb F F"},
+{n:"거룩 거룩 거룩",g:1.5,o:"J. B. Dykes, 1861",b:4,s:.84,p:0,v:"s",m:"D4 1 D4 1 F#4 1 F#4 1 A4 2 A4 2 B4 1.5 B4 .5 B4 1 B4 1 A4 2 F#4 2 A4 1.5 A4 .5 A4 1 A4 1 D5 2 C#5 1 A4 1 E4 1 A4 1 B4 1.5 A4 .5 A4 4 D4 1 D4 1 F#4 1 F#4 1 A4 2 A4 2 B4 1.5 B4 .5 B4 1 B4 1 A4 2 A4 2 D5 2 A4 1 A4 1 B4 2 F#4 2 G4 1 E4 1 E4 1.5 D4 .5 D4 4",c:"D D G D A D A A D D G D D Bm Em D"},
+{n:"만복의 근원 하나님",g:1.5,o:"L. Bourgeois, 1551",b:4,s:.95,p:1,v:"s",m:"G4 1 G4 1 F#4 1 E4 1 D4 1 G4 1 A4 1 B4 5 B4 1 B4 1 B4 1 A4 1 G4 1 C5 1 B4 1 A4 5 G4 1 A4 1 B4 1 A4 1 G4 1 E4 1 F#4 1 G4 5 D5 1 B4 1 G4 1 A4 1 C5 1 B4 1 A4 1 G4 5",c:"G G Em Em D D Em C G G G G"},
+{n:"내 주를 가까이",g:1.05,o:"L. Mason, 1856",b:4,s:.86,p:0,m:"B4 2 A4 1 G4 1 G4 1 E4 1 E4 2 D4 2 G4 1 B4 1 A4 4 B4 2 A4 1 G4 1 G4 1 E4 1 E4 2 D4 1 G4 1 F#4 1 A4 1 G4 4 D5 2 E5 1 D5 1 D5 1 B4 1 D5 2 D5 2 E5 1 D5 1 D5 1 B4 1 A4 2 B4 2 A4 1 G4 1 G4 1 E4 1 E4 2 D4 1 G4 1 F#4 1 A4 1 G4 4",c:"G C G D G C D G G G G D G C D G"},
+{n:"때 저물어서 날이 어두니",g:1.25,o:"W. H. Monk, 1861",b:4,s:.92,p:0,m:"F#4 2 F#4 1 E4 1 D4 2 A4 2 B4 1 A4 1 A4 1 G4 1 F#4 4 F#4 2 G4 1 A4 1 B4 2 A4 2 G4 1 E4 1 F#4 1 G#4 1 A4 4 F#4 2 F#4 1 E4 1 D4 2 A4 2 A4 1 G4 1 G4 1 F#4 1 E4 4 E4 2 F#4 1 G4 1 F#4 1 E4 1 D4 1 G4 1 F#4 2 E4 2 D4 4",c:"D Bm G D D G A A D Bm G A A Bm A D"},
+{n:"예수 사랑하심을",g:1,o:"W. B. Bradbury, 1862",b:4,s:.8,p:0,m:"G4 1 E4 1 E4 1 D4 1 E4 1 G4 1 G4 2 A4 1 A4 1 C5 1 A4 1 A4 1 G4 1 G4 2 G4 1 E4 1 E4 1 D4 1 E4 1 G4 1 G4 2 A4 1 A4 1 G4 1 C4 1 E4 1 D4 1 C4 2 G4 2 E4 1 G4 1 A4 1 C5 3 G4 2 E4 1 C4 1 E4 1 D4 3 G4 2 E4 1 G4 1 A4 1 C5 2 A4 1 G4 1 C4 1 E4 1.5 D4 .5 C4 4",c:"C C F C C C F C C F C G C F C C"},
+{n:"캐논",g:1.3,o:"J. Pachelbel, 1680년경",b:2,s:1,p:0,k:"클래식",m:"F#5 2 E5 2 D5 2 C#5 2 B4 2 A4 2 B4 2 C#5 2 D5 2 C#5 2 B4 2 A4 2 G4 2 F#4 2 G4 2 E4 2 D4 1 F#4 1 A4 1 G4 1 F#4 1 D4 1 F#4 1 E4 1 D4 1 B3 1 D4 1 A4 1 G4 1 B4 1 A4 1 G4 1 F#5 2 E5 2 D5 2 C#5 2 B4 2 A4 2 B4 2 C#5 2",c:"D A Bm F#m G D G A D A Bm F#m G D G A D A Bm F#m G D G A D A Bm F#m G D G A"},
+{n:"프렐류드 다장조",g:1.4,o:"J. S. Bach, 1722",b:4,s:.98,p:0,k:"클래식",a:"C4E4G4C5E5 C4D4A4D5F5 B3D4G4D5F5 C4E4G4C5E5 C4E4A4E5A5 C4D4F#4A4D5 B3D4G4D5G5 B3C4E4G4C5 A3C4E4G4C5 D3A3D4F#4C5 G3B3D4G4B4 G3Bb3E4G4C#5 F3A3D4A4D5 F3Ab3D4F4B4 E3G3C4G4C5 E3F3A3C4F4 D3F3A3C4F4 G2D3G3B3F4 C3E3G3C4E4"},
+{n:"자장가",g:0.82,o:"J. Brahms, 1868",b:3,s:.84,p:1,k:"클래식",m:"E4 .5 E4 .5 G4 2 E4 .5 E4 .5 G4 2 E4 .5 G4 .5 C5 1 B4 1 A4 1 A4 1 G4 1 D4 .5 E4 .5 F4 1 D4 1 D4 .5 E4 .5 F4 2 D4 .5 F4 .5 B4 .5 A4 .5 G4 1 B4 1 C5 2 C4 .5 C4 .5 C5 2 A4 .5 F4 .5 G4 2 E4 .5 C4 .5 F4 1 G4 1 A4 1 G4 2 C4 .5 C4 .5 C5 2 A4 .5 F4 .5 G4 2 E4 .5 C4 .5 F4 1 E4 1 D4 1 C4 2",c:"C C C G G G G C F C F C F C G C"},
+{n:"꿈속의 고향, 신세계 교향곡",g:1.65,o:"A. Dvořák, 1893",b:4,s:1.02,p:0,v:"s",k:"클래식",m:"E4 1.5 G4 .5 G4 2 E4 1.5 D4 .5 C4 2 D4 1.5 E4 .5 G4 1.5 E4 .5 D4 4 E4 1.5 G4 .5 G4 2 E4 1.5 D4 .5 C4 2 D4 1.5 E4 .5 D4 1.5 C4 .5 C4 4 A4 1.5 C5 .5 C5 2 B4 1 G4 1 A4 2 A4 1 C5 1 B4 1 G4 1 A4 4 E4 1.5 G4 .5 G4 2 E4 1.5 D4 .5 C4 2 D4 1.5 E4 .5 D4 1.5 C4 .5 C4 4",c:"C Am C G C Am G C F Em Am F C Am G C"}];
 /* 편지 내용은 서버 없이 링크 안에 담깁니다. 한 글자를 영문·숫자 세 자로 바꿉니다. */
 const AB="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",D0=Date.UTC(2026,0,1)/864e5;
 const en=(n,l)=>{let o="";while(l--){o=AB[n%62]+o;n=n/62|0}return o},de=t=>[...t].reduce((a,c)=>a*62+AB.indexOf(c),0);
@@ -713,7 +745,7 @@ const memo={};function unpack(c){if(memo[c])return memo[c];if(!/^a[0-9A-Za-z]{7,
 const LT=n=>typeof n==="string"&&/^[LS]/.test(n)?unpack(n.slice(1)):null;
 const S={winter:{n:"겨울 마을",e:["#a8283a","#87192b","#bf3d4e"]},sea:{n:"새벽 바다",e:["#24568a","#17406b","#3a70a8"]},field:{n:"가을 들녘",e:["#b5542a","#8f3d1b","#cc6b3d"]}};
 const K=Object.keys(S);
-let st={read:{},keep:{},note:{},early:{},got:[],sent:[],sentAt:{},draft:{o:0,m:1,to:"",from:"",msg:"",v:-1,d:0},music:0,time:"07:00",scene:"daily",size:18};
+let st={read:{},keep:{},note:{},early:{},got:[],sent:[],sentAt:{},draft:{o:0,m:1,to:"",from:"",msg:"",v:-1,d:0},tune:1,time:"07:00",scene:"daily",size:18};
 try{Object.assign(st,JSON.parse(localStorage.getItem("one-letter")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("one-letter",JSON.stringify(st));return true}catch(e){return false}};
 const num=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5, B=Date.UTC(2026,11,29)/864e5;
@@ -762,7 +794,7 @@ function today(){
  const n=cur,g=LT(n),me=g&&n[0]==="S",t=num(new Date()),ok=here(n),v=verse(n),o=!!st.read[n]&&$("post").dataset.fold!==String(n),lock=g&&g.d>t;
  sky(kind(n),cols(n));$("sym").innerHTML=g?OC[g.o].y:CROSS;
  $("when").textContent=g?(me?"내가 쓴 편지":o?g.from?g.from+"의 편지":"당신에게 온 편지":g.to?g.to+"에게 편지가 왔어요":"편지가 왔어요"):n===t?(ok?(o?"오늘의 편지":"편지가 도착했어요"):"편지가 오는 중이에요"):gift?(o?"당신에게 온 편지":"편지가 도착했어요"):day(n);
- $("hint").textContent=g?(lock?(me?"받는 사람은 "+day(g.d)+"부터 열 수 있어요":day(g.d)+"에 열 수 있어요, "+(g.d-t)+"일 남았어요"):OC[g.o].n+(HOME&&g.m&&!o?", 음악이 담긴 편지예요":"")):n===t?day(n):gift?"누군가 당신을 생각하며 보냈어요":isV(n)?"":o?"지난 편지":"아직 열지 않은 편지";
+ $("hint").textContent=g?(lock?(me?"받는 사람은 "+day(g.d)+"부터 열 수 있어요":day(g.d)+"에 열 수 있어요, "+(g.d-t)+"일 남았어요"):(g.o>=OF?"마음을 담아 보낸 말씀이에요":OC[g.o].n)+(HOME&&g.m&&!o?", 음악이 담긴 편지예요":"")):n===t?day(n):gift?"누군가 당신을 생각하며 보냈어요":isV(n)?"":o?"지난 편지":"아직 열지 않은 편지";
  $("wait").hidden=ok;$("post").hidden=!ok;$("waitText").textContent="오늘 편지는 "+clock(st.time)+"에 도착해요.";
  $("lto").textContent=g&&g.to?g.to+"에게":"";$("lmsg").textContent=g?g.msg:"";$("lfrom").textContent=g&&g.from?g.from+" 드림":"";
  $("verse").textContent=v[1];$("ref").textContent=v[0];$("to").textContent=o?"":lock&&!me?"아직 열 수 없어요":"눌러서 열기";
@@ -771,35 +803,50 @@ function today(){
  $("after").hidden=!(ok&&o);$("reply").hidden=!!g;$("answer").hidden=!g||me;$("back").hidden=!(me&&mine);$("share").hidden=!!g&&!me;$("keep").hidden=!!me;
  $("share").textContent=me?mine?"보내기":"다시 보내기":"편지로 보내기";
  $("keep").setAttribute("aria-pressed",!!st.keep[n]);$("keep").textContent=st.keep[n]?"간직했어요":"간직하기";
- $("tune").hidden=!ok||(g?!g.m||!o:false);$("play").textContent=on?"음악 끄기":"음악 듣기";
+ $("tune").hidden=!ok||(g?!g.m||!o:false);$("play").textContent=on?"음악 끄기":"음악 듣기";$("next").hidden=!!g;$("song").textContent=on?MU[on].n:"";
  if($("note").dataset.n!==String(n)){$("note").value=st.note[n]||"";$("note").dataset.n=n;$("saved").textContent=""}
 }
-/* 오르골 */
-let ac,on=0,timer;const HZ=p=>{const q={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[p[0]]+12*(+p[1]+1);return 440*2**((q-69)/12)};
-function ring(f,t,v,l){for(const[k,a]of[[1,1],[2,.32],[4,.1]]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+l/k**.5);o.connect(g).connect(ac.out);o.start(t);o.stop(t+l)}}
-function stop(){clearTimeout(timer);if(on){on=0;const o=ac.out;o.gain.setTargetAtTime(0,ac.currentTime,.12);setTimeout(()=>o.disconnect(),900)}}
-function music(i){stop();const M=MU[i],C=window.AudioContext||window.webkitAudioContext;if(!M||!C)return;ac=ac||new C();ac.resume();on=i;
- const out=ac.out=ac.createGain(),d=ac.createDelay(1),fb=ac.createGain();out.gain.value=.5;d.delayTime.value=.28;fb.gain.value=.28;out.connect(ac.destination);out.connect(d);d.connect(fb);fb.connect(d);fb.connect(ac.destination);
- const m=M.m.split(" "),ch=M.c.split(" "),tri={C:["C3","G3","E4"],G:["G2","D3","B3"],F:["F2","C3","A3"],D:["D3","A3","D4"]},len=(ch.length*M.b+M.p)*M.s;
- (function loop(t0){let t=t0;for(let k=0;k<m.length;k+=2){ring(HZ(m[k])*2,t,.26,2.4);t+=m[k+1]*M.s}
-  ch.forEach((c,b)=>{for(let q=0;q<M.b;q++)ring(HZ(tri[c][q%3]),t0+(M.p+b*M.b+q)*M.s,q?.07:.13,2)});
-  timer=setTimeout(()=>loop(t0+len+1.5),(t0+len-ac.currentTime)*1000)})(ac.currentTime+.15)}
-$("play").onclick=()=>{on?stop():music(LT(cur)?.m||1);today()};
+/* 부드러운 피아노와 현악. 높은 배음을 걷어내고 긴 울림을 더합니다. */
+let ac,on=0,timer;const semi=p=>{const m=/^([A-G])([#b]?)(\d)$/.exec(p);return{C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==="#"?1:m[2]?-1:0)+12*(+m[3]+1)},HZ=q=>440*2**((q-69)/12);
+/* 곡 하나를 [시각, 음높이, 세기, 길이, 음색] 목록으로 */
+function score(M){const e=[];let len;
+ if(M.a){const B=M.a.split(" "),q=M.s/4;B.forEach((x,b)=>{const n=x.match(/[A-G][#b]?\d/g).map(semi),last=b===B.length-1;for(let h=0;h<2;h++)[0,1,2,3,4,2,3,4].forEach((k,i)=>{if(last&&h)return;e.push([(b*16+h*8+i)*q,n[k],k<2?.5:.42+(k===4?.08:0),k<2?3.2:2.2,"p"])});e.push([b*M.b*M.s,n[0]-12,.2,M.b*M.s*1.15,"w"])});len=B.length*M.b*M.s}
+ else{const m=M.m.split(" ");let t=0;for(let k=0;k<m.length;k+=2){const d=+m[k+1]*M.s;e.push([t,semi(m[k]),k%6?.78:.88,M.v==="s"?d*1.12:Math.max(2.6,d*1.5),M.v||"p"]);t+=d}
+  M.c.split(" ").forEach((c,b)=>{const x=/^([A-G][#b]?)(m?)$/.exec(c),t0=(M.p+b*M.b)*M.s,r=semi(x[1]+"3"),lo=r>54?r-12:r,tr=[lo,lo+7,lo+12,lo+(x[2]?15:16)],D=M.b*M.s;
+   e.push([t0,lo-(lo>45?12:0),.42,D*1.6,"p"]);[1,3].forEach(k=>e.push([t0,tr[k],.2,D*1.2,"w"]));for(let q=1;q<M.b;q++)e.push([t0+q*M.s,tr[[0,1,3,2][q]],.2,2.2,"p"])});
+  len=Math.max(t,(M.p+M.c.split(" ").length*M.b)*M.s)}
+ return{e:e.sort((a,b)=>a[0]-b[0]),len}}
+function room(C){const n=C.sampleRate*3.2|0,b=C.createBuffer(2,n,C.sampleRate);for(let k=0;k<2;k++){const d=b.getChannelData(k);let y=0;for(let i=0;i<n;i++){const x=i/n;y+=(Math.random()*2-1-y)*(.32-.27*x);d[i]=y*(1-x)**2.6*Math.min(1,i/900)}}
+ const out=C.createGain(),lp=C.createBiquadFilter(),cv=C.createConvolver(),wet=C.createGain();cv.buffer=b;lp.type="lowpass";lp.frequency.value=1900;lp.Q.value=.3;wet.gain.value=.55;out.gain.value=.5;out.connect(lp);lp.connect(C.destination);lp.connect(cv);cv.connect(wet);wet.connect(C.destination);return out}
+function note(C,out,[,q,v,l,k],t){const f=HZ(q),g=C.createGain(),lp=C.createBiquadFilter();lp.type="lowpass";lp.Q.value=.2;
+ const P=g.gain,parts=k==="p"?[[1,1],[2,.16],[3,.035]]:[[.998,.5],[1.003,.5],[2,.07]],pk=v*(k==="p"?.26:k==="s"?.2:.17);
+ P.setValueAtTime(0,t);
+ if(k==="p"){P.linearRampToValueAtTime(pk,t+.03);P.setTargetAtTime(pk*.42,t+.03,.35);P.setTargetAtTime(0,t+.7,l/3);lp.frequency.setValueAtTime(Math.min(1500,f*3.2),t);lp.frequency.setTargetAtTime(Math.min(900,f*1.7),t+.05,.5)}
+ else{const a=k==="s"?.16:.7;P.linearRampToValueAtTime(pk,t+Math.min(a,l*.4));P.setValueAtTime(pk,t+Math.max(l*.7,a));P.setTargetAtTime(0,t+Math.max(l*.7,a),l*.16+.08);lp.frequency.value=Math.min(1300,f*2.4)}
+ lp.connect(g).connect(out);const end=t+l+(k==="p"?2.4:1.4);for(const[x,a]of parts){const o=C.createOscillator(),h=C.createGain();o.frequency.value=f*x;h.gain.value=a;o.connect(h).connect(lp);o.start(t);o.stop(end)}}
+function stop(){clearInterval(timer);if(on){on=0;const o=ac.out;o.gain.setTargetAtTime(0,ac.currentTime,.35);setTimeout(()=>o.disconnect(),2500)}}
+function music(i){stop();const M=MU[i],C=window.AudioContext||window.webkitAudioContext;if(!M||!C)return;ac=ac||new C();ac.resume();on=i;const out=ac.out=room(ac);out.gain.value=.6*M.g;const{e,len}=score(M);
+ let k=0,t0=ac.currentTime+.25;const go=()=>{for(;;){if(k===e.length){k=0;t0+=len+2.5}if(t0+e[k][0]>ac.currentTime+2.6)return;note(ac,out,e[k],Math.max(ac.currentTime+.01,t0+e[k][0]+Math.random()*.014));k++}};go();timer=setInterval(go,700)}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&on){stop();if(view==="today")today()}});
+const daily=()=>MU[st.tune]?st.tune:1;
+$("play").onclick=()=>{on?stop():music(LT(cur)?.m||daily());today()};
+$("next").onclick=()=>{st.tune=daily()%(MU.length-1)+1;save();music(st.tune);today()};
 /* 편지 쓰기 */
-let trying=0,pick=0;const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let trying=0,pick=0,occg=-1;const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const letter=()=>{const d=st.draft;return{...d,to:d.to.trim(),from:d.from.trim(),msg:d.msg.trim(),m:HOME?d.m:0,d:HOME&&d.d>num(new Date())?d.d:0}};
 function write(){const d=st.draft,oc=OC[d.o];if(!A[d.v])d.v=oc.l[0];sky(oc.k,oc.e);
  for(const[i,k]of[["wto","to"],["wfrom","from"],["wmsg","msg"]])if($(i).value!==d[k])$(i).value=d[k];
  $("wmsg").placeholder=oc.m;$("wcount").textContent=d.msg.length+" / 150자";
- tabs("occ",OC.map((x,i)=>[i,x.n]),d.o);tabs("tunes",MU.map((x,i)=>[i,x?x.n:"음악 없이"]),d.m);tabs("whenopen",[[0,"받자마자"],[1,"날짜 정하기"]],d.d?1:0);
+ if(occg<0)occg=d.o>=OF?1:0;tabs("occg",[[0,"전하는 마음"],[1,"상대방의 상황"]],occg);tabs("occ",OC.map((x,i)=>[i,x.n]).filter(x=>x[0]>=OF==!!occg),d.o);tabs("tunes",MU.map((x,i)=>[i,x?x.n:"음악 없이"]).filter(x=>!MU[x[0]]?.k),d.m);tabs("tunes2",MU.map((x,i)=>[i,x?.n]).filter(x=>MU[x[0]]?.k),d.m);tabs("whenopen",[[0,"받자마자"],[1,"날짜 정하기"]],d.d?1:0);
  const iso=n=>new Date(n*864e5).toISOString().slice(0,10);$("wdate").hidden=!d.d;$("wdate").min=iso(num(new Date())+1);if(d.d)$("wdate").value=iso(d.d);
  const P=oc.l,off=pick*4%P.length,four=[...Array(Math.min(4,P.length))].map((_,i)=>P[(off+i)%P.length]);
  $("picks").innerHTML=[...new Set([d.v,...four])].map(i=>`<button type="button" data-i="${i}" aria-pressed="${i===d.v}"><b>${A[i][0]}</b><span>${A[i][1]}</span></button>`).join("");$("other").hidden=P.length<5;$("tuneStep").hidden=$("dateStep").hidden=!HOME;
  const g=letter();$("pto").textContent=(g.to||"받는 사람")+"에게";$("pmsg").textContent=g.msg||oc.m;$("pmsg").style.opacity=g.msg?1:.6;$("pv").textContent=A[d.v][1];$("pr").textContent=A[d.v][0];$("pf").textContent=(g.from||"보내는 사람")+" 드림";$("werr").textContent=""}
 const put2=(k,v)=>{st.draft[k]=v;save();write()};
 $("wto").oninput=e=>put2("to",e.target.value);$("wfrom").oninput=e=>put2("from",e.target.value);$("wmsg").oninput=e=>put2("msg",e.target.value);
+$("occg").onclick=e=>{const v=e.target.dataset.v;if(v){occg=+v;write()}};
 $("occ").onclick=e=>{const v=e.target.dataset.v;if(v){const own=!OC[st.draft.o].l.includes(st.draft.v);pick=0;st.draft.o=+v;if(!own)st.draft.v=OC[v].l[0];save();write()}};
-$("tunes").onclick=e=>{const v=e.target.dataset.v;if(v){put2("m",+v);music(+v);clearTimeout(trying);trying=setTimeout(()=>view==="write"&&stop(),12000)}};
+$("tunes").onclick=$("tunes2").onclick=e=>{const v=e.target.dataset.v;if(v){put2("m",+v);music(+v);clearTimeout(trying);trying=setTimeout(()=>view==="write"&&stop(),25000)}};
 $("whenopen").onclick=e=>{const v=e.target.dataset.v;if(v)put2("d",+v?st.draft.d||num(new Date())+1:0)};
 $("wdate").onchange=e=>{const t=e.target.value.split("-").map(Number);if(t.length===3&&t[0])put2("d",Math.min(D0+36500,Math.max(num(new Date())+1,Date.UTC(t[0],t[1]-1,t[2])/864e5)))};
 $("picks").onclick=e=>{const b=e.target.closest("[data-i]");if(b)put2("v",+b.dataset.i)};
@@ -808,7 +855,7 @@ const ready=()=>{const g=letter();if(!g.to||!g.from){$("werr").textContent="받�
 $("see").onclick=()=>{const g=ready();if(!g)return;cur="S"+pack(g);mine=true;$("post").dataset.fold=cur;go("today")};
 $("wf").onsubmit=e=>{e.preventDefault();const g=ready();if(g)sheet(pack(g))};
 $("back").onclick=()=>go("write");
-$("answer").onclick=()=>{const g=LT(cur);Object.assign(st.draft,{to:g.from,from:g.to,msg:"",o:3,v:OC[3].l[0],d:0});save();go("write")};
+$("answer").onclick=()=>{occg=0;const g=LT(cur);Object.assign(st.draft,{to:g.from,from:g.to,msg:"",o:3,v:OC[3].l[0],d:0});save();go("write")};
 const mini=(n,o)=>{const[a,b,c]=cols(n);return`<svg viewBox="0 0 150 124" aria-hidden="true">${o?`<path d="M0 46 75 4 150 46Z" fill="${b}"/><path d="M10 14h130v80H10z" fill="#fffdf8"/><path d="M34 32h82M28 44h94M44 56h62" stroke="#b9adb6" stroke-width="3"/>`:""}<path d="M0 ${o?46:24}V120H150V${o?46:24}L96 82H54Z" fill="${a}"/><path d="M0 120 54 82H96L150 120Z" fill="${c}"/>${o?"":`<path d="M0 24H150L97 83Q75 95 53 83Z" fill="${c}"/><path d="M0 24 53 83Q75 95 97 83L150 24" fill="none" stroke="${b}" stroke-width="1.5"/><circle cx="75" cy="86" r="12" fill="#ffd98a"/>`}</svg>`};
 function box(){const t=num(new Date());sky(kind(t));tabs("boxes",[["day","매일 편지"],["got","받은 편지"],["sent","보낸 편지"],["keep","간직한 편지"]],tab);
  const a=tab==="got"?st.got.map(c=>"L"+c):tab==="sent"?st.sent.map(c=>"S"+c):tab==="keep"?Object.keys(st.keep).map(key).sort((x,y)=>isV(x)-isV(y)||(isV(x)?0:y-x)):[...Array(14)].map((_,i)=>t-i).filter(here);
