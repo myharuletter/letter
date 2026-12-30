@@ -8,13 +8,13 @@
 <meta property="og:site_name" content="하루 한 통">
 <meta property="og:title" content="말씀 편지가 도착했어요">
 <meta property="og:description" content="봉투를 눌러 열어 보세요.">
-<meta property="og:image" content="https://burntpizzaking.github.io/letter/thumb.png">
+<meta property="og:image" content="https://burntpizzaking.github.io/letter/thumb.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="robots" content="noindex">
-<link rel="icon" href="thumb.png">
+<link rel="icon" href="thumb.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap">
 <style>
-:root{--ink:#2a2230;--paper:#fffdf8;--env:#a8283a;--envd:#87192b;--envl:#bf3d4e;--gold:#ffd98a;--night:#16203a}
+:root{--ink:#2a2230;--paper:#f7f1e3;--env:#a8283a;--envd:#87192b;--envl:#bf3d4e;--gold:#ffd98a;--night:#16203a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;color-scheme:dark;background:var(--night);color:#fff;font:16px/1.6 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
@@ -25,7 +25,7 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-#sky{position:fixed;inset:0;z-index:-1}#sky svg{width:100%;height:100%;display:block}
+#sky{position:fixed;inset:0;z-index:-1}#sky svg,#sky img{width:100%;height:100%;display:block}#sky{background:#16203a}#sky img{object-fit:cover;object-position:50% 100%}@media(min-aspect-ratio:1/1){#sky img{object-position:50% var(--wy,74%)}}#sky.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(#0b122655,#0b12261f 30%,#0b122614 60%,#0b122680)}
 #sky::after{content:"";position:absolute;inset:0;background:#0d1428;opacity:0;transition:opacity .4s}
 body[data-view=box] #sky::after,body[data-view=find] #sky::after,body[data-view=write] #sky::after,body[data-view=set] #sky::after{opacity:.72}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1080px;margin:auto;padding:14px 20px}
@@ -52,7 +52,9 @@ nav button[aria-current=page]{background:none;color:var(--gold)}#toast{bottom:96
 #post.open{padding-top:var(--up,200px)}
 #env{position:relative;display:block;width:100%;height:var(--h);padding:0;perspective:1100px;text-align:center;border-radius:6px}
 #env>*{position:absolute}
-.back{inset:0;background:var(--envd);border-radius:6px;box-shadow:0 24px 40px -12px #000a}
+.grain{inset:0;z-index:3;background:var(--grain);clip-path:polygon(0 0,36% 58.8%,64% 58.8%,100% 0,100% 100%,0 100%);border-radius:6px;pointer-events:none}
+#letter{background-image:var(--grain),radial-gradient(circle at 50% 40%,#fffaf0,#0000 70%)!important}
+.back{inset:0;background:var(--envd);border-radius:6px;box-shadow:0 30px 60px -10px #000c,0 6px 14px #0006}
 #letter{left:5%;right:5%;bottom:5%;z-index:2;background:var(--paper);color:var(--ink);padding:34px 20px calc(var(--h)*.66);border-radius:2px;box-shadow:0 0 14px #0005;
  transform:translateY(var(--d,200px));clip-path:inset(0 0 var(--d,200px) 0);transition:transform .8s cubic-bezier(.3,.8,.3,1),clip-path .8s cubic-bezier(.3,.8,.3,1)}
 .open #letter{transform:none;clip-path:inset(-14px -14px 0 -14px);transition-delay:.45s}
@@ -63,13 +65,14 @@ nav button[aria-current=page]{background:none;color:var(--gold)}#toast{bottom:96
 .shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 #ref{display:block;margin-top:16px;font:400 15px "Gowun Batang",serif;color:#6a5a66}
 .front{inset:0;width:100%;height:100%;z-index:3;border-radius:6px;overflow:hidden}
-#flap{left:0;right:0;top:0;height:64%;z-index:4;transform-origin:top;transition:transform .5s ease-in-out,z-index 0s .25s;filter:drop-shadow(0 3px 3px #0004)}
+#flap{left:0;right:0;top:0;height:79.4%;z-index:4;transform-origin:top;transition:transform .5s ease-in-out,z-index 0s .25s;filter:drop-shadow(0 4px 5px #0007)}
+#flap i{position:absolute;inset:0;background:var(--grain);clip-path:polygon(0 0,100% 0,57.5% 88%,53% 94%,47% 94%,42.5% 88%)}
 #flap svg{width:100%;height:100%;display:block}
 .open #flap{transform:rotateX(180deg);z-index:1;filter:none}
 #post:not(.open) #flap{transition-delay:.7s,.95s}
-#seal{z-index:5;left:50%;top:62%;width:74px;height:74px;margin:-37px;transition:opacity .25s,transform .25s}
+#seal{filter:drop-shadow(0 3px 4px #0008);z-index:5;left:50%;top:69%;width:74px;height:74px;margin:-37px;transition:opacity .25s,transform .25s}
 .open #seal{opacity:0;transform:scale(1.3)}
-#to{z-index:5;left:0;right:0;bottom:6%;font:400 15px "Gowun Batang",serif;color:#fff}
+#to{z-index:5;left:0;right:0;bottom:4.5%;font:400 15px "Gowun Batang",serif;color:#fff}
 #wait{text-align:center;background:#0d1428cc;border-radius:14px;padding:22px 26px;max-width:420px}
 #wait p{margin:0 0 14px}
 .pill{background:#fff;color:var(--ink);border-radius:24px;padding:0 20px}
@@ -81,7 +84,7 @@ nav button[aria-current=page]{background:none;color:var(--gold)}#toast{bottom:96
 #reply label{font:700 17px "Gowun Batang",serif}
 #note{display:block;width:100%;min-height:96px;margin-top:8px;padding:0;border:0;background:repeating-linear-gradient(#0000 0 31px,#d9cfd4 31px 32px);background-attachment:local;font:400 16px/32px "Gowun Batang",serif;resize:vertical;color-scheme:light}
 #note::placeholder{color:#7b6d77}
-#tune{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:440px}#song{flex-basis:100%;text-align:center;font-size:15px;text-shadow:0 1px 8px #000b}#answer,#back{min-height:50px;padding:0 28px;font-size:17px}
+#tune{position:relative;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:440px}#song{flex-basis:100%;text-align:center;font-size:15px;text-shadow:0 1px 8px #000b}#answer,#back{min-height:50px;padding:0 28px;font-size:17px}
 #saved{font-size:14px;color:#6a5a66;display:block;min-height:22px}
 </style>
 <section id="today" aria-live="off">
@@ -90,9 +93,9 @@ nav button[aria-current=page]{background:none;color:var(--gold)}#toast{bottom:96
 <div id="post"><button id="env" aria-expanded="false">
 <span class="back"></span>
 <span id="letter"><span id="lto"></span><span id="lmsg"></span><span id="verse"></span><span id="ref"></span><span id="lfrom"></span></span>
-<svg class="front" viewBox="0 0 100 68" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 36 40H64L100 0V68H0Z" fill="var(--env)"/><path d="M0 68 36 40H64L100 68Z" fill="var(--envl)"/><path d="M0 68 36 40H64L100 68" fill="none" stroke="var(--envd)" stroke-width=".35"/></svg>
-<span id="flap"><svg viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H100L67.5 39Q50 47 32.5 39Z" fill="var(--envl)"/></svg></span>
-<svg id="seal" viewBox="0 0 74 74" aria-hidden="true"><path d="M37 3c9-3 13 5 20 7s13 7 12 16 4 14-1 22-7 15-16 17-13 7-22 4-17-2-21-11S1 44 4 35 5 18 13 13 28 6 37 3Z" fill="var(--gold)"/><circle cx="37" cy="37" r="23" fill="none" stroke="#b98532" stroke-width="2"/><g id="sym"></g></svg>
+<svg class="front" viewBox="0 0 100 68" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fl" x1="0" x2="1"><stop stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient><linearGradient id="fr" x1="1" x2="0"><stop stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient><linearGradient id="fb" y1="0" y2="1" x2="0"><stop stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient><filter id="soft" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="1.1"/></filter></defs><path d="M0 0 36 40H64L100 0V68H0Z" fill="var(--env)"/><path d="M0 0 36 40 0 68Z" fill="url(#fl)"/><path d="M100 0 64 40 100 68Z" fill="url(#fr)"/><path d="M0 68 35 40.500Q37 39 39 39H61Q63 39 65 40.500L100 68Z" fill="#000" opacity=".42" filter="url(#soft)"/><path d="M0 68 34.500 41.200Q36.500 40 38.500 40H61.500Q63.500 40 65.500 41.200L100 68Z" fill="var(--envl)"/><path d="M0 68 34.500 41.200Q36.500 40 38.500 40H61.500Q63.500 40 65.500 41.200L100 68Z" fill="url(#fb)"/><path d="M0 68 34.500 41.200Q36.500 40 38.500 40H61.500Q63.500 40 65.500 41.200L100 68" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width=".22"/></svg><span class="grain"></span>
+<span id="flap"><svg viewBox="0 0 100 54" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fg" y1="0" y2="1" x2="0"><stop stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient></defs><path d="M0 0H100L57.5 47.5Q50 55 42.5 47.5Z" fill="var(--envl)"/><path d="M0 0H100L57.5 47.5Q50 55 42.5 47.5Z" fill="url(#fg)"/></svg><i></i></span>
+<svg id="seal" viewBox="0 0 74 74" aria-hidden="true"><path d="M37 3c9-3 13 5 20 7s13 7 12 16 4 14-1 22-7 15-16 17-13 7-22 4-17-2-21-11S1 44 4 35 5 18 13 13 28 6 37 3Z" fill="url(#wx)"/><defs><radialGradient id="wx" cx=".36" cy=".28" r=".85"><stop stop-color="#f3d595"/><stop offset=".55" stop-color="#d0a354"/><stop offset="1" stop-color="#9a6f2c"/></radialGradient></defs><circle cx="37" cy="37" r="23" fill="#c79a4b" fill-opacity=".5" stroke="#8d6426" stroke-width="1.4"/><path d="M17 27a23 23 0 0 1 20-13" fill="none" stroke="#fff3d0" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/><g id="sym"></g></svg>
 <span id="to"></span>
 </button></div>
 <div id="tune" hidden><button id="play" class="pill"></button><button id="next" class="pill">다른 곡</button><span id="song"></span></div>
@@ -189,7 +192,7 @@ nav button[aria-current=page]{background:none;color:var(--gold)}#toast{bottom:96
 <div class="row"><label for="time">편지가 도착하는 시간</label><input type="time" id="time"></div>
 <div class="row"><h3>알림은 이렇게 와요</h3><div id="push"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="10" fill="var(--env)"/><path d="M9 14h26v17H9z" fill="#fffdf8"/><path d="m9 14 13 10 13-10" fill="none" stroke="var(--env)" stroke-width="2"/></svg><div><b>오늘의 편지가 도착했어요</b><span id="pushText"></span></div></div>
 <p class="small">시제품이라 실제 알림은 울리지 않아요. 앱으로 만들 때 연결됩니다.</p></div>
-<div class="row"><h3>풍경</h3><div class="tabs" id="scenes"></div></div>
+<div class="row" id="sceneRow"><h3>풍경</h3><div class="tabs" id="scenes"></div></div>
 <div class="row"><h3>글자 크기</h3><div class="tabs" id="sizes"></div></div>
 <p class="small">성경 본문: 성경전서 개역한글판, 대한성서공회. 기록은 이 브라우저에만 저장됩니다.</p>
 </section>
@@ -743,13 +746,13 @@ const memo={};function unpack(c){if(memo[c])return memo[c];if(!/^a[0-9A-Za-z]{7,
  return memo[c]={o,m,v,d:d?d+D0:0,to:t[0].slice(0,12),from:t[1].slice(0,12),msg:t.slice(2).join("\n").slice(0,150)}}
 /* 날짜는 숫자, 찾은 말씀은 v번호, 받은 편지는 L코드, 보낸 편지는 S코드 */
 const LT=n=>typeof n==="string"&&/^[LS]/.test(n)?unpack(n.slice(1)):null;
-const S={winter:{n:"겨울 마을",e:["#a8283a","#87192b","#bf3d4e"]},sea:{n:"새벽 바다",e:["#24568a","#17406b","#3a70a8"]},field:{n:"가을 들녘",e:["#b5542a","#8f3d1b","#cc6b3d"]}};
+const S={winter:{n:"첫눈 온 한옥",e:["#a8283a","#87192b","#bf3d4e"]},sea:{n:"등대 마을",e:["#24568a","#17406b","#3a70a8"]},field:{n:"언덕 위 교회",e:["#b5542a","#8f3d1b","#cc6b3d"]},gold:{n:"황금 들녘",e:["#3f5f48","#2c4433","#52785c"]},wave:{n:"빛나는 바다",e:["#1f5a66","#143f49","#2f6f7c"]}};
 const K=Object.keys(S);
 let st={read:{},keep:{},note:{},early:{},got:[],sent:[],sentAt:{},draft:{o:0,m:1,to:"",from:"",msg:"",v:-1,d:0},tune:1,time:"07:00",scene:"daily",size:18};
 try{Object.assign(st,JSON.parse(localStorage.getItem("one-letter")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("one-letter",JSON.stringify(st));return true}catch(e){return false}};
 const num=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5, B=Date.UTC(2026,11,29)/864e5;
-const mod=(a,n)=>((a%n)+n)%n, isV=n=>typeof n==="string",vi=n=>LT(n)?LT(n).v:isV(n)?+n.slice(1):(n<B?mod(n-B,V.length):DAY[(n-B)%DAY.length]),verse=n=>A[vi(n)],kind=n=>LT(n)?OC[LT(n).o].k:st.scene==="daily"?K[mod(isV(n)?vi(n):n-B,3)]:st.scene;
+const mod=(a,n)=>((a%n)+n)%n, isV=n=>typeof n==="string",vi=n=>LT(n)?LT(n).v:isV(n)?+n.slice(1):(n<B?mod(n-B,V.length):DAY[(n-B)%DAY.length]),verse=n=>A[vi(n)],kind=n=>LT(n)?OC[LT(n).o].k:st.scene==="daily"?K[mod(isV(n)?vi(n):n-B,K.length)]:st.scene;
 const day=n=>isV(n)?"마음으로 찾은 말씀":new Date(n*864e5).toLocaleDateString("ko-KR",{month:"long",day:"numeric",weekday:"long",timeZone:"UTC"});
 const hm=()=>new Date().toTimeString().slice(0,5), clock=t=>{const[h,m]=t.split(":").map(Number);return(h<12?"오전 ":"오후 ")+(h%12||12)+"시"+(m?" "+m+"분":"")};
 const key=s=>/^[vLS]/.test(s)?s:+s, cols=n=>LT(n)?OC[LT(n).o].e:S[kind(n)].e;
@@ -787,9 +790,18 @@ field(){let o=`<defs>${grad("g","#304a7c","#c98872","#ffd08f")}</defs><rect widt
  for(let i=0;i<26;i++)o+=`<circle cx="${1220+R()*260}" cy="${380+R()*220}" r="9" fill="#ffb347"/>`;
  for(let i=0;i<230;i++){const x=i*7,h=50+R()*70;o+=`<path d="M${x} 1000q4 ${-h*.6} ${R()*18} ${-h}" stroke="${R()>.5?"#f0bd5c":"#8f5423"}" stroke-width="4" fill="none" stroke-linecap="round"/>`}
  return o}};
+/* 황금 들녘에 어울리는 편지 */
+for(const x of OC)if(["고마워요","부모님께","결혼 축하해요","새 출발을 축하해요","지쳤을 때","기다림이 길어질 때","일과 직장에서 힘들 때","돈 때문에 걱정될 때"].includes(x.n)){x.k="gold";if(x.e[0]==="#8f6216")x.e=["#3f5f48","#2c4433","#52785c"]}
+for(const x of OC)if(["응원해요","부활을 축하해요","잘 다녀와요","그냥 생각났어요","실패하고 낙심될 때","믿음이 흔들릴 때","고난이 길어질 때"].includes(x.n))x.k="wave";
+/* 차분한 종이색: 바탕을 눌러 주고 접힌 면의 차이를 줄입니다. */
+const mix=(a,b,t)=>"#"+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,"0")).join("");
+for(const x of[...OC,...Object.values(S)]){const b=mix(mix(x.e[0],"#3a2a30",.16),"#000000",.06);x.e=[b,mix(b,"#000000",.3),mix(b,"#ffffff",.045)]}
+{const c=document.createElement("canvas"),n=c.width=c.height=180,q=c.getContext("2d"),d=q.createImageData(n,n);for(let i=0;i<d.data.length;i+=4){const v=Math.random();d.data[i]=d.data[i+1]=d.data[i+2]=v>.5?255:0;d.data[i+3]=Math.abs(v-.5)*34}q.putImageData(d,0,0);for(let i=0;i<46;i++){q.strokeStyle=i%2?"#fff":"#000";q.globalAlpha=.05;q.beginPath();const x=Math.random()*n,y=Math.random()*n,a=Math.random()*6;q.moveTo(x,y);q.lineTo(x+Math.cos(a)*14,y+Math.sin(a)*14);q.stroke()}document.documentElement.style.setProperty("--grain",`url(${c.toDataURL()})`);window.GR0=c}
+/* 사진 배경: 파일 이름을 적으면 그림 대신 사진을 씁니다. */
+const PHOTO={winter:"hanok.jpg",sea:"harbor.jpg",field:"church.jpg",gold:"harvest.jpg",wave:"wave.jpg"},WIDE={"wave.jpg":"74%","harvest.jpg":"78%","hanok.jpg":"74%","church.jpg":"84%","harbor.jpg":"76%"};
 function sky(k,e=S[k].e){const r=document.documentElement.style;r.setProperty("--env",e[0]);r.setProperty("--envd",e[1]);r.setProperty("--envl",e[2]);
- if(shown===k)return;shown=k;seed=77;$("sky").innerHTML=`<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">${scene[k]()}</svg>`}
-function size(){const l=$("letter").offsetHeight,h=$("env").offsetHeight,p=$("post").style;p.setProperty("--d",Math.max(0,l-h*.88)+"px");p.setProperty("--up",Math.max(l-h*.95,h*.6)+"px")}
+ if(shown===k)return;shown=k;seed=77;$("sky").classList.toggle("photo",!!PHOTO[k]);if(PHOTO[k]){$("sky").innerHTML=`<img src="${PHOTO[k]}" alt="" style="--wy:${WIDE[PHOTO[k]]||"74%"}">`;return}$("sky").innerHTML=`<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">${scene[k]()}</svg>`}
+function size(){const l=$("letter").offsetHeight,h=$("env").offsetHeight,p=$("post").style;p.setProperty("--d",Math.max(0,l-h*.88)+"px");p.setProperty("--up",Math.max(l-h*.95,h*.8)+"px")}
 function today(){
  const n=cur,g=LT(n),me=g&&n[0]==="S",t=num(new Date()),ok=here(n),v=verse(n),o=!!st.read[n]&&$("post").dataset.fold!==String(n),lock=g&&g.d>t;
  sky(kind(n),cols(n));$("sym").innerHTML=g?OC[g.o].y:CROSS;
@@ -863,7 +875,7 @@ function box(){const t=num(new Date());sky(kind(t));tabs("boxes",[["day","매일
  $("list").innerHTML=a.filter(n=>!/^[LS]/.test(n)||LT(n)).map(n=>{const g=LT(n),sent=g&&n[0]==="S",o=sent||st.read[n];return`<button data-n="${n}">${mini(n,o)}<b>${g?sent?esc(g.to)+"에게":esc(g.from||"누군가")+"의 편지":o?verse(n)[0]:"새 편지"}</b><span>${sent&&st.sentAt[n.slice(1)]?day(st.sentAt[n.slice(1)])+"에 보냄, "+OC[g.o].n:g?g.d>t?day(g.d)+"에 열려요":verse(n)[0]:day(n)}</span></button>`}).join("")}
 const tabs=(id,a,v)=>$(id).innerHTML=a.map(([k,n])=>`<button type="button" data-v="${k}" aria-pressed="${k==v}">${n}</button>`).join("");
 function set(){$("time").value=st.time;$("pushText").textContent=clock(st.time)+", 봉투를 열어 보세요";
- tabs("scenes",[["daily","날마다 바뀌게"],...K.map(k=>[k,S[k].n])],st.scene);tabs("sizes",[[18,"보통"],[21,"크게"],[24,"아주 크게"]],st.size)}
+ $("sceneRow").hidden=new Set(Object.values(PHOTO)).size<2;tabs("scenes",[["daily","날마다 바뀌게"],...K.filter((k,i)=>K.findIndex(q=>PHOTO[q]===PHOTO[k])===i).map(k=>[k,S[k].n])],st.scene);tabs("sizes",[[18,"보통"],[21,"크게"],[24,"아주 크게"]],st.size)}
 function go(v){view=v;document.body.dataset.view=v;if(v!=="today")stop();for(const i of["today","find","write","box","set"])$(i).hidden=i!==v;
  document.querySelectorAll("[data-go]").forEach(b=>b.dataset.go===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));({today,find,write,box,set})[v]();scrollTo(0,0)}
 function find(){sky(kind(num(new Date())));document.documentElement.style.setProperty("--fs",st.size+"px");
@@ -890,12 +902,15 @@ async function card(code,open){const g=unpack(code),[a,b,d]=OC[g.o].e,W=1080,F='
  if(open){let y=236;const add=(t,w,z,lh,al,x,col)=>{f(w,z);for(const l of wrap(c,t,680)){L.push([l,w,z,al,x,y,col]);y+=lh}};
   add(g.to+"에게",700,42,66,"left",200,"#2a2230");y+=4;add(g.msg,400,38,62,"left",200,"#2a2230");y+=36;add(v[1],400,42,74,"center",540,"#2a2230");y+=6;add(v[0],400,32,54,"center",540,"#6a5a66");y+=14;add(g.from+" 드림",700,38,60,"center",540,"#2a2230");
   env=y-190;if(env<430)env=430;H=env+612+130}
- cv.height=H;seed=77;const bg=await pic(`viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">${scene[OC[g.o].k]()}`,W,H);c.drawImage(bg,0,0,W,H);
- const E=`<g transform="translate(90 ${env}) scale(9)">`,front=`<path d="M0 0 36 40H64L100 0V68H0Z" fill="${a}"/><path d="M0 68 36 40H64L100 68Z" fill="${d}"/><path d="M0 68 36 40H64L100 68" fill="none" stroke="${b}" stroke-width=".35"/>`;
- const sh=`<ellipse cx="50" cy="69" rx="49" ry="3" fill="#0d1428" opacity=".45"/>`;
- const x=open?`viewBox="0 0 ${W} ${H}">${E}${sh}<rect width="100" height="68" fill="${b}"/><path d="M0 0H100L67.500-39Q50-47 32.500-39Z" fill="${d}"/></g><rect x="138" y="128" width="804" height="${env+560-128}" fill="#000" opacity=".12"/><rect x="142" y="130" width="796" height="${env+560-130}" fill="#fffdf8"/>${E}${front}</g>`
-  :`viewBox="0 0 ${W} ${H}">${E}${sh}<rect width="100" height="68" fill="${b}"/>${front}<path d="M0 .8H100L67.500 40.300Q50 48.500 32.500 40.300Z" fill="#000" opacity=".22"/><path d="M0 0H100L67.500 39Q50 47 32.500 39Z" fill="${d}"/></g><g transform="translate(455 ${env+295}) scale(2.300)"><path d="M37 3c9-3 13 5 20 7s13 7 12 16 4 14-1 22-7 15-16 17-13 7-22 4-17-2-21-11S1 44 4 35 5 18 13 13 28 6 37 3Z" fill="#ffd98a"/><circle cx="37" cy="37" r="23" fill="none" stroke="#b98532" stroke-width="2"/>${OC[g.o].y}</g>`;
+ cv.height=H;seed=77;const ph=PHOTO[OC[g.o].k];
+ if(ph){const m=new Image();m.src=ph;await m.decode();const z=Math.max(W/m.width,H/m.height),w=m.width*z,h=m.height*z;c.drawImage(m,(W-w)*.5,(H-h)*.82,w,h);const q=c.createLinearGradient(0,0,0,H);q.addColorStop(0,"#0b122655");q.addColorStop(.3,"#0b12261f");q.addColorStop(.6,"#0b122614");q.addColorStop(1,"#0b122680");c.fillStyle=q;c.fillRect(0,0,W,H)}
+ else c.drawImage(await pic(`viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">${scene[OC[g.o].k]()}`,W,H),0,0,W,H);
+ const E=`<g transform="translate(90 ${env}) scale(9)">`,DF=`<defs><linearGradient id="a" x1="0" x2="1"><stop stop-opacity="0"/><stop offset="1" stop-opacity=".2"/></linearGradient><linearGradient id="b" x1="1" x2="0"><stop stop-opacity="0"/><stop offset="1" stop-opacity=".2"/></linearGradient><linearGradient id="c" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-opacity=".1"/></linearGradient><linearGradient id="d" x2="0" y2="1"><stop stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient><radialGradient id="w" cx=".36" cy=".28" r=".85"><stop stop-color="#f3d595"/><stop offset=".55" stop-color="#d0a354"/><stop offset="1" stop-color="#9a6f2c"/></radialGradient><filter id="s" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="1.1"/></filter><filter id="z" x="-20%" y="-30%" width="140%" height="170%"><feGaussianBlur stdDeviation="3"/></filter></defs>`,BT="M0 68 34.5 41.2Q36.5 40 38.5 40H61.5Q63.5 40 65.500 41.200L100 68",front=`<path d="M0 0 36 40H64L100 0V68H0Z" fill="${a}"/><path d="M0 0 36 40 0 68Z" fill="url(#a)"/><path d="M100 0 64 40 100 68Z" fill="url(#b)"/><path d="${BT}Z" opacity=".42" filter="url(#s)"/><path d="${BT}Z" fill="${d}"/><path d="${BT}Z" fill="url(#c)"/><path d="${BT}" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width=".22"/>`,FP="M0 0H100L57.5 47.5Q50 55 42.5 47.5Z";
+ const sh=`${DF}<rect x="1" y="5" width="98" height="67" opacity=".6" filter="url(#z)"/>`;
+ const x=open?`viewBox="0 0 ${W} ${H}">${E}${sh}<rect width="100" height="68" fill="${b}"/><g transform="scale(1 -1)"><path d="${FP}" fill="${d}"/></g></g><rect x="138" y="128" width="804" height="${env+560-128}" fill="#000" opacity=".12"/><rect x="142" y="130" width="796" height="${env+560-130}" fill="#f7f1e3"/>${E}${front}</g>`
+  :`viewBox="0 0 ${W} ${H}">${E}${sh}<rect width="100" height="68" fill="${b}"/>${front}<path d="${FP}" transform="translate(0 1)" opacity=".5" filter="url(#s)"/><path d="${FP}" fill="${d}"/><path d="${FP}" fill="url(#d)"/></g><g transform="translate(455 ${env+345}) scale(2.300)"><path d="M37 3c9-3 13 5 20 7s13 7 12 16 4 14-1 22-7 15-16 17-13 7-22 4-17-2-21-11S1 44 4 35 5 18 13 13 28 6 37 3Z" fill="url(#w)"/><circle cx="37" cy="37" r="23" fill="#c79a4b" fill-opacity=".5" stroke="#8d6426" stroke-width="1.4"/>${OC[g.o].y}</g>`;
  c.drawImage(await pic(x,W,H),0,0);
+ {const G=document.createElement("canvas");G.width=G.height=270;G.getContext("2d").drawImage(window.GR0,0,0,270,270);c.fillStyle=c.createPattern(G,"repeat");c.fillRect(90,env,900,612);if(open){c.fillRect(142,130,796,env-130)}}
  const say=(t,w,z,al,X,Y,col)=>{f(w,z);c.textAlign=al;c.fillStyle=col;c.fillText(t,X,Y)};
  for(const[t,w,z,al,X,Y,col]of L)say(t,w,z,al,X,Y,col);
  c.shadowColor="#000b";c.shadowBlur=18;
