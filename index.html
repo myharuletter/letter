@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>하루 한 통</title>
 <meta name="description" content="봉투를 눌러 열어 보세요.">
-<meta property="og:url" content="https://burntpizzaking.github.io/letter/">
+<meta property="og:url" content="https://myharuletter.github.io/letter/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="하루 한 통">
 <meta property="og:title" content="말씀 편지가 도착했어요">
 <meta property="og:description" content="봉투를 눌러 열어 보세요.">
-<meta property="og:image" content="https://burntpizzaking.github.io/letter/thumb.jpg">
+<meta property="og:image" content="https://myharuletter.github.io/letter/thumb.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="robots" content="noindex">
 <link rel="icon" href="thumb.jpg">
@@ -746,7 +746,7 @@ const memo={};function unpack(c){if(memo[c])return memo[c];if(!/^a[0-9A-Za-z]{7,
  return memo[c]={o,m,v,d:d?d+D0:0,to:t[0].slice(0,12),from:t[1].slice(0,12),msg:t.slice(2).join("\n").slice(0,150)}}
 /* 날짜는 숫자, 찾은 말씀은 v번호, 받은 편지는 L코드, 보낸 편지는 S코드 */
 const LT=n=>typeof n==="string"&&/^[LS]/.test(n)?unpack(n.slice(1)):null;
-const S={winter:{n:"첫눈 온 한옥",e:["#a8283a","#87192b","#bf3d4e"]},sea:{n:"등대 마을",e:["#24568a","#17406b","#3a70a8"]},field:{n:"언덕 위 교회",e:["#b5542a","#8f3d1b","#cc6b3d"]},gold:{n:"황금 들녘",e:["#3f5f48","#2c4433","#52785c"]},wave:{n:"빛나는 바다",e:["#1f5a66","#143f49","#2f6f7c"]}};
+const S={winter:{n:"첫눈 온 한옥",e:["#a8283a","#87192b","#bf3d4e"]},sea:{n:"등대 마을",e:["#24568a","#17406b","#3a70a8"]},field:{n:"언덕 위 교회",e:["#b5542a","#8f3d1b","#cc6b3d"]},gold:{n:"황금 들녘",e:["#3f5f48","#2c4433","#52785c"]},wave:{n:"빛나는 바다",e:["#1f5a66","#143f49","#2f6f7c"]},snow:{n:"눈길 위 발자국",e:["#6d3352","#4f243b","#814465"]},star:{n:"별이 빛나는 밤",e:["#3c4285","#2b3062","#4c529a"]},mountain:{n:"구름 위의 산",e:["#70503f","#50382c","#836150"]},desert:{n:"빛이 내리는 광야",e:["#42586f","#2f4052","#526a83"]},garden:{n:"쉴 만한 물가",e:["#a0566a","#77404f","#b0687b"]},willow:{n:"버드나무 호숫가",e:["#8a6a24","#664d17","#9c7a30"]}};
 const K=Object.keys(S);
 let st={read:{},keep:{},note:{},early:{},got:[],sent:[],sentAt:{},draft:{o:0,m:1,to:"",from:"",msg:"",v:-1,d:0},tune:1,time:"07:00",scene:"daily",size:18};
 try{Object.assign(st,JSON.parse(localStorage.getItem("one-letter")||"{}"))}catch(e){}
@@ -790,15 +790,15 @@ field(){let o=`<defs>${grad("g","#304a7c","#c98872","#ffd08f")}</defs><rect widt
  for(let i=0;i<26;i++)o+=`<circle cx="${1220+R()*260}" cy="${380+R()*220}" r="9" fill="#ffb347"/>`;
  for(let i=0;i<230;i++){const x=i*7,h=50+R()*70;o+=`<path d="M${x} 1000q4 ${-h*.6} ${R()*18} ${-h}" stroke="${R()>.5?"#f0bd5c":"#8f5423"}" stroke-width="4" fill="none" stroke-linecap="round"/>`}
  return o}};
-/* 황금 들녘에 어울리는 편지 */
-for(const x of OC)if(["고마워요","부모님께","결혼 축하해요","새 출발을 축하해요","지쳤을 때","기다림이 길어질 때","일과 직장에서 힘들 때","돈 때문에 걱정될 때"].includes(x.n)){x.k="gold";if(x.e[0]==="#8f6216")x.e=["#3f5f48","#2c4433","#52785c"]}
-for(const x of OC)if(["응원해요","부활을 축하해요","잘 다녀와요","그냥 생각났어요","실패하고 낙심될 때","믿음이 흔들릴 때","고난이 길어질 때"].includes(x.n))x.k="wave";
+/* 편지 종류마다 어울리는 풍경 */
+for(const[k,l]of Object.entries({"winter": ["부모님께", "새해를 축복해요", "기다림이 길어질 때", "화가 날 때"], "sea": ["잘 다녀와요", "슬픔을 함께해요", "믿음이 흔들릴 때", "돈 때문에 걱정될 때"], "field": ["기도하고 있어요", "기도가 필요할 때", "부활을 축하해요", "후회와 죄책감이 들 때"], "gold": ["고마워요", "새 출발을 축하해요", "일과 직장에서 힘들 때"], "wave": ["응원해요", "실패하고 낙심될 때", "두려울 때"], "snow": ["친구에게", "외로울 때", "메리 크리스마스"], "star": ["생일 축하해요", "사랑해요", "자녀에게", "아기가 태어났어요", "잠이 오지 않을 때", "자신이 초라하게 느껴질 때"], "mountain": ["시험 잘 봐요", "도움이 필요할 때", "길을 정해야 할 때", "용서하기 어려울 때"], "desert": ["우울할 때", "고난이 길어질 때", "유혹에 흔들릴 때"], "garden": ["결혼 축하해요", "빨리 나으세요", "미안해요", "불안하고 걱정될 때", "사람에게 상처받았을 때"], "willow": ["위로하고 싶어요", "지쳤을 때", "그냥 생각났어요"]}))for(const x of OC)if(l.includes(x.n))x.k=k;
+for(const x of OC)if(x.e[0]==="#8f6216")x.e=["#3f5f48","#2c4433","#52785c"];
 /* 차분한 종이색: 바탕을 눌러 주고 접힌 면의 차이를 줄입니다. */
 const mix=(a,b,t)=>"#"+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,"0")).join("");
 for(const x of[...OC,...Object.values(S)]){const b=mix(mix(x.e[0],"#3a2a30",.16),"#000000",.06);x.e=[b,mix(b,"#000000",.3),mix(b,"#ffffff",.045)]}
 {const c=document.createElement("canvas"),n=c.width=c.height=180,q=c.getContext("2d"),d=q.createImageData(n,n);for(let i=0;i<d.data.length;i+=4){const v=Math.random();d.data[i]=d.data[i+1]=d.data[i+2]=v>.5?255:0;d.data[i+3]=Math.abs(v-.5)*34}q.putImageData(d,0,0);for(let i=0;i<46;i++){q.strokeStyle=i%2?"#fff":"#000";q.globalAlpha=.05;q.beginPath();const x=Math.random()*n,y=Math.random()*n,a=Math.random()*6;q.moveTo(x,y);q.lineTo(x+Math.cos(a)*14,y+Math.sin(a)*14);q.stroke()}document.documentElement.style.setProperty("--grain",`url(${c.toDataURL()})`);window.GR0=c}
 /* 사진 배경: 파일 이름을 적으면 그림 대신 사진을 씁니다. */
-const PHOTO={winter:"hanok.jpg",sea:"harbor.jpg",field:"church.jpg",gold:"harvest.jpg",wave:"wave.jpg"},WIDE={"wave.jpg":"74%","harvest.jpg":"78%","hanok.jpg":"74%","church.jpg":"84%","harbor.jpg":"76%"};
+const PHOTO={winter:"hanok.jpg",sea:"harbor.jpg",field:"church.jpg",gold:"harvest.jpg",wave:"wave.jpg",snow:"snow.jpg",star:"star.jpg",mountain:"mountain.jpg",desert:"desert.jpg",garden:"garden.jpg",willow:"willow.jpg"},WIDE={"willow.jpg":"46%","garden.jpg":"34%","desert.jpg":"50%","mountain.jpg":"45%","star.jpg":"11%","snow.jpg":"72%","wave.jpg":"74%","harvest.jpg":"78%","hanok.jpg":"74%","church.jpg":"84%","harbor.jpg":"76%"};
 function sky(k,e=S[k].e){const r=document.documentElement.style;r.setProperty("--env",e[0]);r.setProperty("--envd",e[1]);r.setProperty("--envl",e[2]);
  if(shown===k)return;shown=k;seed=77;$("sky").classList.toggle("photo",!!PHOTO[k]);if(PHOTO[k]){$("sky").innerHTML=`<img src="${PHOTO[k]}" alt="" style="--wy:${WIDE[PHOTO[k]]||"74%"}">`;return}$("sky").innerHTML=`<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">${scene[k]()}</svg>`}
 function size(){const l=$("letter").offsetHeight,h=$("env").offsetHeight,p=$("post").style;p.setProperty("--d",Math.max(0,l-h*.88)+"px");p.setProperty("--up",Math.max(l-h*.95,h*.8)+"px")}
