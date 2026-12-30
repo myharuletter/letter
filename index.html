@@ -82,8 +82,8 @@ nav button[aria-current=page]{background:none;color:var(--gold)}#toast{bottom:96
 #acts #keep[aria-pressed=true]{background:var(--gold);color:var(--ink)}
 #reply{width:min(100%,440px);background:var(--paper);color:var(--ink);border-radius:4px;padding:16px 18px}
 #reply label{font:700 17px "Gowun Batang",serif}
-#note{display:block;width:100%;min-height:96px;margin-top:8px;padding:0;border:0;background:repeating-linear-gradient(#0000 0 31px,#d9cfd4 31px 32px);background-attachment:local;font:400 16px/32px "Gowun Batang",serif;resize:vertical;color-scheme:light}
-#note::placeholder{color:#7b6d77}
+#note{display:block;width:100%;min-height:calc(var(--ln,32px)*3);margin-top:8px;padding:0;border:0;border-radius:0;background:repeating-linear-gradient(#0000 0 calc(var(--ln,32px) - 1px),#d9cfd4 calc(var(--ln,32px) - 1px) var(--ln,32px));background-attachment:local;font:400 16px/32px "Gowun Batang",serif;resize:vertical;color-scheme:light}
+#note::placeholder{color:#7b6d77}#lines{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;font:400 16px/32px "Gowun Batang",serif;white-space:pre}#reply{position:relative}
 #tune{position:relative;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:440px}#song{flex-basis:100%;text-align:center;font-size:15px;text-shadow:0 1px 8px #000b}#answer,#back{min-height:50px;padding:0 28px;font-size:17px}
 #saved{font-size:14px;color:#6a5a66;display:block;min-height:22px}
 </style>
@@ -101,7 +101,7 @@ nav button[aria-current=page]{background:none;color:var(--gold)}#toast{bottom:96
 <div id="tune" hidden><button id="play" class="pill"></button><button id="next" class="pill">다른 곡</button><span id="song"></span></div>
 <div id="after" hidden>
 <div id="acts"><button id="keep" aria-pressed="false">간직하기</button><button id="share">편지로 보내기</button><button id="fold">편지 접기</button></div><button class="pill" id="answer" hidden>답장 편지 쓰기</button><button class="pill" id="back" hidden>편지 계속 쓰기</button>
-<div id="reply"><label for="note">나의 묵상과 기도</label><textarea id="note" placeholder="이 말씀을 읽고 떠오른 생각이나 기도를 적어 보세요."></textarea><span id="saved" role="status"></span></div>
+<div id="reply"><label for="note">나의 묵상과 기도</label><textarea id="note" placeholder="이 말씀을 읽고 떠오른 생각이나 기도를 적어 보세요."></textarea><span id="saved" role="status"></span><div id="lines" aria-hidden="true"></div></div>
 </div>
 </section>
 
@@ -1172,6 +1172,8 @@ const memo={};function unpack(c){if(memo[c])return memo[c];const l=c[0]==="b";if
  const t=String.fromCharCode(...q.map(x=>de(x.length===5?x.slice(2):x))).split("\n");if(t.length<3)return null;
  return memo[c]={l,o,m,v,d:d?d+D0:0,to:t[0].slice(0,NL(l)),from:t[1].slice(0,NL(l)),msg:t.slice(2).join("\n").slice(0,ML(l))}}
 /* 편지에 쓰는 인사말은 그 편지의 언어를 따릅니다. */
+/* 아이폰이 LORD’s 같은 낱말을 따옴표에서 끊지 않도록 묶습니다. */
+const NB=t=>String(t).split(/(\s+)/).map(w=>/[A-Za-z]/.test(w)&&/['’‘“”]/.test(w)&&w.length<24?"<nobr>"+esc(w)+"</nobr>":esc(w)).join("");
 const Dear=g=>g.l?"Dear "+g.to+",":g.to+"에게",By=g=>g.l?"With love, "+g.from:g.from+" 드림",VS=l=>l?E:A;
 /* 날짜는 숫자, 찾은 말씀은 v번호, 받은 편지는 L코드, 보낸 편지는 S코드 */
 const LT=n=>typeof n==="string"&&/^[LS]/.test(n)?unpack(n.slice(1)):null;
@@ -1232,21 +1234,24 @@ for(const x of[...OC,...Object.values(S)]){const b=mix(mix(x.e[0],"#3a2a30",.16)
 const PHOTO={winter:"hanok.jpg",sea:"harbor.jpg",field:"church.jpg",gold:"harvest.jpg",wave:"wave.jpg",snow:"snow.jpg",star:"star.jpg",mountain:"mountain.jpg",desert:"desert.jpg",garden:"garden.jpg",willow:"willow.jpg"},WIDE={"willow.jpg":"46%","garden.jpg":"34%","desert.jpg":"50%","mountain.jpg":"45%","star.jpg":"11%","snow.jpg":"72%","wave.jpg":"74%","harvest.jpg":"78%","hanok.jpg":"74%","church.jpg":"84%","harbor.jpg":"76%"};
 function sky(k,e=S[k].e){const r=document.documentElement.style;r.setProperty("--env",e[0]);r.setProperty("--envd",e[1]);r.setProperty("--envl",e[2]);
  if(shown===k)return;shown=k;seed=77;$("sky").classList.toggle("photo",!!PHOTO[k]);if(PHOTO[k]){$("sky").innerHTML=`<img src="${PHOTO[k]}" alt="" style="--wy:${WIDE[PHOTO[k]]||"74%"}">`;return}$("sky").innerHTML=`<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">${scene[k]()}</svg>`}
-function size(){const l=$("letter").offsetHeight,h=$("env").offsetHeight,p=$("post").style;p.setProperty("--d",Math.max(0,l-h*.88)+"px");p.setProperty("--up",Math.max(l-h*.95,h*.8)+"px")}
+/* 휴대폰에서 글자를 크게 봐도 공책 줄이 글과 맞도록 실제 줄 높이를 잽니다. */
+function rule(){const p=$("lines");if(!p.textContent)p.textContent=Array(10).fill("가g").join("\n");const h=p.getBoundingClientRect().height/10;if(h>10)$("note").style.setProperty("--ln",h+"px")}
+function size(){rule();const l=$("letter").offsetHeight,h=$("env").offsetHeight,p=$("post").style;p.setProperty("--d",Math.max(0,l-h*.88)+"px");p.setProperty("--up",Math.max(l-h*.95,h*.8)+"px")}
 function today(){
  const n=cur,g=LT(n),me=g&&n[0]==="S",t=num(new Date()),ok=here(n),v=verse(n),o=!!st.read[n]&&$("post").dataset.fold!==String(n),lock=g&&g.d>t;
  sky(kind(n),cols(n));$("sym").innerHTML=g?OC[g.o].y:CROSS;
  $("when").textContent=g?(me?_("내가 쓴 편지","Your letter"):o?g.from?_(g.from+"의 편지","A letter from "+g.from):_("당신에게 온 편지","A letter for you"):g.to?_(g.to+"에게 편지가 왔어요","A letter for "+g.to):_("편지가 왔어요","You have a letter")):n===t?(ok?(o?_("오늘의 편지","Today's letter"):_("편지가 도착했어요","Your letter is here")):_("편지가 오는 중이에요","Your letter is on its way")):gift?(o?_("당신에게 온 편지","A letter for you"):_("편지가 도착했어요","Your letter is here")):day(n);
  $("hint").textContent=g?(lock?(me?_("받는 사람은 "+day(g.d)+"부터 열 수 있어요","They can open it from "+day(g.d)):_(day(g.d)+"에 열 수 있어요, "+(g.d-t)+"일 남았어요","Opens "+day(g.d)+", "+(g.d-t)+(g.d-t===1?" day":" days")+" to go")):(g.o>=OF?_("마음을 담아 보낸 말씀이에요","A verse sent with love"):nm(OC[g.o]))+(HOME&&g.m&&!o?_(", 음악이 담긴 편지예요",", with music inside"):"")):n===t?day(n):gift?_("누군가 당신을 생각하며 보냈어요","Someone was thinking of you"):isV(n)?"":o?_("지난 편지","A past letter"):_("아직 열지 않은 편지","Not opened yet");
  $("wait").hidden=ok;$("post").hidden=!ok;$("waitText").textContent=_("오늘 편지는 "+clock(st.time)+"에 도착해요.","Today's letter arrives at "+clock(st.time)+".");
- $("lto").textContent=g&&g.to?Dear(g):"";$("lmsg").textContent=g?g.msg:"";$("lfrom").textContent=g&&g.from?By(g):"";$("letter").lang=(g?g.l:EN)?"en":"ko";
- $("verse").textContent=v[1];$("ref").textContent=v[0];$("to").textContent=o?"":lock&&!me?_("아직 열 수 없어요","Not yet"):_("눌러서 열기","Tap to open");
+ $("lto").innerHTML=g&&g.to?NB(Dear(g)):"";$("lmsg").innerHTML=g?NB(g.msg):"";$("lfrom").innerHTML=g&&g.from?NB(By(g)):"";$("letter").lang=(g?g.l:EN)?"en":"ko";
+ $("verse").innerHTML=NB(v[1]);$("ref").textContent=v[0];$("to").textContent=o?"":lock&&!me?_("아직 열 수 없어요","Not yet"):_("눌러서 열기","Tap to open");
  document.documentElement.style.setProperty("--fs",(g?st.size-1:st.size)+"px");
  if(ok)size();$("post").classList.toggle("open",o);$("env").setAttribute("aria-expanded",o);$("env").setAttribute("aria-label",o?$("letter").textContent:$("when").textContent+", "+$("to").textContent);
  $("after").hidden=!(ok&&o);$("reply").hidden=!!g;$("answer").hidden=!g||me;$("back").hidden=!(me&&mine);$("share").hidden=!!g&&!me;$("keep").hidden=!!me;
  $("share").textContent=me?mine?_("보내기","Send"):_("다시 보내기","Send again"):_("편지로 보내기","Send as a letter");
  $("keep").setAttribute("aria-pressed",!!st.keep[n]);$("keep").textContent=st.keep[n]?_("간직했어요","Kept"):_("간직하기","Keep");
  $("tune").hidden=!ok||(g?!g.m||!o:false);$("play").textContent=on?_("음악 끄기","Stop music"):_("음악 듣기","Play music");$("next").hidden=!!g;$("song").textContent=on?_(MU[on].n,ME[on]):"";
+ if(!$("after").hidden)rule();
  if($("note").dataset.n!==String(n)){$("note").value=st.note[n]||"";$("note").dataset.n=n;$("saved").textContent=""}
 }
 /* 부드러운 피아노와 현악. 높은 배음을 걷어내고 긴 울림을 더합니다. */
@@ -1283,8 +1288,8 @@ function write(){const d=st.draft,oc=OC[d.o];if(!A[d.v])d.v=oc.l[0];sky(oc.k,oc.
  if(occg<0)occg=d.o>=OF?1:0;tabs("occg",[[0,_("전하는 마음","What I want to say")],[1,_("상대방의 상황","What they are going through")]],occg);tabs("occ",OC.map((x,i)=>[i,nm(x)]).filter(x=>x[0]>=OF==!!occg),d.o);tabs("tunes",MU.map((x,i)=>[i,_(x?x.n:"음악 없이",ME[i])]).filter(x=>!MU[x[0]]?.k),d.m);tabs("tunes2",MU.map((x,i)=>[i,_(x?.n,ME[i])]).filter(x=>MU[x[0]]?.k),d.m);tabs("whenopen",[[0,_("받자마자","Right away")],[1,_("날짜 정하기","On a date")]],d.d?1:0);
  const iso=n=>new Date(n*864e5).toISOString().slice(0,10);$("wdate").hidden=!d.d;$("wdate").min=iso(num(new Date())+1);if(d.d)$("wdate").value=iso(d.d);
  const P=oc.l,off=pick*4%P.length,four=[...Array(Math.min(4,P.length))].map((_,i)=>P[(off+i)%P.length]);
- $("picks").innerHTML=[...new Set([d.v,...four])].map(i=>`<button type="button" data-i="${i}" aria-pressed="${i===d.v}"><b>${VS(EN)[i][0]}</b><span>${VS(EN)[i][1]}</span></button>`).join("");$("other").hidden=P.length<5;$("tuneStep").hidden=$("dateStep").hidden=!HOME;
- const g=letter();$("pto").textContent=Dear({...g,to:g.to||_("받는 사람","friend")});$("pmsg").textContent=g.msg||om;$("pmsg").style.opacity=g.msg?1:.6;$("pv").textContent=VS(EN)[d.v][1];$("pr").textContent=VS(EN)[d.v][0];$("pf").textContent=By({...g,from:g.from||_("보내는 사람","your name")});$("werr").textContent=""}
+ $("picks").innerHTML=[...new Set([d.v,...four])].map(i=>`<button type="button" data-i="${i}" aria-pressed="${i===d.v}"><b>${VS(EN)[i][0]}</b><span>${NB(VS(EN)[i][1])}</span></button>`).join("");$("other").hidden=P.length<5;$("tuneStep").hidden=$("dateStep").hidden=!HOME;
+ const g=letter();$("pto").textContent=Dear({...g,to:g.to||_("받는 사람","friend")});$("pmsg").innerHTML=NB(g.msg||om);$("pmsg").style.opacity=g.msg?1:.6;$("pv").innerHTML=NB(VS(EN)[d.v][1]);$("pr").textContent=VS(EN)[d.v][0];$("pf").textContent=By({...g,from:g.from||_("보내는 사람","your name")});$("werr").textContent=""}
 const put2=(k,v)=>{st.draft[k]=v;save();write()};
 $("wto").oninput=e=>put2("to",e.target.value);$("wfrom").oninput=e=>put2("from",e.target.value);$("wmsg").oninput=e=>put2("msg",e.target.value);
 $("occg").onclick=e=>{const v=e.target.dataset.v;if(v){occg=+v;write()}};
@@ -1321,7 +1326,7 @@ function find(){sky(kind(num(new Date())));document.documentElement.style.setPro
  tabs("groups",GR.map((x,i)=>[i,_(x[0],GRE[i])]),grp);tabs("topics",GR[grp][1].map(i=>[i,nt(T[i])]),q?-1:topic);
  $("care").hidden=!(hot||low);$("careText").innerHTML=EN?(hot?"I am so sorry it hurts this much. If you might harm yourself, please don't stay alone. Call now: ":"If this heaviness stays, you don't have to carry it alone. Please talk with someone close to you or a helpline: ")+'US and Canada <a href="tel:988">988</a>, UK and Ireland <a href="tel:116123">116 123</a>, Korea <a href="tel:109">109</a>. In other countries, see <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.':(hot?"많이 힘드셨겠어요. 지금 스스로를 해칠 것 같다면 혼자 있지 말고 바로 전화해 주세요. ":"힘든 마음이 이어진다면 혼자 견디지 않으셔도 돼요. 가까운 사람이나 상담 전화에 이야기해 주세요. ")+'한국 <a href="tel:109">109</a>, 캐나다와 미국 <a href="tel:988">988</a>.';
  $("found").textContent=label;
- $("res").innerHTML=ids.map(i=>`<article class="slip"><p>${VS(EN)[i][1]}</p><cite>${VS(EN)[i][0]}</cite><button data-a="open" data-i="${i}">${_("편지로 보기","Open as a letter")}</button><button data-a="share" data-i="${i}">${_("편지로 보내기","Send as a letter")}</button></article>`).join("")}
+ $("res").innerHTML=ids.map(i=>`<article class="slip"><p>${NB(VS(EN)[i][1])}</p><cite>${VS(EN)[i][0]}</cite><button data-a="open" data-i="${i}">${_("편지로 보기","Open as a letter")}</button><button data-a="share" data-i="${i}">${_("편지로 보내기","Send as a letter")}</button></article>`).join("")}
 const dayE=n=>new Date(n*864e5).toLocaleDateString("en-US",{month:"long",day:"numeric",weekday:"long",timeZone:"UTC"});let sc="";const url=()=>(unpack(sc).l?HOME.replace(/[^/]*$/,"")+"en.html":HOME)+"#to-"+sc,msg=()=>{const g=unpack(sc);if(g.l)return["A letter for "+g.to+" has arrived."+(g.d>num(new Date())?"\nIt opens "+dayE(g.d)+".":""),url(),"With love,\n"+g.from].join("\n\n");return[g.to+"에게 말씀 편지가 도착했어요."+(g.d>num(new Date())?"\n"+day(g.d)+"에 열 수 있어요.":""),url(),g.from+" 드림"].join("\n\n")};
 /* 편지를 그림 한 장으로 그립니다. */
 const pic=(x,w,h)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" ${x}</svg>`)});
