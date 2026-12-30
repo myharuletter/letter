@@ -30,7 +30,7 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 body[data-view=box] #sky::after,body[data-view=find] #sky::after,body[data-view=write] #sky::after,body[data-view=set] #sky::after{opacity:.72}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1080px;margin:auto;padding:14px 20px}
 h1{font:700 22px/1.2 "Gowun Batang",serif;margin:0}
-nav{display:flex;gap:4px}
+nav{display:flex;gap:4px}#lang{border:1px solid #fff8;border-radius:22px;padding:0 14px;font-size:14px;min-height:44px;background:#0d142866}@media(min-width:641px){#lang{order:3}nav{margin-left:auto}}
 nav button{padding:0 14px;border-radius:22px;text-shadow:0 1px 4px #0008}
 nav button[aria-current=page]{background:#fff;color:var(--ink);text-shadow:none}
 main{padding:0 20px 56px}
@@ -41,7 +41,7 @@ nav button{flex:1;padding:4px 0;font-size:13px;line-height:1.3;border-radius:12p
 nav button[aria-current=page]{background:none;color:var(--gold)}#toast{bottom:96px!important}}
 </style>
 <div id="sky" aria-hidden="true"></div>
-<header><h1>은혜 한 통</h1><nav aria-label="화면">
+<header><h1>은혜 한 통</h1><button id="lang"></button><nav aria-label="화면">
 <button data-go="today"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM4 7l8 7 8-7"/></svg>오늘</button><button data-go="find"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>찾기</button><button data-go="write"><svg viewBox="0 0 24 24"><path d="m5 19 1-4L16 5l3 3L9 18z"/></svg>편지 쓰기</button><button data-go="box"><svg viewBox="0 0 24 24"><path d="M4 12h4l2 3h4l2-3h4v7H4zM4 12l3-7h10l3 7"/></svg>우편함</button><button data-go="set"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="17" r="2"/></svg>설정</button></nav></header>
 <main>
 <style>
@@ -114,7 +114,7 @@ nav button[aria-current=page]{background:none;color:var(--gold)}#toast{bottom:96
 .slip p{margin:0;font:400 var(--fs,18px)/1.8 "Gowun Batang",serif}
 .slip cite{display:block;font:400 15px "Gowun Batang",serif;color:#6a5a66;margin:10px 0 6px}
 .slip button{padding:0 14px 0 0;color:var(--env);font-weight:700}
-.line{gap:4px 18px;margin-bottom:12px}.line button{border:0!important;border-radius:0;padding:0 2px;border-bottom:3px solid #0000!important;font-size:17px}.line button[aria-pressed=true]{background:none;color:var(--gold)!important;border-color:var(--gold)!important}
+.line{gap:4px 18px;margin-bottom:12px}.tabs.line button{border:0!important;border-radius:0;padding:0 2px;border-bottom:3px solid #0000!important;font-size:17px}.line button[aria-pressed=true]{background:none;color:var(--gold)!important;border-color:var(--gold)!important}
 #care{background:var(--gold);color:var(--ink);border-radius:8px;padding:16px 20px;margin-bottom:18px}
 #care p{margin:0}#care a{color:inherit;font-weight:700}
 #found{font-size:15px;color:#d8dcec;margin:0 0 12px}
@@ -189,6 +189,7 @@ nav button[aria-current=page]{background:none;color:var(--gold)}#toast{bottom:96
 #toast.on{opacity:1}
 </style>
 <section id="set" class="wide" hidden><h2>설정</h2>
+<div class="row"><h3>언어 / Language</h3><div class="tabs" id="langs"></div></div>
 <div class="row"><label for="time">편지가 도착하는 시간</label><input type="time" id="time"></div>
 <div class="row"><h3>알림은 이렇게 와요</h3><div id="push"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="10" fill="var(--env)"/><path d="M9 14h26v17H9z" fill="#fffdf8"/><path d="m9 14 13 10 13-10" fill="none" stroke="var(--env)" stroke-width="2"/></svg><div><b>오늘의 편지가 도착했어요</b><span id="pushText"></span></div></div>
 <p class="small">시제품이라 실제 알림은 울리지 않아요. 앱으로 만들 때 연결됩니다.</p></div>
@@ -219,6 +220,11 @@ dialog label{font-size:15px;display:block;margin-bottom:6px}
 <div id="toast" role="status"></div>
 <script>{
 const $=i=>document.getElementById(i);
+/* 언어: 한국어 글은 화면에, 영어 글은 아래 DOM과 _() 두 번째 자리에 있습니다. */
+let EN=false;const _=(k,e)=>EN?e:k;
+const DOM={"은혜 한 통":"Grace Letter","오늘":"Today","찾기":"Find","편지 쓰기":"Write","우편함":"Mailbox","설정":"Settings","화면":"Screens","미리 받아보기":"Open it early","다른 곡":"Next song","편지로 보내기":"Send as a letter","편지 접기":"Fold the letter","답장 편지 쓰기":"Write back","편지 계속 쓰기":"Keep writing","나의 묵상과 기도":"My reflection and prayer","이 말씀을 읽고 떠오른 생각이나 기도를 적어 보세요.":"Write a thought or a prayer this verse brings to mind.","지금 마음이 어떠세요?":"How is your heart today?","마음이나 낱말로 말씀 찾기":"Find a verse by feeling or word","예: 요즘 너무 불안해요":"e.g. I feel so anxious lately","말씀 편지 쓰기":"Write a letter","어떤 마음을 보내나요?":"What is on your heart?","받는 사람":"To","보내는 사람":"From","지은":"Emma","엄마":"Mom","전하고 싶은 말":"Your message","함께 보낼 말씀":"A verse to send with it","다른 추천 보기":"More suggestions","말씀 찾기에서 고르기":"Choose from Find","편지에 담을 음악":"Music for the letter","잔잔한 클래식":"Quiet classics","언제 열 수 있게 할까요?":"When can it be opened?","열 수 있는 날":"Opening date","미리 열어보기":"Preview","보내기":"Send","편지가 도착하는 시간":"When your letter arrives","알림은 이렇게 와요":"What the reminder looks like","오늘의 편지가 도착했어요":"Today's letter has arrived","시제품이라 실제 알림은 울리지 않아요. 앱으로 만들 때 연결됩니다.":"Daily reminders work in the app only.","풍경":"Scenery","글자 크기":"Text size","성경 본문: 성경전서 개역한글판, 대한성서공회. 기록은 이 브라우저에만 저장됩니다.":"Scripture: World English Bible (public domain). Your letters and notes are saved only in this browser.","편지 보내기":"Send your letter","보낼 편지 이미지":"Picture of your letter","이미지 복사":"Copy picture","이미지 저장":"Save picture","링크 복사":"Copy link","이메일":"Email","닫기":"Close"};
+const TXT=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const k=n.data.trim();if(DOM[k]&&!/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))TXT.push([n,"data",k])}
+ for(const a of["placeholder","aria-label","alt"])document.querySelectorAll("["+a+"]").forEach(n=>DOM[n.getAttribute(a)]&&TXT.push([n,a,n.getAttribute(a)]))}
 const V=[["요한복음 3:16","하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 저를 믿는 자마다 멸망치 않고 영생을 얻게 하려 하심이니라"],
 ["예레미야애가 3:22-23","여호와의 자비와 긍휼이 무궁하시므로 우리가 진멸되지 아니함이니이다 이것이 아침마다 새로우니 주의 성실이 크도소이다"],
 ["시편 90:12","우리에게 우리 날 계수함을 가르치사 지혜의 마음을 얻게 하소서"],
@@ -629,6 +635,418 @@ const X=[["시편 42:11", "내 영혼아 네가 어찌하여 낙망하며 어찌
 ["로마서 6:4", "그러므로 우리가 그의 죽으심과 합하여 세례를 받음으로 그와 함께 장사되었나니 이는 아버지의 영광으로 말미암아 그리스도를 죽은 자 가운데서 살리심과 같이 우리로 또한 새 생명 가운데서 행하게 하려 함이니라"],
 ["베드로전서 1:3", "찬송하리로다 우리 주 예수 그리스도의 아버지 하나님이 그 많으신 긍휼대로 예수 그리스도의 죽은 자 가운데서 부활하심으로 말미암아 우리를 거듭나게 하사 산 소망이 있게 하시며"],
 ["고린도전서 15:57", "우리 주 예수 그리스도로 말미암아 우리에게 이김을 주시는 하나님께 감사하노니"]];
+/* 영어 본문: World English Bible(저작권 없음). 순서는 V, X와 같아야 합니다. */
+const E=[
+["John 3:16","For God so loved the world, that he gave his only born Son, that whoever believes in him should not perish, but have eternal life."],
+["Lamentations 3:22-23","It is because of the LORD’s loving kindnesses that we are not consumed, because his mercies don’t fail. They are new every morning. Great is your faithfulness."],
+["Psalm 90:12","So teach us to count our days, that we may gain a heart of wisdom."],
+["Isaiah 43:18-19","Don’t remember the former things, and don’t consider the things of old. Behold, I will do a new thing. It springs out now. Don’t you know it? I will even make a way in the wilderness, and rivers in the desert."],
+["Psalm 37:5-6","Commit your way to the LORD. Trust also in him, and he will do this: he will make your righteousness shine out like light, and your justice as the noon day sun."],
+["Joshua 1:9","Haven’t I commanded you? Be strong and courageous. Don’t be afraid. Don’t be dismayed, for the LORD your God is with you wherever you go."],
+["Matthew 6:33-34","But seek first God’s Kingdom and his righteousness; and all these things will be given to you as well. Therefore don’t be anxious for tomorrow, for tomorrow will be anxious for itself. Each day’s own evil is sufficient."],
+["1 Thessalonians 5:16-18","Always rejoice. Pray without ceasing. In everything give thanks, for this is the will of God in Christ Jesus toward you."],
+["Psalm 121:1-2","I will lift up my eyes to the hills. Where does my help come from? My help comes from the LORD, who made heaven and earth."],
+["John 15:5","I am the vine. You are the branches. He who remains in me and I in him bears much fruit, for apart from me you can do nothing."],
+["Isaiah 40:31","But those who wait for the LORD will renew their strength. They will mount up with wings like eagles. They will run, and not be weary. They will walk, and not faint."],
+["Philippians 4:6-7","In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus."],
+["Psalm 119:105","Your word is a lamp to my feet, and a light for my path."],
+["2 Corinthians 5:17","Therefore if anyone is in Christ, he is a new creation. The old things have passed away. Behold, all things have become new."],
+["Proverbs 3:5-6","Trust in the LORD with all your heart, and don’t lean on your own understanding. In all your ways acknowledge him, and he will make your paths straight."],
+["Romans 15:13","Now may the God of hope fill you with all joy and peace in believing, that you may abound in hope in the power of the Holy Spirit."],
+["Isaiah 43:1","But now the LORD who created you, Jacob, and he who formed you, Israel, says: “Don’t be afraid, for I have redeemed you. I have called you by your name. You are mine.”"],
+["Psalm 46:1","God is our refuge and strength, a very present help in trouble."],
+["Romans 8:28","We know that all things work together for good for those who love God, for those who are called according to his purpose."],
+["Isaiah 41:10","Don’t you be afraid, for I am with you. Don’t be dismayed, for I am your God. I will strengthen you. Yes, I will help you. Yes, I will uphold you with the right hand of my righteousness."],
+["Matthew 11:28","Come to me, all you who labor and are heavily burdened, and I will give you rest."],
+["Zephaniah 3:17","The LORD, your God, is among you, a mighty one who will save. He will rejoice over you with joy. He will calm you in his love. He will rejoice over you with singing."],
+["John 14:27","Peace I leave with you. My peace I give to you; not as the world gives, I give to you. Don’t let your heart be troubled, neither let it be fearful."],
+["Psalm 23:1-3","The LORD is my shepherd; I shall lack nothing. He makes me lie down in green pastures. He leads me beside still waters. He restores my soul. He guides me in the paths of righteousness for his name’s sake."],
+["Jeremiah 29:11","“For I know the thoughts that I think toward you,” says the LORD, “thoughts of peace, and not of evil, to give you hope and a future.”"],
+["1 John 4:18","There is no fear in love; but perfect love casts out fear, because fear has punishment. He who fears is not made perfect in love."],
+["Psalm 42:11","Why are you in despair, my soul? Why are you disturbed within me? Hope in God! For I shall still praise him, the saving help of my countenance, and my God."],
+["Psalm 34:18","The LORD is near to those who have a broken heart, and saves those who have a crushed spirit."],
+["Psalm 40:1-2","I waited patiently for the LORD. He turned to me, and heard my cry. He brought me up also out of a horrible pit, out of the miry clay. He set my feet on a rock, and gave me a firm place to stand."],
+["Psalm 30:5","For his anger is but for a moment. His favor is for a lifetime. Weeping may stay for the night, but joy comes in the morning."],
+["Psalm 147:3","He heals the broken in heart, and binds up their wounds."],
+["Psalm 27:1","The LORD is my light and my salvation. Whom shall I fear? The LORD is the strength of my life. Of whom shall I be afraid?"],
+["Psalm 56:3-4","When I am afraid, I will put my trust in you. In God, I praise his word. In God, I put my trust. I will not be afraid. What can flesh do to me?"],
+["Psalm 91:1-2","He who dwells in the secret place of the Most High will rest in the shadow of the Almighty. I will say of the LORD, “He is my refuge and my fortress; my God, in whom I trust.”"],
+["2 Timothy 1:7","For God didn’t give us a spirit of fear, but of power, love, and self-control."],
+["Deuteronomy 31:6","Be strong and courageous. Don’t be afraid or scared of them, for the LORD your God himself is who goes with you. He will not fail you nor forsake you."],
+["Hebrews 4:16","Let’s therefore draw near with boldness to the throne of grace, that we may receive mercy and may find grace for help in time of need."],
+["Psalm 50:15","Call on me in the day of trouble. I will deliver you, and you will honor me."],
+["Psalm 55:22","Cast your burden on the LORD and he will sustain you. He will never allow the righteous to be moved."],
+["1 Peter 5:7","Casting all your worries on him, because he cares for you."],
+["Matthew 7:7-8","Ask, and it will be given you. Seek, and you will find. Knock, and it will be opened for you. For everyone who asks receives. He who seeks finds. To him who knocks it will be opened."],
+["Jeremiah 33:3","Call to me, and I will answer you, and will show you great and difficult things, which you don’t know."],
+["Romans 8:26","In the same way, the Spirit also helps our weaknesses, for we don’t know how to pray as we ought. But the Spirit himself makes intercession for us with groanings which can’t be uttered."],
+["1 John 5:14","This is the boldness which we have toward him, that if we ask anything according to his will, he listens to us."],
+["James 5:13","Is any among you suffering? Let him pray. Is any cheerful? Let him sing praises."],
+["2 Corinthians 12:9","He has said to me, “My grace is sufficient for you, for my power is made perfect in weakness.” Most gladly therefore I will rather glory in my weaknesses, that the power of Christ may rest on me."],
+["2 Corinthians 4:16","Therefore we don’t faint, but though our outward person is decaying, yet our inward person is renewed day by day."],
+["Philippians 4:13","I can do all things through Christ who strengthens me."],
+["Matthew 28:20","“Teaching them to observe all things that I commanded you. Behold, I am with you always, even to the end of the age.” Amen."],
+["Psalm 27:10","When my father and my mother forsake me, then the LORD will take me up."],
+["Isaiah 49:15","Can a woman forget her nursing child, that she should not have compassion on the son of her womb? Yes, these may forget, yet I will not forget you!"],
+["Matthew 5:4","Blessed are those who mourn, for they shall be comforted."],
+["Revelation 21:4","He will wipe away every tear from their eyes. Death will be no more; neither will there be mourning, nor crying, nor pain any more. The first things have passed away."],
+["John 11:25","Jesus said to her, “I am the resurrection and the life. He who believes in me will still live, even if he dies.”"],
+["2 Corinthians 1:3-4","Blessed be the God and Father of our Lord Jesus Christ, the Father of mercies and God of all comfort, who comforts us in all our affliction, that we may be able to comfort those who are in any affliction, through the comfort with which we ourselves are comforted by God."],
+["1 John 1:9","If we confess our sins, he is faithful and righteous to forgive us the sins and to cleanse us from all unrighteousness."],
+["Psalm 103:12","As far as the east is from the west, so far has he removed our transgressions from us."],
+["Romans 8:1","There is therefore now no condemnation to those who are in Christ Jesus, who don’t walk according to the flesh, but according to the Spirit."],
+["James 1:5","But if any of you lacks wisdom, let him ask of God, who gives to all liberally and without reproach, and it will be given to him."],
+["Psalm 32:8","I will instruct you and teach you in the way which you shall go. I will counsel you with my eye on you."],
+["Proverbs 16:9","A man’s heart plans his course, but the LORD directs his steps."],
+["Psalm 100:4-5","Enter into his gates with thanksgiving, and into his courts with praise. Give thanks to him, and bless his name. For the LORD is good. His loving kindness endures forever, his faithfulness to all generations."],
+["Psalm 107:1","Give thanks to the LORD, for he is good, for his loving kindness endures forever."],
+["Colossians 3:17","Whatever you do, in word or in deed, do all in the name of the Lord Jesus, giving thanks to God the Father through him."],
+["Ephesians 4:32","And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you."],
+["Colossians 3:13","Bearing with one another, and forgiving each other, if any man has a complaint against any; even as Christ forgave you, so you also do."],
+["Psalm 4:8","In peace I will both lay myself down and sleep, for you alone, LORD, make me live in safety."],
+["John 16:33","I have told you these things, that in me you may have peace. In the world you have trouble; but cheer up! I have overcome the world."],
+["Romans 12:12","Rejoicing in hope, enduring in troubles, continuing steadfastly in prayer."],
+["Psalm 62:5-6","My soul, wait in silence for God alone, for my expectation is from him. He alone is my rock and my salvation, my fortress. I will not be shaken."],
+["Numbers 6:24-26","The LORD bless you, and keep you. The LORD make his face to shine on you, and be gracious to you. The LORD lift up his face toward you, and give you peace."],
+["Psalm 121:7-8","The LORD will keep you from all evil. He will keep your soul. The LORD will keep your going out and your coming in, from this time forward, and forever more."],
+["Psalm 139:14","I will give thanks to you, for I am fearfully and wonderfully made. Your works are wonderful. My soul knows that very well."],
+["Psalm 20:4","May he grant you your heart’s desire, and fulfill all your counsel."],
+["3 John 1:2","Beloved, I pray that you may prosper in all things and be healthy, even as your soul prospers."],
+["Philippians 1:3","I thank my God whenever I remember you."],
+["Proverbs 17:17","A friend loves at all times; and a brother is born for adversity."],
+["Psalm 128:5-6","May the LORD bless you out of Zion, and may you see the good of Jerusalem all the days of your life. Yes, may you see your children’s children. Peace be upon Israel."],
+["Psalm 118:24","This is the day that the LORD has made. We will rejoice and be glad in it!"],
+["1 Corinthians 13:13","But now faith, hope, and love remain—these three. The greatest of these is love."],
+["Psalm 126:5","Those who sow in tears will reap in joy."],
+["Psalm 29:11","The LORD will give strength to his people. The LORD will bless his people with peace."],
+["Psalm 30:11","You have turned my mourning into dancing for me. You have removed my sackcloth, and clothed me with gladness."],
+["Psalm 143:8","Cause me to hear your loving kindness in the morning, for I trust in you. Cause me to know the way in which I should walk, for I lift up my soul to you."],
+["Isaiah 61:3","To provide for those who mourn in Zion, to give to them a garland for ashes, the oil of joy for mourning, the garment of praise for the spirit of heaviness, that they may be called trees of righteousness, the planting of the LORD, that he may be glorified."],
+["Psalm 42:8","GOD will command his loving kindness in the daytime. In the night his song shall be with me: a prayer to the God of my life."],
+["Psalm 18:28","For you will light my lamp, LORD. My God will light up my darkness."],
+["Micah 7:8","Don’t rejoice against me, my enemy. When I fall, I will arise. When I sit in darkness, the LORD will be a light to me."],
+["Psalm 13:5-6","But I trust in your loving kindness. My heart rejoices in your salvation. I will sing to the LORD, because he has been good to me."],
+["Psalm 23:4","Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me. Your rod and your staff, they comfort me."],
+["Isaiah 43:2","When you pass through the waters, I will be with you, and through the rivers, they will not overflow you. When you walk through the fire, you will not be burned, and flame will not scorch you."],
+["Psalm 34:4","I sought the LORD, and he answered me, and delivered me from all my fears."],
+["Psalm 118:6","The LORD is on my side. I will not be afraid. What can man do to me?"],
+["Hebrews 13:6","So that with good courage we say, “The Lord is my helper. I will not fear. What can man do to me?”"],
+["Matthew 14:27","But immediately Jesus spoke to them, saying, “Cheer up! It is I! Don’t be afraid.”"],
+["Psalm 46:2-3","Therefore we won’t be afraid, though the earth changes, though the mountains are shaken into the heart of the seas; though its waters roar and are troubled, though the mountains tremble with their swelling. Selah."],
+["Proverbs 3:25-26","Don’t be afraid of sudden fear, neither of the desolation of the wicked, when it comes; for the LORD will be your confidence, and will keep your foot from being taken."],
+["Psalm 28:7","The LORD is my strength and my shield. My heart has trusted in him, and I am helped. Therefore my heart greatly rejoices. With my song I will thank him."],
+["Psalm 54:4","Behold, God is my helper. The Lord is the one who sustains my soul."],
+["Psalm 18:2","The LORD is my rock, my fortress, and my deliverer; my God, my rock, in whom I take refuge; my shield, and the horn of my salvation, my high tower."],
+["Psalm 91:14-15","Because he has set his love on me, therefore I will deliver him. I will set him on high, because he has known my name. He will call on me, and I will answer him. I will be with him in trouble. I will deliver him, and honor him."],
+["Psalm 124:8","Our help is in the LORD’s name, who made heaven and earth."],
+["Nahum 1:7","The LORD is good, a stronghold in the day of trouble; and he knows those who take refuge in him."],
+["Exodus 14:14","The LORD will fight for you, and you shall be still."],
+["2 Chronicles 20:15","And he said, “Listen, all Judah, and you inhabitants of Jerusalem, and you, King Jehoshaphat. The LORD says to you, ‘Don’t be afraid, and don’t be dismayed because of this great multitude; for the battle is not yours, but God’s.’”"],
+["Jeremiah 29:12-13","You shall call on me, and you shall go and pray to me, and I will listen to you. You shall seek me and find me, when you search for me with all your heart."],
+["Matthew 6:6","But you, when you pray, enter into your inner room, and having shut your door, pray to your Father who is in secret; and your Father who sees in secret will reward you openly."],
+["Psalm 145:18","The LORD is near to all those who call on him, to all who call on him in truth."],
+["Mark 11:24","Therefore I tell you, all things whatever you pray and ask for, believe that you have received them, and you shall have them."],
+["Psalm 5:3","LORD, in the morning you will hear my voice. In the morning I will lay my requests before you, and will watch expectantly."],
+["Psalm 66:19-20","But most certainly, God has listened. He has heard the voice of my prayer. Blessed be God, who has not turned away my prayer, nor his loving kindness from me."],
+["Matthew 18:19-20","Again, assuredly I tell you, that if two of you will agree on earth concerning anything that they will ask, it will be done for them by my Father who is in heaven. For where two or three are gathered together in my name, there I am in the middle of them."],
+["Colossians 4:2","Continue steadfastly in prayer, watching in it with thanksgiving."],
+["Psalm 62:8","Trust in him at all times, you people. Pour out your heart before him. God is a refuge for us. Selah."],
+["John 15:7","If you remain in me, and my words remain in you, you will ask whatever you desire, and it will be done for you."],
+["James 5:16","Confess your sins to one another and pray for one another, that you may be healed. The insistent prayer of a righteous person is powerfully effective."],
+["Psalm 94:19","In the multitude of my thoughts within me, your comforts delight my soul."],
+["Matthew 6:26","See the birds of the sky, that they don’t sow, neither do they reap, nor gather into barns. Your heavenly Father feeds them. Aren’t you of much more value than they?"],
+["Isaiah 26:3","You will keep whoever’s mind is steadfast in perfect peace, because he trusts in you."],
+["John 14:1","Don’t let your heart be troubled. Believe in God. Believe also in me."],
+["Psalm 131:2","Surely I have stilled and quieted my soul, like a weaned child with his mother, like a weaned child is my soul within me."],
+["Psalm 46:10","Be still, and know that I am God. I will be exalted among the nations. I will be exalted in the earth."],
+["Proverbs 12:25","Anxiety in a man’s heart weighs it down, but a kind word makes it glad."],
+["2 Thessalonians 3:16","Now may the Lord of peace himself give you peace at all times in all ways. The Lord be with you all."],
+["Colossians 3:15","And let the peace of God rule in your hearts, to which also you were called in one body, and be thankful."],
+["Psalm 3:5","I laid myself down and slept. I awakened, for the LORD sustains me."],
+["Psalm 121:3-4","He will not allow your foot to be moved. He who keeps you will not slumber. Behold, he who keeps Israel will neither slumber nor sleep."],
+["Psalm 127:2","It is vain for you to rise up early, to stay up late, eating the bread of toil, for he gives sleep to his loved ones."],
+["Proverbs 3:24","When you lie down, you will not be afraid. Yes, you will lie down, and your sleep will be sweet."],
+["Psalm 63:6-7","When I remember you on my bed, and think about you in the night watches. For you have been my help. I will rejoice in the shadow of your wings."],
+["Psalm 16:7-8","I will bless the LORD, who has given me counsel. Yes, my heart instructs me in the night seasons. I have set the LORD always before me. Because he is at my right hand, I shall not be moved."],
+["Matthew 11:29-30","Take my yoke upon you and learn from me, for I am gentle and humble in heart; and you will find rest for your souls. For my yoke is easy, and my burden is light."],
+["Isaiah 40:29","He gives power to the weak. He increases the strength of him who has no might."],
+["Galatians 6:9","Let’s not be weary in doing good, for we will reap in due season if we don’t give up."],
+["Psalm 73:26","My flesh and my heart fails, but God is the strength of my heart and my portion forever."],
+["Exodus 33:14","He said, “My presence will go with you, and I will give you rest.”"],
+["Jeremiah 31:25","For I have satiated the weary soul, and I have replenished every sorrowful soul."],
+["Mark 6:31","He said to them, “Come away into a deserted place, and rest awhile.” For there were many coming and going, and they had no leisure so much as to eat."],
+["Psalm 68:19","Blessed be the Lord, who daily bears our burdens, even the God who is our salvation. Selah."],
+["Isaiah 46:4","Even to old age I am he, and even to gray hairs I will carry you. I have made, and I will bear. Yes, I will carry, and will deliver."],
+["Genesis 28:15","Behold, I am with you, and will keep you, wherever you go, and will bring you again into this land. For I will not leave you until I have done that which I have spoken of to you."],
+["John 14:18","I will not leave you orphans. I will come to you."],
+["Psalm 139:9-10","If I take the wings of the dawn, and settle in the uttermost parts of the sea, even there your hand will lead me, and your right hand will hold me."],
+["Psalm 25:16-17","Turn to me, and have mercy on me, for I am desolate and afflicted. The troubles of my heart are enlarged. Oh bring me out of my distresses."],
+["Romans 8:38-39","For I am persuaded that neither death, nor life, nor angels, nor principalities, nor things present, nor things to come, nor powers, nor height, nor depth, nor any other created thing will be able to separate us from God’s love which is in Christ Jesus our Lord."],
+["Isaiah 49:16","Behold, I have engraved you on the palms of my hands. Your walls are continually before me."],
+["Isaiah 54:10","“For the mountains may depart, and the hills be removed, but my loving kindness will not depart from you, and my covenant of peace will not be removed,” says the LORD who has mercy on you."],
+["Hebrews 13:5","Be free from the love of money, content with such things as you have, for he has said, “I will in no way leave you, neither will I in any way forsake you.”"],
+["Psalm 56:8","You count my wanderings. You put my tears into your container. Aren’t they in your book?"],
+["John 14:2-3","In my Father’s house are many homes. If it weren’t so, I would have told you. I am going to prepare a place for you. If I go and prepare a place for you, I will come again and will receive you to myself; that where I am, you may be there also."],
+["1 Thessalonians 4:13-14","But we don’t want you to be ignorant, brothers, concerning those who have fallen asleep, so that you don’t grieve like the rest, who have no hope. For if we believe that Jesus died and rose again, even so God will bring with him those who have fallen asleep in Jesus."],
+["Isaiah 25:8","He has swallowed up death forever! The Lord GOD will wipe away tears from off all faces. He will take the reproach of his people away from off all the earth, for the LORD has spoken it."],
+["Psalm 116:15","Precious in the LORD’s sight is the death of his saints."],
+["John 16:22","Therefore you now have sorrow, but I will see you again, and your heart will rejoice, and no one will take your joy away from you."],
+["Isaiah 66:13","As one whom his mother comforts, so I will comfort you. You will be comforted in Jerusalem."],
+["2 Corinthians 5:1","For we know that if the earthly house of our tent is dissolved, we have a building from God, a house not made with hands, eternal, in the heavens."],
+["Isaiah 1:18","“Come now, and let’s reason together,” says the LORD: “Though your sins are as scarlet, they shall be as white as snow. Though they are red like crimson, they shall be as wool.”"],
+["Psalm 51:10","Create in me a clean heart, O God. Renew a right spirit within me."],
+["Psalm 32:5","I acknowledged my sin to you. I didn’t hide my iniquity. I said, I will confess my transgressions to the LORD, and you forgave the iniquity of my sin. Selah."],
+["Micah 7:18-19","Who is a God like you, who pardons iniquity, and passes over the disobedience of the remnant of his heritage? He doesn’t retain his anger forever, because he delights in loving kindness. He will again have compassion on us. He will tread our iniquities under foot. You will cast all their sins into the depths of the sea."],
+["Ephesians 1:7","In him we have our redemption through his blood, the forgiveness of our trespasses, according to the riches of his grace."],
+["Psalm 51:17","The sacrifices of God are a broken spirit. O God, you will not despise a broken and contrite heart."],
+["Psalm 130:3-4","If you, LORD, kept a record of sins, Lord, who could stand? But there is forgiveness with you, therefore you are feared."],
+["Isaiah 43:25","I, even I, am he who blots out your transgressions for my own sake; and I will not remember your sins."],
+["Luke 15:20","He arose and came to his father. But while he was still far off, his father saw him and was moved with compassion, and ran, fell on his neck, and kissed him."],
+["Psalm 103:8-10","The LORD is merciful and gracious, slow to anger, and abundant in loving kindness. He will not always accuse; neither will he stay angry forever. He has not dealt with us according to our sins, nor repaid us for our iniquities."],
+["Isaiah 44:22","I have blotted out, as a thick cloud, your transgressions, and, as a cloud, your sins. Return to me, for I have redeemed you."],
+["Matthew 18:21-22","Then Peter came and said to him, “Lord, how often shall my brother sin against me, and I forgive him? Until seven times?” Jesus said to him, “I don’t tell you until seven times, but, until seventy times seven.”"],
+["Romans 12:19","Don’t seek revenge yourselves, beloved, but give place to God’s wrath. For it is written, “Vengeance belongs to me; I will repay, says the Lord.”"],
+["Matthew 5:44","But I tell you, love your enemies, bless those who curse you, do good to those who hate you, and pray for those who mistreat you and persecute you."],
+["Luke 6:37","Don’t judge, and you won’t be judged. Don’t condemn, and you won’t be condemned. Set free, and you will be set free."],
+["Genesis 50:20","As for you, you meant evil against me, but God meant it for good, to save many people alive, as is happening today."],
+["Romans 12:21","Don’t be overcome by evil, but overcome evil with good."],
+["Mark 11:25","Whenever you stand praying, forgive, if you have anything against anyone; so that your Father, who is in heaven, may also forgive you your transgressions."],
+["Proverbs 19:11","The discretion of a man makes him slow to anger. It is his glory to overlook an offense."],
+["James 1:19-20","So, then, my beloved brothers, let every man be swift to hear, slow to speak, and slow to anger; for the anger of man doesn’t produce the righteousness of God."],
+["Ephesians 4:26-27","“Be angry, and don’t sin.” Don’t let the sun go down on your wrath, and don’t give place to the devil."],
+["Proverbs 15:1","A gentle answer turns away wrath, but a harsh word stirs up anger."],
+["Proverbs 16:32","One who is slow to anger is better than the mighty; one who rules his spirit, than he who takes a city."],
+["Psalm 37:8","Cease from anger, and forsake wrath. Don’t fret; it leads only to evildoing."],
+["Proverbs 14:29","He who is slow to anger has great understanding, but he who has a quick temper displays folly."],
+["Colossians 3:8","But now you must put them all away: anger, wrath, malice, slander, and shameful speaking out of your mouth."],
+["Proverbs 29:11","A fool vents all of his anger, but a wise man brings himself under control."],
+["Ecclesiastes 7:9","Don’t be hasty in your spirit to be angry, for anger rests in the bosom of fools."],
+["Romans 12:18","If it is possible, as much as it is up to you, be at peace with all men."],
+["1 Peter 2:23","When he was cursed, he didn’t curse back. When he suffered, he didn’t threaten, but committed himself to him who judges righteously."],
+["1 Peter 3:9","Not rendering evil for evil or insult for insult; but instead blessing, knowing that you were called to this, that you may inherit a blessing."],
+["Isaiah 53:3-4","He was despised and rejected by men, a man of suffering and acquainted with disease. He was despised as one from whom men hide their face; and we didn’t respect him. Surely he has borne our sickness and carried our suffering; yet we considered him plagued, struck by God, and afflicted."],
+["Psalm 31:20","In the shelter of your presence you will hide them from the plotting of man. You will keep them secretly in a dwelling away from the strife of tongues."],
+["Psalm 57:1","Be merciful to me, God, be merciful to me, for my soul takes refuge in you. Yes, in the shadow of your wings, I will take refuge, until disaster has passed."],
+["Isaiah 30:21","And when you turn to the right hand, and when you turn to the left, your ears will hear a voice behind you, saying, “This is the way. Walk in it.”"],
+["Proverbs 16:3","Commit your deeds to the LORD, and your plans shall succeed."],
+["Psalm 25:4-5","Show me your ways, LORD. Teach me your paths. Guide me in your truth, and teach me, for you are the God of my salvation. I wait for you all day long."],
+["Proverbs 19:21","There are many plans in a man’s heart, but the LORD’s counsel will prevail."],
+["Psalm 143:10","Teach me to do your will, for you are my God. Your Spirit is good. Lead me in the land of uprightness."],
+["Romans 12:2","Don’t be conformed to this world, but be transformed by the renewing of your mind, so that you may prove what is the good, well-pleasing, and perfect will of God."],
+["Isaiah 48:17","The LORD, your Redeemer, the Holy One of Israel, says: “I am the LORD your God, who teaches you to profit, who leads you by the way that you should go.”"],
+["Psalm 37:23-24","A man’s steps are established by the LORD. He delights in his way. Though he stumble, he shall not fall, for the LORD holds him up with his hand."],
+["Psalm 27:14","Wait for the LORD. Be strong, and let your heart take courage. Yes, wait for the LORD."],
+["Habakkuk 2:3","For the vision is yet for the appointed time, and it hurries toward the end, and won’t prove false. Though it takes time, wait for it, because it will surely come. It won’t delay."],
+["Lamentations 3:25-26","The LORD is good to those who wait for him, to the soul who seeks him. It is good that a man should hope and quietly wait for the salvation of the LORD."],
+["Ecclesiastes 3:11","He has made everything beautiful in its time. He has also set eternity in their hearts, yet so that man can’t find out the work that God has done from the beginning even to the end."],
+["Psalm 130:5-6","I wait for the LORD. My soul waits. I hope in his word. My soul longs for the Lord more than watchmen long for the morning, more than watchmen for the morning."],
+["Romans 8:25","But if we hope for that which we don’t see, we wait for it with patience."],
+["James 5:7","Be patient therefore, brothers, until the coming of the Lord. Behold, the farmer waits for the precious fruit of the earth, being patient over it, until it receives the early and late rain."],
+["Hebrews 10:36","For you need endurance so that, having done the will of God, you may receive the promise."],
+["Psalm 37:7","Rest in the LORD, and wait patiently for him. Don’t fret because of him who prospers in his way, because of the man who makes wicked plots happen."],
+["2 Peter 3:9","The Lord is not slow concerning his promise, as some count slowness; but he is patient with us, not wishing that anyone should perish, but that all should come to repentance."],
+["Isaiah 41:13","For I, the LORD your God, will hold your right hand, saying to you, ‘Don’t be afraid. I will help you.’"],
+["Exodus 4:12","Now therefore go, and I will be with your mouth, and teach you what you shall speak."],
+["Daniel 1:17","Now as for these four youths, God gave them knowledge and skill in all learning and wisdom; and Daniel had understanding in all visions and dreams."],
+["Matthew 10:19-20","But when they deliver you up, don’t be anxious how or what you will say, for it will be given you in that hour what you will say. For it is not you who speak, but the Spirit of your Father who speaks in you."],
+["Psalm 138:3","In the day that I called, you answered me. You encouraged me with strength in my soul."],
+["1 Chronicles 28:20","David said to Solomon his son, “Be strong and courageous, and do it. Don’t be afraid, nor be dismayed, for the LORD God, even my God, is with you. He will not fail you nor forsake you, until all the work for the service of the LORD’s house is finished.”"],
+["Colossians 3:23-24","And whatever you do, work heartily, as for the Lord and not for men, knowing that from the Lord you will receive the reward of the inheritance; for you serve the Lord Christ."],
+["Psalm 90:17","Let the favor of the Lord our God be on us. Establish the work of our hands for us. Yes, establish the work of our hands."],
+["1 Corinthians 15:58","Therefore, my beloved brothers, be steadfast, immovable, always abounding in the Lord’s work, because you know that your labor is not in vain in the Lord."],
+["Psalm 128:1-2","Blessed is everyone who fears the LORD, who walks in his ways. For you will eat the labor of your hands. You will be happy, and it will be well with you."],
+["Ecclesiastes 3:12-13","I know that there is nothing better for them than to rejoice, and to do good as long as they live. Also that every man should eat and drink, and enjoy good in all his labor, is the gift of God."],
+["Deuteronomy 8:18","But you shall remember the LORD your God, for it is he who gives you power to get wealth, that he may establish his covenant which he swore to your fathers, as it is today."],
+["Genesis 39:2-3","The LORD was with Joseph, and he was a prosperous man. He was in the house of his master the Egyptian. His master saw that the LORD was with him, and that the LORD made all that he did prosper in his hand."],
+["2 Thessalonians 3:13","But you, brothers, don’t be weary in doing what is right."],
+["Matthew 25:21","His lord said to him, ‘Well done, good and faithful servant. You have been faithful over a few things, I will set you over many things. Enter into the joy of your lord.’"],
+["Philippians 4:19","My God will supply every need of yours according to his riches in glory in Christ Jesus."],
+["Matthew 6:31-32","Therefore don’t be anxious, saying, ‘What will we eat?’, ‘What will we drink?’ or, ‘With what will we be clothed?’ For the Gentiles seek after all these things; for your heavenly Father knows that you need all these things."],
+["Philippians 4:11-12","Not that I speak because of lack, for I have learned in whatever state I am, to be content in it. I know how to be humbled, and I also know how to abound. In any and all circumstances I have learned the secret both to be filled and to be hungry, both to abound and to be in need."],
+["Proverbs 30:8-9","Remove far from me falsehood and lies. Give me neither poverty nor riches. Feed me with the food that is needful for me, lest I be full, deny you, and say, ‘Who is the LORD?’ or lest I be poor, and steal, and so dishonor the name of my God."],
+["Psalm 34:9-10","Oh fear the LORD, you his saints, for there is no lack with those who fear him. The young lions do lack, and suffer hunger, but those who seek the LORD shall not lack any good thing."],
+["1 Timothy 6:7-8","For we brought nothing into the world, and we certainly can’t carry anything out. But having food and clothing, we will be content with that."],
+["Luke 12:15","He said to them, “Beware! Keep yourselves from covetousness, for a man’s life doesn’t consist of the abundance of the things which he possesses.”"],
+["2 Corinthians 9:8","And God is able to make all grace abound to you, that you, always having all sufficiency in everything, may abound to every good work."],
+["Jeremiah 17:14","Heal me, O LORD, and I will be healed. Save me, and I will be saved; for you are my praise."],
+["Psalm 41:3","The LORD will sustain him on his sickbed, and restore him from his bed of illness."],
+["James 5:14-15","Is any among you sick? Let him call for the elders of the assembly, and let them pray over him, anointing him with oil in the name of the Lord; and the prayer of faith will heal him who is sick, and the Lord will raise him up. If he has committed sins, he will be forgiven."],
+["Psalm 103:2-4","Praise the LORD, my soul, and don’t forget all his benefits, who forgives all your sins, who heals all your diseases, who redeems your life from destruction, who crowns you with loving kindness and tender mercies."],
+["Isaiah 53:5","But he was pierced for our transgressions. He was crushed for our iniquities. The punishment that brought our peace was on him; and by his wounds we are healed."],
+["Psalm 30:2","LORD my God, I cried to you, and you have healed me."],
+["Jeremiah 30:17","“For I will restore health to you, and I will heal you of your wounds,” says the LORD, “because they have called you an outcast, saying, ‘It is Zion, whom no man seeks after.’”"],
+["Malachi 4:2","But to you who fear my name shall the sun of righteousness arise with healing in its wings. You will go out, and leap like calves of the stall."],
+["Psalm 107:20","He sends his word, and heals them, and delivers them from their graves."],
+["Proverbs 24:16","For a righteous man falls seven times and rises up again, but the wicked are overthrown by calamity."],
+["2 Corinthians 4:8-9","We are pressed on every side, yet not crushed; perplexed, yet not to despair; pursued, yet not forsaken; struck down, yet not destroyed."],
+["Philippians 3:13-14","Brothers, I don’t regard myself as yet having taken hold, but one thing I do: forgetting the things which are behind and stretching forward to the things which are before, I press on toward the goal for the prize of the high calling of God in Christ Jesus."],
+["Romans 5:3-4","Not only this, but we also rejoice in our sufferings, knowing that suffering produces perseverance; and perseverance, proven character; and proven character, hope."],
+["Habakkuk 3:17-18","For even though the fig tree doesn’t flourish, nor fruit be in the vines, the labor of the olive fails, the fields yield no food, the flocks are cut off from the fold, and there is no herd in the stalls, yet I will rejoice in the LORD. I will be joyful in the God of my salvation!"],
+["Psalm 145:14","The LORD upholds all who fall, and raises up all those who are bowed down."],
+["Job 23:10","But he knows the way that I take. When he has tried me, I will come out like gold."],
+["James 1:2-4","Count it all joy, my brothers, when you fall into various temptations, knowing that the testing of your faith produces endurance. Let endurance have its perfect work, that you may be perfect and complete, lacking in nothing."],
+["1 Peter 5:10","But may the God of all grace, who called you to his eternal glory by Christ Jesus, after you have suffered a little while, perfect, establish, strengthen, and settle you."],
+["Isaiah 43:4","Since you have been precious and honored in my sight, and I have loved you, therefore I will give people in your place, and nations instead of your life."],
+["Ephesians 2:10","For we are his workmanship, created in Christ Jesus for good works, which God prepared before that we would walk in them."],
+["1 Samuel 16:7","But the LORD said to Samuel, “Don’t look on his face, or on the height of his stature, because I have rejected him; for I don’t see as man sees. For man looks at the outward appearance, but the LORD looks at the heart.”"],
+["Luke 12:6-7","Aren’t five sparrows sold for two assaria coins? Not one of them is forgotten by God. But the very hairs of your head are all counted. Therefore don’t be afraid. You are of more value than many sparrows."],
+["1 Peter 2:9","But you are a chosen race, a royal priesthood, a holy nation, a people for God’s own possession, that you may proclaim the excellence of him who called you out of darkness into his marvelous light."],
+["Psalm 139:1-3","LORD, you have searched me, and you know me. You know my sitting down and my rising up. You perceive my thoughts from afar. You search out my path and my lying down, and are acquainted with all my ways."],
+["1 John 3:1","See how great a love the Father has given to us, that we should be called children of God! For this cause the world doesn’t know us, because it didn’t know him."],
+["Genesis 1:27","God created man in his own image. In God’s image he created him; male and female he created them."],
+["Romans 5:8","But God commends his own love toward us, in that while we were yet sinners, Christ died for us."],
+["Jeremiah 1:5","Before I formed you in the womb, I knew you. Before you were born, I sanctified you. I have appointed you a prophet to the nations."],
+["Jeremiah 31:3","The LORD appeared of old to me, saying, “Yes, I have loved you with an everlasting love. Therefore I have drawn you with loving kindness.”"],
+["1 Corinthians 1:27","But God chose the foolish things of the world that he might put to shame those who are wise. God chose the weak things of the world that he might put to shame the things that are strong."],
+["Psalm 8:4-5","What is man, that you think of him? What is the son of man, that you care for him? For you have made him a little lower than the angels, and crowned him with glory and honor."],
+["1 Corinthians 10:13","No temptation has taken you except what is common to man. God is faithful, who will not allow you to be tempted above what you are able, but will with the temptation also make the way of escape, that you may be able to endure it."],
+["James 4:7","Be subject therefore to God. Resist the devil, and he will flee from you."],
+["Matthew 26:41","Watch and pray, that you don’t enter into temptation. The spirit indeed is willing, but the flesh is weak."],
+["Psalm 119:9","How can a young man keep his way pure? By living according to your word."],
+["Psalm 119:11","I have hidden your word in my heart, that I might not sin against you."],
+["Galatians 5:16","But I say, walk by the Spirit, and you won’t fulfill the lust of the flesh."],
+["Proverbs 4:23","Keep your heart with all diligence, for out of it is the wellspring of life."],
+["Hebrews 4:15","For we don’t have a high priest who can’t be touched with the feeling of our infirmities, but one who has been in all points tempted like we are, yet without sin."],
+["Ephesians 6:11","Put on the whole armor of God, that you may be able to stand against the wiles of the devil."],
+["Romans 12:1","Therefore I urge you, brothers, by the mercies of God, to present your bodies a living sacrifice, holy, acceptable to God, which is your spiritual service."],
+["James 1:12","Blessed is a person who endures temptation, for when he has been approved, he will receive the crown of life which the Lord promised to those who love him."],
+["Philippians 4:8","Finally, brothers, whatever things are true, whatever things are honorable, whatever things are just, whatever things are pure, whatever things are lovely, whatever things are of good report: if there is any virtue and if there is anything worthy of praise, think about these things."],
+["Mark 9:24","Immediately the father of the child cried out with tears, “I believe. Help my unbelief!”"],
+["Hebrews 11:1","Now faith is assurance of things hoped for, proof of things not seen."],
+["John 20:29","Jesus said to him, “Because you have seen me, you have believed. Blessed are those who have not seen and have believed.”"],
+["Romans 10:17","So faith comes by hearing, and hearing by the word of God."],
+["Hebrews 12:2","Looking to Jesus, the author and perfecter of faith, who for the joy that was set before him endured the cross, despising its shame, and has sat down at the right hand of the throne of God."],
+["2 Corinthians 5:7","For we walk by faith, not by sight."],
+["Philippians 1:6","Being confident of this very thing, that he who began a good work in you will complete it until the day of Jesus Christ."],
+["Isaiah 55:8-9","“For my thoughts are not your thoughts, and your ways are not my ways,” says the LORD. “For as the heavens are higher than the earth, so are my ways higher than your ways, and my thoughts than your thoughts.”"],
+["Psalm 77:11-12","I will remember the LORD’s deeds; for I will remember your wonders of old. I will also meditate on all your work, and consider your doings."],
+["Jude 1:24-25","Now to him who is able to keep them from stumbling, and to present you faultless before the presence of his glory in great joy, to God our Savior, who alone is wise, be glory and majesty, dominion and power, both now and forever. Amen."],
+["Matthew 17:20","He said to them, “Because of your unbelief. For most certainly I tell you, if you have faith as a grain of mustard seed, you will tell this mountain, ‘Move from here to there,’ and it will move; and nothing will be impossible for you.”"],
+["Psalm 73:28","But it is good for me to come close to God. I have made the Lord GOD my refuge, that I may tell of all your works."],
+["2 Timothy 2:13","If we are faithless, he remains faithful; for he can’t deny himself."],
+["Hebrews 10:23","Let’s hold fast the confession of our hope without wavering; for he who promised is faithful."],
+["Psalm 103:1-2","Praise the LORD, my soul! All that is within me, praise his holy name! Praise the LORD, my soul, and don’t forget all his benefits."],
+["Psalm 136:1","Give thanks to the LORD, for he is good, for his loving kindness endures forever."],
+["Psalm 116:12","What will I give to the LORD for all his benefits toward me?"],
+["2 Corinthians 9:15","Now thanks be to God for his unspeakable gift!"],
+["Psalm 9:1","I will give thanks to the LORD with my whole heart. I will tell of all your marvelous works."],
+["Colossians 2:7","Rooted and built up in him and established in the faith, even as you were taught, abounding in it in thanksgiving."],
+["Psalm 126:3","The LORD has done great things for us, and we are glad."],
+["James 1:17","Every good gift and every perfect gift is from above, coming down from the Father of lights, with whom can be no variation nor turning shadow."],
+["Psalm 23:5-6","You prepare a table before me in the presence of my enemies. You anoint my head with oil. My cup runs over. Surely goodness and loving kindness shall follow me all the days of my life, and I will dwell in the LORD’s house forever."],
+["1 Chronicles 16:34","Oh give thanks to the LORD, for he is good, for his loving kindness endures forever."],
+["Psalm 98:4","Make a joyful noise to the LORD, all the earth! Burst out and sing for joy, yes, sing praises!"],
+["Philippians 4:4","Rejoice in the Lord always! Again I will say, “Rejoice!”"],
+["Nehemiah 8:10","Then he said to them, “Go your way. Eat the fat, drink the sweet, and send portions to him for whom nothing is prepared, for today is holy to our Lord. Don’t be grieved, for the joy of the LORD is your strength.”"],
+["Psalm 16:11","You will show me the path of life. In your presence is fullness of joy. In your right hand there are pleasures forever more."],
+["Psalm 150:6","Let everything that has breath praise the LORD! Praise the LORD!"],
+["Psalm 100:1-2","Shout for joy to the LORD, all you lands! Serve the LORD with gladness. Come before his presence with singing."],
+["Psalm 95:1-2","Oh come, let’s sing to the LORD. Let’s shout aloud to the rock of our salvation! Let’s come before his presence with thanksgiving. Let’s extol him with songs!"],
+["Psalm 34:1","I will bless the LORD at all times. His praise will always be in my mouth."],
+["Isaiah 12:2","Behold, God is my salvation. I will trust, and will not be afraid; for the LORD, the LORD, is my strength and song; and he has become my salvation."],
+["Psalm 126:2","Then our mouth was filled with laughter, and our tongue with singing. Then they said among the nations, “The LORD has done great things for them.”"],
+["Luke 1:46-47","Mary said, “My soul magnifies the Lord. My spirit has rejoiced in God my Savior.”"],
+["Psalm 40:3","He has put a new song in my mouth, even praise to our God. Many shall see it, and fear, and shall trust in the LORD."],
+["Deuteronomy 31:8","The LORD himself is who goes before you. He will be with you. He will not fail you nor forsake you. Don’t be afraid. Don’t be discouraged."],
+["Deuteronomy 11:12","A land which the LORD your God cares for. The LORD your God’s eyes are always on it, from the beginning of the year even to the end of the year."],
+["Psalm 65:11","You crown the year with your bounty. Your carts overflow with abundance."],
+["Ezekiel 36:26","I will also give you a new heart, and I will put a new spirit within you. I will take away the stony heart out of your flesh, and I will give you a heart of flesh."],
+["Isaiah 58:11","And the LORD will guide you continually, satisfy your soul in dry places, and make your bones strong. You will be like a watered garden, and like a spring of water whose waters don’t fail."],
+["Psalm 90:14","Satisfy us in the morning with your loving kindness, that we may rejoice and be glad all our days."],
+["Psalm 139:16","Your eyes saw my body. In your book they were all written, the days that were ordained for me, when as yet there were none of them."],
+["Psalm 71:17-18","God, you have taught me from my youth. Until now, I have declared your wondrous works. Yes, even when I am old and gray-haired, God, don’t forsake me, until I have declared your strength to the next generation, your might to everyone who is to come."],
+["Psalm 92:14","They will still produce fruit in old age. They will be full of sap and green."],
+["1 Corinthians 13:4-7","Love is patient and is kind. Love doesn’t envy. Love doesn’t brag, is not proud, doesn’t behave itself inappropriately, doesn’t seek its own way, is not provoked, takes no account of evil; doesn’t rejoice in unrighteousness, but rejoices with the truth; bears all things, believes all things, hopes all things, and endures all things."],
+["1 John 4:7","Beloved, let’s love one another, for love is of God; and everyone who loves has been born of God and knows God."],
+["Colossians 3:14","Above all these things, walk in love, which is the bond of perfection."],
+["Ecclesiastes 4:9-10","Two are better than one, because they have a good reward for their labor. For if they fall, the one will lift up his fellow; but woe to him who is alone when he falls, and doesn’t have another to lift him up."],
+["Ecclesiastes 4:12","If a man prevails against one who is alone, two shall withstand him; and a threefold cord is not quickly broken."],
+["Genesis 2:24","Therefore a man will leave his father and his mother, and will join with his wife, and they will be one flesh."],
+["Song of Solomon 8:7","Many waters can’t quench love, neither can floods drown it. If a man would give all the wealth of his house for love, he would be utterly scorned."],
+["Ephesians 5:33","Nevertheless each of you must also love his own wife even as himself; and let the wife see that she respects her husband."],
+["1 John 4:12","No one has seen God at any time. If we love one another, God remains in us, and his love has been perfected in us."],
+["1 Peter 4:8","And above all things be earnest in your love among yourselves, for love covers a multitude of sins."],
+["Ruth 1:16","Ruth said, “Don’t urge me to leave you, and to return from following you, for where you go, I will go; and where you stay, I will stay. Your people will be my people, and your God my God.”"],
+["Ephesians 6:2-3","“Honor your father and mother,” which is the first commandment with a promise: “that it may be well with you, and you may live long on the earth.”"],
+["Exodus 20:12","Honor your father and your mother, that your days may be long in the land which the LORD your God gives you."],
+["Proverbs 23:25","Let your father and your mother be glad! Let her who bore you rejoice!"],
+["Proverbs 1:8-9","My son, listen to your father’s instruction, and don’t forsake your mother’s teaching; for they will be a garland to grace your head, and chains around your neck."],
+["2 Timothy 1:5","Having been reminded of the sincere faith that is in you, which lived first in your grandmother Lois and your mother Eunice and, I am persuaded, in you also."],
+["Proverbs 31:28-29","Her children rise up and call her blessed. Her husband also praises her: “Many women do noble things, but you excel them all.”"],
+["Colossians 3:20","Children, obey your parents in all things, for this pleases the Lord."],
+["Proverbs 16:31","Gray hair is a crown of glory. It is attained by a life of righteousness."],
+["Psalm 127:3","Behold, children are a heritage of the LORD. The fruit of the womb is his reward."],
+["Proverbs 22:6","Train up a child in the way he should go, and when he is old he will not depart from it."],
+["Isaiah 54:13","All your children will be taught by the LORD, and your children’s peace will be great."],
+["Deuteronomy 6:6-7","These words, which I command you today, shall be on your heart; and you shall teach them diligently to your children, and shall talk of them when you sit in your house, and when you walk by the way, and when you lie down, and when you rise up."],
+["Luke 2:52","And Jesus increased in wisdom and stature, and in favor with God and men."],
+["3 John 1:4","I have no greater joy than this: to hear about my children walking in truth."],
+["1 Samuel 1:27-28","“I prayed for this child, and the LORD has given me my petition which I asked of him. Therefore I have also given him to the LORD. As long as he lives he is given to the LORD.” He worshiped the LORD there."],
+["Isaiah 44:3","For I will pour water on him who is thirsty, and streams on the dry ground. I will pour my Spirit on your descendants, and my blessing on your offspring."],
+["Mark 10:14","But when Jesus saw it, he was moved with indignation and said to them, “Allow the little children to come to me! Don’t forbid them, for God’s Kingdom belongs to such as these.”"],
+["Psalm 144:12","Then our sons will be like well-nurtured plants, our daughters like pillars carved to adorn a palace."],
+["Ephesians 6:4","You fathers, don’t provoke your children to wrath, but nurture them in the discipline and instruction of the Lord."],
+["Joshua 24:15","If it seems evil to you to serve the LORD, choose today whom you will serve; whether the gods which your fathers served that were beyond the River, or the gods of the Amorites, in whose land you dwell; but as for me and my house, we will serve the LORD."],
+["Psalm 128:3-4","Your wife will be as a fruitful vine in the innermost parts of your house, your children like olive shoots around your table. Behold, this is how the man who fears the LORD is blessed."],
+["Psalm 133:1","See how good and how pleasant it is for brothers to live together in unity!"],
+["Acts 16:31","They said, “Believe in the Lord Jesus Christ, and you will be saved, you and your household.”"],
+["Psalm 127:1","Unless the LORD builds the house, they who build it labor in vain. Unless the LORD watches over the city, the watchman guards it in vain."],
+["Colossians 3:14-15","Above all these things, walk in love, which is the bond of perfection. And let the peace of God rule in your hearts, to which also you were called in one body, and be thankful."],
+["Deuteronomy 28:6","You shall be blessed when you come in, and you shall be blessed when you go out."],
+["Romans 15:5-6","Now the God of perseverance and of encouragement grant you to be of the same mind with one another according to Christ Jesus, that with one accord you may with one mouth glorify the God and Father of our Lord Jesus Christ."],
+["John 15:13","Greater love has no one than this, that someone lay down his life for his friends."],
+["Proverbs 27:17","Iron sharpens iron; so a man sharpens his friend’s countenance."],
+["Proverbs 27:9","Perfume and incense bring joy to the heart; so does earnest counsel from a man’s friend."],
+["Galatians 6:2","Bear one another’s burdens, and so fulfill the law of Christ."],
+["1 Thessalonians 5:11","Therefore exhort one another, and build each other up, even as you also do."],
+["Romans 12:15","Rejoice with those who rejoice. Weep with those who weep."],
+["Hebrews 10:24-25","Let’s consider how to provoke one another to love and good works, not forsaking our own assembling together, as the custom of some is, but exhorting one another, and so much the more as you see the Day approaching."],
+["Proverbs 18:24","A man of many companions may be ruined, but there is a friend who sticks closer than a brother."],
+["1 Samuel 18:1","When he had finished speaking to Saul, the soul of Jonathan was knit with the soul of David, and Jonathan loved him as his own soul."],
+["Exodus 23:20","Behold, I send an angel before you, to keep you by the way, and to bring you into the place which I have prepared."],
+["Psalm 91:11","For he will put his angels in charge of you, to guard you in all your ways."],
+["Romans 8:18","For I consider that the sufferings of this present time are not worthy to be compared with the glory which will be revealed toward us."],
+["2 Corinthians 4:17-18","For our light affliction, which is for the moment, works for us more and more exceedingly an eternal weight of glory, while we don’t look at the things which are seen, but at the things which are not seen. For the things which are seen are temporal, but the things which are not seen are eternal."],
+["Psalm 119:71","It is good for me that I have been afflicted, that I may learn your statutes."],
+["Psalm 119:50","This is my comfort in my affliction, for your word has revived me."],
+["Psalm 34:19","Many are the afflictions of the righteous, but the LORD delivers him out of them all."],
+["Psalm 71:20-21","You, who have shown us many and bitter troubles, you will let me live. You will bring us up again from the depths of the earth. Increase my honor and comfort me again."],
+["Romans 8:35","Who shall separate us from the love of Christ? Could oppression, or anguish, or persecution, or famine, or nakedness, or peril, or sword?"],
+["Romans 8:37","No, in all these things we are more than conquerors through him who loved us."],
+["Isaiah 48:10","Behold, I have refined you, but not as silver. I have chosen you in the furnace of affliction."],
+["Micah 6:8","He has shown you, O man, what is good. What does the LORD require of you, but to act justly, to love mercy, and to walk humbly with your God?"],
+["Matthew 5:9","Blessed are the peacemakers, for they shall be called children of God."],
+["Isaiah 2:4","He will judge between the nations, and will decide concerning many peoples. They shall beat their swords into plowshares, and their spears into pruning hooks. Nation shall not lift up sword against nation, neither shall they learn war any more."],
+["Psalm 33:12","Blessed is the nation whose God is the LORD, the people whom he has chosen for his own inheritance."],
+["Amos 5:24","But let justice roll on like rivers, and righteousness like a mighty stream."],
+["Jeremiah 29:7","Seek the peace of the city where I have caused you to be carried away captive, and pray to the LORD for it; for in its peace you will have peace."],
+["Psalm 85:10","Mercy and truth meet together. Righteousness and peace have kissed each other."],
+["2 Chronicles 7:14","If my people who are called by my name will humble themselves, pray, seek my face, and turn from their wicked ways, then I will hear from heaven, will forgive their sin, and will heal their land."],
+["Psalm 122:6-7","Pray for the peace of Jerusalem. Those who love you will prosper. Peace be within your walls, and prosperity within your palaces."],
+["1 Timothy 2:1-2","I exhort therefore, first of all, that petitions, prayers, intercessions, and givings of thanks be made for all men, for kings and all who are in high places, that we may lead a tranquil and quiet life in all godliness and reverence."],
+["Matthew 25:40","The King will answer them, ‘Most certainly I tell you, because you did it to one of the least of these my brothers, you did it to me.’"],
+["Galatians 5:13","For you, brothers, were called for freedom. Only don’t use your freedom as an opportunity for the flesh, but through love be servants to one another."],
+["Mark 10:45","For the Son of Man also came not to be served but to serve, and to give his life as a ransom for many."],
+["Hebrews 6:10","For God is not unrighteous, so as to forget your work and the labor of love which you showed toward his name, in that you served the saints, and still do serve them."],
+["Proverbs 11:25","The liberal soul shall be made fat. He who waters shall be watered also himself."],
+["Luke 6:38","Give, and it will be given to you: good measure, pressed down, shaken together, and running over, will be given to you. For with the same measure you measure it will be measured back to you."],
+["2 Corinthians 9:7","Let each man give according as he has determined in his heart, not grudgingly or under compulsion, for God loves a cheerful giver."],
+["Matthew 5:16","Even so, let your light shine before men, that they may see your good works and glorify your Father who is in heaven."],
+["Philippians 2:3-4","Doing nothing through rivalry or through conceit, but in humility, each counting others better than himself; each of you not just looking to his own things, but each of you also to the things of others."],
+["Acts 20:35","In all things I gave you an example, that so laboring you ought to help the weak, and to remember the words of the Lord Jesus, that he himself said, ‘It is more blessed to give than to receive.’"],
+["John 13:34-35","A new commandment I give to you, that you love one another. Just as I have loved you, you also love one another. By this everyone will know that you are my disciples, if you have love for one another."],
+["Proverbs 19:17","He who has pity on the poor lends to the LORD; he will reward him."],
+["Luke 2:10-11","The angel said to them, “Don’t be afraid, for behold, I bring you good news of great joy which will be to all the people. For there is born to you today, in David’s city, a Savior, who is Christ the Lord.”"],
+["Isaiah 9:6","For a child is born to us. A son is given to us; and the government will be on his shoulders. His name will be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace."],
+["Luke 2:14","Glory to God in the highest, on earth peace, good will toward men."],
+["John 1:14","The Word became flesh and lived among us. We saw his glory, such glory as of the only born Son of the Father, full of grace and truth."],
+["Matthew 1:23","“Behold, the virgin shall be with child, and shall give birth to a son. They shall call his name Immanuel,” which is, being interpreted, “God with us.”"],
+["Isaiah 60:1","Arise, shine; for your light has come, and the LORD’s glory has risen on you!"],
+["Matthew 28:6","He is not here, for he has risen, just like he said. Come, see the place where the Lord was lying."],
+["1 Corinthians 15:20","But now Christ has been raised from the dead. He became the first fruit of those who are asleep."],
+["Romans 6:4","We were buried therefore with him through baptism into death, that just as Christ was raised from the dead through the glory of the Father, so we also might walk in newness of life."],
+["1 Peter 1:3","Blessed be the God and Father of our Lord Jesus Christ, who according to his great mercy caused us to be born again to a living hope through the resurrection of Jesus Christ from the dead."],
+["1 Corinthians 15:57","But thanks be to God, who gives us the victory through our Lord Jesus Christ."]];
 /* 새 구절은 X의 맨 끝에만 추가하세요. 공유 링크가 순서 번호를 씁니다. */
 const A=[...V,...X], at=x=>A.findIndex(v=>v[0]===x);
 const xmas=/^(누가복음 2:1|이사야 9:6|마태복음 1:23|마태복음 28:6|룻기|에베소서 5:33|창세기 2:24|잠언 31)/, DAY=[...V.keys(),...A.map((v,i)=>i).slice(V.length).filter(i=>!xmas.test(A[i][0])).sort((a,b)=>(Math.imul(a,2654435761)>>>0)-(Math.imul(b,2654435761)>>>0))];
@@ -669,7 +1087,10 @@ const T=[["우울할 때","우울 울적 침울 낙망 절망 무기력 상처 �
 ["세상이 어지러울 때","전쟁 나라 평화 세상 뉴스 정의","미가 6:8,마태복음 5:9,이사야 2:4,시편 46:10,시편 33:12,아모스 5:24,예레미야 29:7,시편 85:10,역대하 7:14,시편 122:6-7,디모데전서 2:1-2"],
 ["누군가를 섬길 때","섬김 섬기 봉사 헌신 나눔 전도 선교","마태복음 25:40,갈라디아서 5:13,마가복음 10:45,히브리서 6:10,잠언 11:25,누가복음 6:38,고린도후서 9:7,마태복음 5:16,빌립보서 2:3-4,갈라디아서 6:9,사도행전 20:35,요한복음 13:34-35,잠언 19:17"],
 ["성탄과 부활을 기뻐할 때","성탄 크리스마스 부활 예수님 탄생","누가복음 2:10-11,이사야 9:6,누가복음 2:14,요한복음 1:14,마태복음 1:23,이사야 60:1,마태복음 28:6,고린도전서 15:20,로마서 6:4,베드로전서 1:3,고린도전서 15:57,요한복음 11:25"]].map(([n,w,l])=>({n,w:w.split(" ").map(x=>x.replace(/\u00a0/g," ")),l:l.split(",").map(at)}));
+[["When you feel low","depress down low hopeless empty numb despair gloomy blue miserable hurting"],["When you are afraid","afraid fear scare fright terrif courage brave panic"],["When you need help","help stuck crisis trouble emergency desperate problem"],["When you want to pray","pray ask answer intercede"],["When you are anxious","anxi worr nervous stress tense uneasy overthink restless peace calm"],["When you can't sleep","sleep insomnia awake nightmare night bedtime"],["When you are worn out","tired exhaust weary worn burnout burned burnt drained rest overwhelm fatigue"],["When you feel lonely","lonel alone isolat solitude abandon unloved"],["When you are grieving","griev grief sad loss lost mourn miss death died passed funeral tears cry crying goodbye"],["When you carry guilt","guilt shame asham regret sorry repent sin mistake blame"],["When it is hard to forgive","forgiv resent bitter grudge hate"],["When you are angry","angry anger mad furious rage frustrat irritat fight argu quarrel"],["When someone has hurt you","hurt betray bully bullied reject ignored gossip insult unfair wound"],["When you need direction","direction decision decide choice choose guid path career future wisdom confus"],["When the wait is long","wait patien delay slow long"],["Before an exam or interview","exam test interview study studying school finals result application"],["When work is hard","work job boss career office business coworker colleague quit"],["When money is tight","money bills debt rent financ poor afford income"],["When you are unwell","sick ill illness pain hospital surgery treatment cancer health heal recover disease"],["When you have failed","fail disappoint setback discourag defeat gave rejected"],["When you feel small","worthless small inferior compar ugly useless insecur esteem worth inadequate enough"],["When you are tempted","tempt addict habit craving self-control resist lust"],["When your faith wavers","faith doubt believe unbelief distant wander trust"],["When you are thankful","thank grateful gratitude bless"],["When you want to rejoice","joy happy rejoice praise glad celebrat worship good"],["When you begin again","begin new start fresh graduat move moving beginning year"],["On a birthday","birthday born"],["For love and marriage","love marri wedding husband wife spouse engaged anniversary dating"],["When you think of your parents","parent mother mom father dad grandma grandpa grandmother grandfather"],["When you pray for your children","child children kid kids son daughter baby pregnan parenting"],["For peace at home","family home household"],["When you think of a friend","friend friendship companion"],["Before a journey","travel trip journey abroad flight fly drive military moving away"],["When hardship goes on","hardship suffer trial endure persever struggle adversity difficult hard"],["When the world is troubled","war world nation peace news justice country violence"],["When you serve others","serv volunteer giving mission generous kindness charity"],["At Christmas and Easter","christmas easter resurrection nativity jesus advent"]].forEach(([n,w],i)=>{T[i].ne=n;T[i].we=w.split(" ")});
+const GRE=["When it is hard","Turning points","People and family","Thanks and new days"];
 const GR=[["마음이 힘들 때", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 20]], ["삶의 고비", [13, 14, 15, 16, 17, 18, 19, 33, 21, 22]], ["사람과 가족", [10, 12, 27, 28, 29, 30, 31, 35]], ["감사와 새날", [23, 24, 25, 26, 32, 36, 34]]];
+const CRISE=/suicid|kill(ing)? my ?self|end(ing)? (my life|it all)|(want|wanna|going) (to )?die|don'?t want to (live|be alive|be here|exist|wake up)|self.?harm|(hurt|harm|cut)(ting|ing)? my ?self|better off (dead|without me)|no reason to live|wish i (was|were) dead/i;
 const CRISIS=/죽고\s*싶|죽고싶|죽을래|죽어\s*버|자살|자해|사라지고\s*싶|살기\s*싫|살고\s*싶지|그만\s*살/;
 /* 링크 편지는 이 화면을 직접 운영하는 웹 주소에 올렸을 때만 켜집니다. 앱에서 쓰려면 그 주소를 "" 자리에 적으세요. */
 const HOME=!window.claude&&/\.(github\.io|pages\.dev|netlify\.app|vercel\.app)$/.test(location.hostname)?location.href.split("#")[0]:"";
@@ -720,6 +1141,9 @@ const OF=OC.length;OC.push(...[["우울할 때", "sea", ["#24568a", "#17406b", "
 ["유혹에 흔들릴 때", "sea", ["#3f4a8c", "#2d366d", "#5863a8"],CROSS,"힘들 때 떠올릴 말씀을 보내."]].map(([n,k,e,y,m])=>({n,k,e,y,m,l:T.find(t=>t.n===n).l})));
 /* 추천을 더 풍성하게: 처음 7종류에 관련 상황의 말씀을 더합니다. */
 [[0,0,4,6],[1,19,15],[2,26],[3,23],[4,25],[5,3,2],[6,31]].forEach(([o,...t])=>OC[o].l=[...new Set([...OC[o].l,...t.flatMap(i=>T[i].l)])]);
+/* 편지 종류의 영어 이름과 추천 문구. OC와 순서가 같아야 합니다. */
+[["With comfort","I know it has been hard. Even when I don't have the words, I'm on your side."],["Cheering you on","Look how far you've come. I'm cheering for you all the way."],["Happy birthday","Happy birthday! I'm so glad you were born."],["Thank you","I've been grateful for you for a long time, and I don't say it enough."],["Happy New Year","I'm praying for peace in every step you take this year."],["Praying for you","I said your name in my prayers again today."],["Just thinking of you","You came to mind, so I wrote you a letter."],["I love you","I'm not always good at showing it, but I love you very much."],["To my parents","Thank you for raising me. I pray you stay healthy and well."],["To my child","I thank God that you are mine."],["To a friend","Life feels steadier with a friend like you."],["Good luck on your exam","You've prepared well. Take a deep breath. I'm praying for you."],["Get well soon","I'm praying you feel a little better every day."],["With sympathy","No words are enough, but I am here with you."],["I'm sorry","What happened has stayed on my heart. I'm truly sorry."],["Happy wedding day","May God bless every step you take together."],["Welcome, little one","Welcome to the world! Congratulations to your whole family."],["To new beginnings","You will do well on this new road, too."],["Safe travels","Wherever you are, I'm praying for your peace."],["Merry Christmas","Wishing you a warm and joyful Christmas."],["Happy Easter","He is risen! Rejoicing with you today."],["Feeling low","You don't have to pretend to be okay. I'm right here."],["Anxious","I hope this brings your heart a little rest."],["Afraid","It's okay to be scared. You're not alone, and I'm praying with you."],["Needing prayer","I'm praying right alongside you."],["Needing help","Please don't carry it all alone. You can call me anytime."],["Lonely","Even from far away, I'm always thinking of you."],["Worn out","It's okay to rest today. You've worked so hard."],["Can't sleep","I'm praying you sleep peacefully tonight."],["After a failure","You matter so much more to me than any result."],["Long hardship","You've been so strong for so long. I'm with you to the end."],["Hurt by someone","That must have hurt. I'm on your side."],["Feeling small","You are precious, just as you are."],["Carrying guilt","I hope you can lay down what is behind you."],["Hard to forgive","I know this isn't easy. You can take your time."],["Angry","That sounds so upsetting. I'm praying for calm in your heart."],["Finding the way","Whichever way you go, I'm cheering for you."],["Waiting","This time of waiting won't be wasted."],["Hard days at work","You worked hard again today. I see it."],["Worried about money","I'm praying that everything you need will be provided."],["Faith wavering","It's okay to waver. Let's walk together."],["Facing temptation","Here is a verse to hold on to when it gets hard."]].forEach(([n,m],i)=>{OC[i].ne=n;OC[i].me=m});
+const nm=x=>EN?x.ne:x.n;
 /* 음악: 저작권이 끝난 옛 선율을 이 앱이 직접 연주합니다. 링크가 순서 번호를 쓰므로 새 곡은 맨 끝에 추가하세요.
    n 제목, o 출처, b 한 마디 박자, s 한 박 길이(초), p 못갖춘마디, m [음 박자] 선율, c 마디별 화음, v 음색 */
 const MU=[null,
@@ -736,25 +1160,32 @@ const MU=[null,
 {n:"프렐류드 다장조",g:1.4,o:"J. S. Bach, 1722",b:4,s:.98,p:0,k:"클래식",a:"C4E4G4C5E5 C4D4A4D5F5 B3D4G4D5F5 C4E4G4C5E5 C4E4A4E5A5 C4D4F#4A4D5 B3D4G4D5G5 B3C4E4G4C5 A3C4E4G4C5 D3A3D4F#4C5 G3B3D4G4B4 G3Bb3E4G4C#5 F3A3D4A4D5 F3Ab3D4F4B4 E3G3C4G4C5 E3F3A3C4F4 D3F3A3C4F4 G2D3G3B3F4 C3E3G3C4E4"},
 {n:"자장가",g:0.82,o:"J. Brahms, 1868",b:3,s:.84,p:1,k:"클래식",m:"E4 .5 E4 .5 G4 2 E4 .5 E4 .5 G4 2 E4 .5 G4 .5 C5 1 B4 1 A4 1 A4 1 G4 1 D4 .5 E4 .5 F4 1 D4 1 D4 .5 E4 .5 F4 2 D4 .5 F4 .5 B4 .5 A4 .5 G4 1 B4 1 C5 2 C4 .5 C4 .5 C5 2 A4 .5 F4 .5 G4 2 E4 .5 C4 .5 F4 1 G4 1 A4 1 G4 2 C4 .5 C4 .5 C5 2 A4 .5 F4 .5 G4 2 E4 .5 C4 .5 F4 1 E4 1 D4 1 C4 2",c:"C C C G G G G C F C F C F C G C"},
 {n:"꿈속의 고향, 신세계 교향곡",g:1.65,o:"A. Dvořák, 1893",b:4,s:1.02,p:0,v:"s",k:"클래식",m:"E4 1.5 G4 .5 G4 2 E4 1.5 D4 .5 C4 2 D4 1.5 E4 .5 G4 1.5 E4 .5 D4 4 E4 1.5 G4 .5 G4 2 E4 1.5 D4 .5 C4 2 D4 1.5 E4 .5 D4 1.5 C4 .5 C4 4 A4 1.5 C5 .5 C5 2 B4 1 G4 1 A4 2 A4 1 C5 1 B4 1 G4 1 A4 4 E4 1.5 G4 .5 G4 2 E4 1.5 D4 .5 C4 2 D4 1.5 E4 .5 D4 1.5 C4 .5 C4 4",c:"C Am C G C Am G C F Em Am F C Am G C"}];
+const ME=["No music","Amazing Grace","Joyful, Joyful, We Adore Thee","Silent Night","What a Friend We Have in Jesus","Holy, Holy, Holy","Doxology (Old Hundredth)","Nearer, My God, to Thee","Abide with Me","Jesus Loves Me","Canon in D","Prelude in C Major","Lullaby","Largo from the New World Symphony"];
 /* 편지 내용은 서버 없이 링크 안에 담깁니다. 한 글자를 영문·숫자 세 자로 바꿉니다. */
 const AB="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",D0=Date.UTC(2026,0,1)/864e5;
 const en=(n,l)=>{let o="";while(l--){o=AB[n%62]+o;n=n/62|0}return o},de=t=>[...t].reduce((a,c)=>a*62+AB.indexOf(c),0);
-const pack=g=>"a"+AB[g.o]+AB[g.m]+en(g.v,2)+en(g.d?g.d-D0:0,3)+[...Array((g.to+"\n"+g.from+"\n"+g.msg).length)].map((_,i)=>en((g.to+"\n"+g.from+"\n"+g.msg).charCodeAt(i),3)).join("");
-const memo={};function unpack(c){if(memo[c])return memo[c];if(!/^a[0-9A-Za-z]{7,900}$/.test(c)||(c.length-8)%3)return null;
- const o=de(c[1]),m=de(c[2]),v=de(c.slice(3,5)),d=de(c.slice(5,8));if(!OC[o]||m>=MU.length||!A[v])return null;
- const t=String.fromCharCode(...(c.slice(8).match(/.{3}/g)||[]).map(de)).split("\n");if(t.length<3)return null;
- return memo[c]={o,m,v,d:d?d+D0:0,to:t[0].slice(0,12),from:t[1].slice(0,12),msg:t.slice(2).join("\n").slice(0,150)}}
+/* 첫 글자: a 한국어 편지, b 영어 편지(글자당 두 자, 드문 글자는 zz+세 자) */
+const NL=g=>g?20:12,ML=g=>g?300:150;
+const pack=g=>{const t=g.to+"\n"+g.from+"\n"+g.msg;return(g.l?"b":"a")+AB[g.o]+AB[g.m]+en(g.v,2)+en(g.d?g.d-D0:0,3)+[...Array(t.length)].map((_,i)=>{const c=t.charCodeAt(i);return!g.l?en(c,3):c<3843?en(c,2):"zz"+en(c,3)}).join("")};
+const memo={};function unpack(c){if(memo[c])return memo[c];const l=c[0]==="b";if(l?!/^b[0-9A-Za-z]{7,1800}$/.test(c):!/^a[0-9A-Za-z]{7,900}$/.test(c)||(c.length-8)%3)return null;
+ const o=de(c[1]),m=de(c[2]),v=de(c.slice(3,5)),d=de(c.slice(5,8)),q=c.slice(8).match(l?/zz.{3}|.{2}|./g:/.{3}/g)||[];if(!OC[o]||m>=MU.length||!A[v]||q.some(x=>x.length<2))return null;
+ const t=String.fromCharCode(...q.map(x=>de(x.length===5?x.slice(2):x))).split("\n");if(t.length<3)return null;
+ return memo[c]={l,o,m,v,d:d?d+D0:0,to:t[0].slice(0,NL(l)),from:t[1].slice(0,NL(l)),msg:t.slice(2).join("\n").slice(0,ML(l))}}
+/* 편지에 쓰는 인사말은 그 편지의 언어를 따릅니다. */
+const Dear=g=>g.l?"Dear "+g.to+",":g.to+"에게",By=g=>g.l?"With love, "+g.from:g.from+" 드림",VS=l=>l?E:A;
 /* 날짜는 숫자, 찾은 말씀은 v번호, 받은 편지는 L코드, 보낸 편지는 S코드 */
 const LT=n=>typeof n==="string"&&/^[LS]/.test(n)?unpack(n.slice(1)):null;
 const S={winter:{n:"첫눈 온 한옥",e:["#a8283a","#87192b","#bf3d4e"]},sea:{n:"등대 마을",e:["#24568a","#17406b","#3a70a8"]},field:{n:"언덕 위 교회",e:["#b5542a","#8f3d1b","#cc6b3d"]},gold:{n:"황금 들녘",e:["#3f5f48","#2c4433","#52785c"]},wave:{n:"빛나는 바다",e:["#1f5a66","#143f49","#2f6f7c"]},snow:{n:"눈길 위 발자국",e:["#6d3352","#4f243b","#814465"]},star:{n:"별이 빛나는 밤",e:["#3c4285","#2b3062","#4c529a"]},mountain:{n:"구름 위의 산",e:["#70503f","#50382c","#836150"]},desert:{n:"빛이 내리는 광야",e:["#42586f","#2f4052","#526a83"]},garden:{n:"쉴 만한 물가",e:["#a0566a","#77404f","#b0687b"]},willow:{n:"버드나무 호숫가",e:["#8a6a24","#664d17","#9c7a30"]}};
+const SE={"winter":"Hanok in first snow","sea":"Lighthouse village","field":"Church on the hill","gold":"Golden fields","wave":"Shining sea","snow":"Footprints in snow","star":"Starry night","mountain":"Above the clouds","desert":"Light in the desert","garden":"Quiet waters","willow":"Willow lake"};
 const K=Object.keys(S);
 let st={read:{},keep:{},note:{},early:{},got:[],sent:[],sentAt:{},draft:{o:0,m:1,to:"",from:"",msg:"",v:-1,d:0},tune:1,time:"07:00",scene:"daily",size:18};
-try{Object.assign(st,JSON.parse(localStorage.getItem("one-letter")||"{}"))}catch(e){}
+try{const old=localStorage.getItem("one-letter");Object.assign(st,JSON.parse(old||"{}"));
+ if(!st.lang)st.lang=old?"ko":/^#to-a|^#letter-/.test(location.hash)?"ko":/^#to-b/.test(location.hash)?"en":/^ko/i.test(navigator.language||"ko")?"ko":"en"}catch(e){}
 const save=()=>{try{localStorage.setItem("one-letter",JSON.stringify(st));return true}catch(e){return false}};
 const num=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5, B=Date.UTC(2026,11,29)/864e5;
-const mod=(a,n)=>((a%n)+n)%n, isV=n=>typeof n==="string",vi=n=>LT(n)?LT(n).v:isV(n)?+n.slice(1):(n<B?mod(n-B,V.length):DAY[(n-B)%DAY.length]),verse=n=>A[vi(n)],kind=n=>LT(n)?OC[LT(n).o].k:st.scene==="daily"?K[mod(isV(n)?vi(n):n-B,K.length)]:st.scene;
-const day=n=>isV(n)?"마음으로 찾은 말씀":new Date(n*864e5).toLocaleDateString("ko-KR",{month:"long",day:"numeric",weekday:"long",timeZone:"UTC"});
-const hm=()=>new Date().toTimeString().slice(0,5), clock=t=>{const[h,m]=t.split(":").map(Number);return(h<12?"오전 ":"오후 ")+(h%12||12)+"시"+(m?" "+m+"분":"")};
+const mod=(a,n)=>((a%n)+n)%n, isV=n=>typeof n==="string",vi=n=>LT(n)?LT(n).v:isV(n)?+n.slice(1):(n<B?mod(n-B,V.length):DAY[(n-B)%DAY.length]),verse=n=>VS(LT(n)?LT(n).l:EN)[vi(n)],kind=n=>LT(n)?OC[LT(n).o].k:st.scene==="daily"?K[mod(isV(n)?vi(n):n-B,K.length)]:st.scene;
+const day=n=>isV(n)?_("마음으로 찾은 말씀","A verse you found"):new Date(n*864e5).toLocaleDateString(EN?"en-US":"ko-KR",{month:"long",day:"numeric",weekday:"long",timeZone:"UTC"});
+const hm=()=>new Date().toTimeString().slice(0,5), clock=t=>{const[h,m]=t.split(":").map(Number);if(EN)return(h%12||12)+":"+String(m).padStart(2,"0")+(h<12?" AM":" PM");return(h<12?"오전 ":"오후 ")+(h%12||12)+"시"+(m?" "+m+"분":"")};
 const key=s=>/^[vLS]/.test(s)?s:+s, cols=n=>LT(n)?OC[LT(n).o].e:S[kind(n)].e;
 let cur=num(new Date()),view="today",tab="day",mine=false,shown="",topic=0,grp=0,gift=false;
 const here=n=>isV(n)||n<num(new Date())||hm()>=st.time||st.early[n]||st.read[n];
@@ -805,17 +1236,17 @@ function size(){const l=$("letter").offsetHeight,h=$("env").offsetHeight,p=$("po
 function today(){
  const n=cur,g=LT(n),me=g&&n[0]==="S",t=num(new Date()),ok=here(n),v=verse(n),o=!!st.read[n]&&$("post").dataset.fold!==String(n),lock=g&&g.d>t;
  sky(kind(n),cols(n));$("sym").innerHTML=g?OC[g.o].y:CROSS;
- $("when").textContent=g?(me?"내가 쓴 편지":o?g.from?g.from+"의 편지":"당신에게 온 편지":g.to?g.to+"에게 편지가 왔어요":"편지가 왔어요"):n===t?(ok?(o?"오늘의 편지":"편지가 도착했어요"):"편지가 오는 중이에요"):gift?(o?"당신에게 온 편지":"편지가 도착했어요"):day(n);
- $("hint").textContent=g?(lock?(me?"받는 사람은 "+day(g.d)+"부터 열 수 있어요":day(g.d)+"에 열 수 있어요, "+(g.d-t)+"일 남았어요"):(g.o>=OF?"마음을 담아 보낸 말씀이에요":OC[g.o].n)+(HOME&&g.m&&!o?", 음악이 담긴 편지예요":"")):n===t?day(n):gift?"누군가 당신을 생각하며 보냈어요":isV(n)?"":o?"지난 편지":"아직 열지 않은 편지";
- $("wait").hidden=ok;$("post").hidden=!ok;$("waitText").textContent="오늘 편지는 "+clock(st.time)+"에 도착해요.";
- $("lto").textContent=g&&g.to?g.to+"에게":"";$("lmsg").textContent=g?g.msg:"";$("lfrom").textContent=g&&g.from?g.from+" 드림":"";
- $("verse").textContent=v[1];$("ref").textContent=v[0];$("to").textContent=o?"":lock&&!me?"아직 열 수 없어요":"눌러서 열기";
+ $("when").textContent=g?(me?_("내가 쓴 편지","Your letter"):o?g.from?_(g.from+"의 편지","A letter from "+g.from):_("당신에게 온 편지","A letter for you"):g.to?_(g.to+"에게 편지가 왔어요","A letter for "+g.to):_("편지가 왔어요","You have a letter")):n===t?(ok?(o?_("오늘의 편지","Today's letter"):_("편지가 도착했어요","Your letter is here")):_("편지가 오는 중이에요","Your letter is on its way")):gift?(o?_("당신에게 온 편지","A letter for you"):_("편지가 도착했어요","Your letter is here")):day(n);
+ $("hint").textContent=g?(lock?(me?_("받는 사람은 "+day(g.d)+"부터 열 수 있어요","They can open it from "+day(g.d)):_(day(g.d)+"에 열 수 있어요, "+(g.d-t)+"일 남았어요","Opens "+day(g.d)+", "+(g.d-t)+(g.d-t===1?" day":" days")+" to go")):(g.o>=OF?_("마음을 담아 보낸 말씀이에요","A verse sent with love"):nm(OC[g.o]))+(HOME&&g.m&&!o?_(", 음악이 담긴 편지예요",", with music inside"):"")):n===t?day(n):gift?_("누군가 당신을 생각하며 보냈어요","Someone was thinking of you"):isV(n)?"":o?_("지난 편지","A past letter"):_("아직 열지 않은 편지","Not opened yet");
+ $("wait").hidden=ok;$("post").hidden=!ok;$("waitText").textContent=_("오늘 편지는 "+clock(st.time)+"에 도착해요.","Today's letter arrives at "+clock(st.time)+".");
+ $("lto").textContent=g&&g.to?Dear(g):"";$("lmsg").textContent=g?g.msg:"";$("lfrom").textContent=g&&g.from?By(g):"";$("letter").lang=(g?g.l:EN)?"en":"ko";
+ $("verse").textContent=v[1];$("ref").textContent=v[0];$("to").textContent=o?"":lock&&!me?_("아직 열 수 없어요","Not yet"):_("눌러서 열기","Tap to open");
  document.documentElement.style.setProperty("--fs",(g?st.size-1:st.size)+"px");
  if(ok)size();$("post").classList.toggle("open",o);$("env").setAttribute("aria-expanded",o);$("env").setAttribute("aria-label",o?$("letter").textContent:$("when").textContent+", "+$("to").textContent);
  $("after").hidden=!(ok&&o);$("reply").hidden=!!g;$("answer").hidden=!g||me;$("back").hidden=!(me&&mine);$("share").hidden=!!g&&!me;$("keep").hidden=!!me;
- $("share").textContent=me?mine?"보내기":"다시 보내기":"편지로 보내기";
- $("keep").setAttribute("aria-pressed",!!st.keep[n]);$("keep").textContent=st.keep[n]?"간직했어요":"간직하기";
- $("tune").hidden=!ok||(g?!g.m||!o:false);$("play").textContent=on?"음악 끄기":"음악 듣기";$("next").hidden=!!g;$("song").textContent=on?MU[on].n:"";
+ $("share").textContent=me?mine?_("보내기","Send"):_("다시 보내기","Send again"):_("편지로 보내기","Send as a letter");
+ $("keep").setAttribute("aria-pressed",!!st.keep[n]);$("keep").textContent=st.keep[n]?_("간직했어요","Kept"):_("간직하기","Keep");
+ $("tune").hidden=!ok||(g?!g.m||!o:false);$("play").textContent=on?_("음악 끄기","Stop music"):_("음악 듣기","Play music");$("next").hidden=!!g;$("song").textContent=on?_(MU[on].n,ME[on]):"";
  if($("note").dataset.n!==String(n)){$("note").value=st.note[n]||"";$("note").dataset.n=n;$("saved").textContent=""}
 }
 /* 부드러운 피아노와 현악. 높은 배음을 걷어내고 긴 울림을 더합니다. */
@@ -845,15 +1276,15 @@ $("play").onclick=()=>{on?stop():music(LT(cur)?.m||daily());today()};
 $("next").onclick=()=>{st.tune=daily()%(MU.length-1)+1;save();music(st.tune);today()};
 /* 편지 쓰기 */
 let trying=0,pick=0,occg=-1;const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const letter=()=>{const d=st.draft;return{...d,to:d.to.trim(),from:d.from.trim(),msg:d.msg.trim(),m:HOME?d.m:0,d:HOME&&d.d>num(new Date())?d.d:0}};
+const letter=()=>{const d=st.draft;return{...d,l:EN,to:d.to.trim(),from:d.from.trim(),msg:d.msg.trim(),m:HOME?d.m:0,d:HOME&&d.d>num(new Date())?d.d:0}};
 function write(){const d=st.draft,oc=OC[d.o];if(!A[d.v])d.v=oc.l[0];sky(oc.k,oc.e);
  for(const[i,k]of[["wto","to"],["wfrom","from"],["wmsg","msg"]])if($(i).value!==d[k])$(i).value=d[k];
- $("wmsg").placeholder=oc.m;$("wcount").textContent=d.msg.length+" / 150자";
- if(occg<0)occg=d.o>=OF?1:0;tabs("occg",[[0,"전하는 마음"],[1,"상대방의 상황"]],occg);tabs("occ",OC.map((x,i)=>[i,x.n]).filter(x=>x[0]>=OF==!!occg),d.o);tabs("tunes",MU.map((x,i)=>[i,x?x.n:"음악 없이"]).filter(x=>!MU[x[0]]?.k),d.m);tabs("tunes2",MU.map((x,i)=>[i,x?.n]).filter(x=>MU[x[0]]?.k),d.m);tabs("whenopen",[[0,"받자마자"],[1,"날짜 정하기"]],d.d?1:0);
+ const om=_(oc.m,oc.me);$("wto").maxLength=$("wfrom").maxLength=NL(EN);$("wmsg").maxLength=ML(EN);$("wmsg").placeholder=om;$("wcount").textContent=d.msg.length+" / "+ML(EN)+_("자","");
+ if(occg<0)occg=d.o>=OF?1:0;tabs("occg",[[0,_("전하는 마음","What I want to say")],[1,_("상대방의 상황","What they are going through")]],occg);tabs("occ",OC.map((x,i)=>[i,nm(x)]).filter(x=>x[0]>=OF==!!occg),d.o);tabs("tunes",MU.map((x,i)=>[i,_(x?x.n:"음악 없이",ME[i])]).filter(x=>!MU[x[0]]?.k),d.m);tabs("tunes2",MU.map((x,i)=>[i,_(x?.n,ME[i])]).filter(x=>MU[x[0]]?.k),d.m);tabs("whenopen",[[0,_("받자마자","Right away")],[1,_("날짜 정하기","On a date")]],d.d?1:0);
  const iso=n=>new Date(n*864e5).toISOString().slice(0,10);$("wdate").hidden=!d.d;$("wdate").min=iso(num(new Date())+1);if(d.d)$("wdate").value=iso(d.d);
  const P=oc.l,off=pick*4%P.length,four=[...Array(Math.min(4,P.length))].map((_,i)=>P[(off+i)%P.length]);
- $("picks").innerHTML=[...new Set([d.v,...four])].map(i=>`<button type="button" data-i="${i}" aria-pressed="${i===d.v}"><b>${A[i][0]}</b><span>${A[i][1]}</span></button>`).join("");$("other").hidden=P.length<5;$("tuneStep").hidden=$("dateStep").hidden=!HOME;
- const g=letter();$("pto").textContent=(g.to||"받는 사람")+"에게";$("pmsg").textContent=g.msg||oc.m;$("pmsg").style.opacity=g.msg?1:.6;$("pv").textContent=A[d.v][1];$("pr").textContent=A[d.v][0];$("pf").textContent=(g.from||"보내는 사람")+" 드림";$("werr").textContent=""}
+ $("picks").innerHTML=[...new Set([d.v,...four])].map(i=>`<button type="button" data-i="${i}" aria-pressed="${i===d.v}"><b>${VS(EN)[i][0]}</b><span>${VS(EN)[i][1]}</span></button>`).join("");$("other").hidden=P.length<5;$("tuneStep").hidden=$("dateStep").hidden=!HOME;
+ const g=letter();$("pto").textContent=Dear({...g,to:g.to||_("받는 사람","friend")});$("pmsg").textContent=g.msg||om;$("pmsg").style.opacity=g.msg?1:.6;$("pv").textContent=VS(EN)[d.v][1];$("pr").textContent=VS(EN)[d.v][0];$("pf").textContent=By({...g,from:g.from||_("보내는 사람","your name")});$("werr").textContent=""}
 const put2=(k,v)=>{st.draft[k]=v;save();write()};
 $("wto").oninput=e=>put2("to",e.target.value);$("wfrom").oninput=e=>put2("from",e.target.value);$("wmsg").oninput=e=>put2("msg",e.target.value);
 $("occg").onclick=e=>{const v=e.target.dataset.v;if(v){occg=+v;write()}};
@@ -863,44 +1294,44 @@ $("whenopen").onclick=e=>{const v=e.target.dataset.v;if(v)put2("d",+v?st.draft.d
 $("wdate").onchange=e=>{const t=e.target.value.split("-").map(Number);if(t.length===3&&t[0])put2("d",Math.min(D0+36500,Math.max(num(new Date())+1,Date.UTC(t[0],t[1]-1,t[2])/864e5)))};
 $("picks").onclick=e=>{const b=e.target.closest("[data-i]");if(b)put2("v",+b.dataset.i)};
 $("other").onclick=()=>{pick++;write()};$("more").onclick=()=>go("find");
-const ready=()=>{const g=letter();if(!g.to||!g.from){$("werr").textContent="받는 사람과 보내는 사람을 적어 주세요.";$(g.to?"wfrom":"wto").focus();return null}if(!g.msg)g.msg=OC[g.o].m;return g};
+const ready=()=>{const g=letter();if(!g.to||!g.from){$("werr").textContent=_("받는 사람과 보내는 사람을 적어 주세요.","Please fill in both names.");$(g.to?"wfrom":"wto").focus();return null}if(!g.msg)g.msg=_(OC[g.o].m,OC[g.o].me);g.to=g.to.slice(0,NL(EN));g.from=g.from.slice(0,NL(EN));g.msg=g.msg.slice(0,ML(EN));return g};
 $("see").onclick=()=>{const g=ready();if(!g)return;cur="S"+pack(g);mine=true;$("post").dataset.fold=cur;go("today")};
 $("wf").onsubmit=e=>{e.preventDefault();const g=ready();if(g)sheet(pack(g))};
 $("back").onclick=()=>go("write");
 $("answer").onclick=()=>{occg=0;const g=LT(cur);Object.assign(st.draft,{to:g.from,from:g.to,msg:"",o:3,v:OC[3].l[0],d:0});save();go("write")};
 const mini=(n,o)=>{const[a,b,c]=cols(n);return`<svg viewBox="0 0 150 124" aria-hidden="true">${o?`<path d="M0 46 75 4 150 46Z" fill="${b}"/><path d="M10 14h130v80H10z" fill="#fffdf8"/><path d="M34 32h82M28 44h94M44 56h62" stroke="#b9adb6" stroke-width="3"/>`:""}<path d="M0 ${o?46:24}V120H150V${o?46:24}L96 82H54Z" fill="${a}"/><path d="M0 120 54 82H96L150 120Z" fill="${c}"/>${o?"":`<path d="M0 24H150L97 83Q75 95 53 83Z" fill="${c}"/><path d="M0 24 53 83Q75 95 97 83L150 24" fill="none" stroke="${b}" stroke-width="1.5"/><circle cx="75" cy="86" r="12" fill="#ffd98a"/>`}</svg>`};
-function box(){const t=num(new Date());sky(kind(t));tabs("boxes",[["day","매일 편지"],["got","받은 편지"],["sent","보낸 편지"],["keep","간직한 편지"]],tab);
+function box(){const t=num(new Date());sky(kind(t));tabs("boxes",[["day",_("매일 편지","Daily")],["got",_("받은 편지","Received")],["sent",_("보낸 편지","Sent")],["keep",_("간직한 편지","Kept")]],tab);
  const a=tab==="got"?st.got.map(c=>"L"+c):tab==="sent"?st.sent.map(c=>"S"+c):tab==="keep"?Object.keys(st.keep).map(key).sort((x,y)=>isV(x)-isV(y)||(isV(x)?0:y-x)):[...Array(14)].map((_,i)=>t-i).filter(here);
- $("none").hidden=a.length>0;$("none").textContent={got:"아직 받은 편지가 없어요. 편지 링크를 열면 여기에 모입니다.",sent:"아직 보낸 편지가 없어요. ‘편지 쓰기’에서 첫 편지를 보내 보세요.",keep:"아직 간직한 편지가 없어요. 편지를 열고 ‘간직하기’를 누르면 여기에 모입니다."}[tab]||"";
- $("list").innerHTML=a.filter(n=>!/^[LS]/.test(n)||LT(n)).map(n=>{const g=LT(n),sent=g&&n[0]==="S",o=sent||st.read[n];return`<button data-n="${n}">${mini(n,o)}<b>${g?sent?esc(g.to)+"에게":esc(g.from||"누군가")+"의 편지":o?verse(n)[0]:"새 편지"}</b><span>${sent&&st.sentAt[n.slice(1)]?day(st.sentAt[n.slice(1)])+"에 보냄, "+OC[g.o].n:g?g.d>t?day(g.d)+"에 열려요":verse(n)[0]:day(n)}</span></button>`}).join("")}
+ $("none").hidden=a.length>0;$("none").textContent=(EN?{got:"No letters yet. Letters you open from a link are kept here.",sent:"Nothing sent yet. Tap Write to send your first letter.",keep:"Nothing kept yet. Open a letter and tap Keep to save it here."}:{got:"아직 받은 편지가 없어요. 편지 링크를 열면 여기에 모입니다.",sent:"아직 보낸 편지가 없어요. ‘편지 쓰기’에서 첫 편지를 보내 보세요.",keep:"아직 간직한 편지가 없어요. 편지를 열고 ‘간직하기’를 누르면 여기에 모입니다."})[tab]||"";
+ $("list").innerHTML=a.filter(n=>!/^[LS]/.test(n)||LT(n)).map(n=>{const g=LT(n),sent=g&&n[0]==="S",o=sent||st.read[n];return`<button data-n="${n}">${mini(n,o)}<b>${g?sent?_(esc(g.to)+"에게","To "+esc(g.to)):_(esc(g.from||"누군가")+"의 편지","From "+esc(g.from||"someone")):o?verse(n)[0]:_("새 편지","New letter")}</b><span>${sent&&st.sentAt[n.slice(1)]?_(day(st.sentAt[n.slice(1)])+"에 보냄, ","Sent "+day(st.sentAt[n.slice(1)])+", ")+nm(OC[g.o]):g?g.d>t?_(day(g.d)+"에 열려요","Opens "+day(g.d)):verse(n)[0]:day(n)}</span></button>`}).join("")}
 const tabs=(id,a,v)=>$(id).innerHTML=a.map(([k,n])=>`<button type="button" data-v="${k}" aria-pressed="${k==v}">${n}</button>`).join("");
-function set(){$("time").value=st.time;$("pushText").textContent=clock(st.time)+", 봉투를 열어 보세요";
- $("sceneRow").hidden=new Set(Object.values(PHOTO)).size<2;tabs("scenes",[["daily","날마다 바뀌게"],...K.filter((k,i)=>K.findIndex(q=>PHOTO[q]===PHOTO[k])===i).map(k=>[k,S[k].n])],st.scene);tabs("sizes",[[18,"보통"],[21,"크게"],[24,"아주 크게"]],st.size)}
+function set(){$("time").value=st.time;$("pushText").textContent=clock(st.time)+_(", 봉투를 열어 보세요",", open the envelope");tabs("langs",[["ko","한국어"],["en","English"]],st.lang);
+ $("sceneRow").hidden=new Set(Object.values(PHOTO)).size<2;tabs("scenes",[["daily",_("날마다 바뀌게","Change daily")],...K.filter((k,i)=>K.findIndex(q=>PHOTO[q]===PHOTO[k])===i).map(k=>[k,_(S[k].n,SE[k])])],st.scene);tabs("sizes",[[18,_("보통","Normal")],[21,_("크게","Large")],[24,_("아주 크게","Extra large")]],st.size)}
 function go(v){view=v;document.body.dataset.view=v;if(v!=="today")stop();for(const i of["today","find","write","box","set"])$(i).hidden=i!==v;
  document.querySelectorAll("[data-go]").forEach(b=>b.dataset.go===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));({today,find,write,box,set})[v]();scrollTo(0,0)}
 function find(){sky(kind(num(new Date())));document.documentElement.style.setProperty("--fs",st.size+"px");
  const q=(st.q||"").trim();if($("q").value!==(st.q||""))$("q").value=st.q||"";
- let ids,label,hot=CRISIS.test(q),low=false;
- if(!q){ids=T[topic].l;label=T[topic].n+" 읽는 말씀 "+ids.length+"편";low=topic===0}
- else{const hit=T.map(t=>({t,c:t.w.filter(w=>q.includes(w)).length})).filter(x=>x.c).sort((a,b)=>b.c-a.c),f=q.replace(/\s/g,"");
-  const direct=f.length>1?A.map((v,i)=>i).filter(i=>(A[i][0]+A[i][1]).replace(/\s/g,"").includes(f)):[];
+ let ids,label,hot=CRISIS.test(q)||CRISE.test(q.replace(/’/g,"'")),low=false;const cnt=n=>_("편",n===1?" verse":" verses"),nt=x=>_(x.n,x.ne);
+ if(!q){ids=T[topic].l;label=_(T[topic].n+" 읽는 말씀 ",T[topic].ne+": ")+ids.length+cnt(ids.length);low=topic===0}
+ else{const hit=T.map(t=>({t,c:t.w.filter(w=>q.includes(w)).length+t.we.filter(w=>new RegExp("\\b"+(w.length<4?w+"\\b":w),"i").test(q)).length})).filter(x=>x.c).sort((a,b)=>b.c-a.c),f=q.replace(/\s/g,"");
+  const plain=x=>x.toLowerCase().replace(/[’‘]/g,"'").replace(/\bpsalms\b/g,"psalm"),direct=EN?q.length>2?E.map((v,i)=>i).filter(i=>plain(E[i][0]+" "+E[i][1]).includes(plain(q))):[]:f.length>1?A.map((v,i)=>i).filter(i=>(A[i][0]+A[i][1]).replace(/\s/g,"").includes(f)):[];
   low=hit.some(x=>x.t===T[0]);if(hot)hit.splice(0,hit.length,{t:T[0]});
   ids=[...new Set([...(hot?[]:direct),...hit.flatMap(x=>x.t.l)])];
-  label=ids.length?(!direct.length&&hit.length||hot?hit.slice(0,3).map(x=>x.t.n).join(", ")+" 읽는 말씀 ":"찾은 말씀 ")+ids.length+"편":"딱 맞는 말씀을 찾지 못했어요. 위의 마음 중에서 골라 보시거나 ‘불안’, ‘감사’처럼 짧게 적어 보세요."}
- tabs("groups",GR.map((x,i)=>[i,x[0]]),grp);tabs("topics",GR[grp][1].map(i=>[i,T[i].n]),q?-1:topic);
- $("care").hidden=!(hot||low);$("careText").innerHTML=(hot?"많이 힘드셨겠어요. 지금 스스로를 해칠 것 같다면 혼자 있지 말고 바로 전화해 주세요. ":"힘든 마음이 이어진다면 혼자 견디지 않으셔도 돼요. 가까운 사람이나 상담 전화에 이야기해 주세요. ")+'한국 <a href="tel:109">109</a>, 캐나다와 미국 <a href="tel:988">988</a>.';
+  label=ids.length?(!direct.length&&hit.length||hot?hit.slice(0,3).map(x=>nt(x.t)).join(", ")+_(" 읽는 말씀 ",": "):_("찾은 말씀 ","Found "))+ids.length+cnt(ids.length):EN?"No close match yet. Pick a feeling above, or try one word such as anxious or thankful.":"딱 맞는 말씀을 찾지 못했어요. 위의 마음 중에서 골라 보시거나 ‘불안’, ‘감사’처럼 짧게 적어 보세요."}
+ tabs("groups",GR.map((x,i)=>[i,_(x[0],GRE[i])]),grp);tabs("topics",GR[grp][1].map(i=>[i,nt(T[i])]),q?-1:topic);
+ $("care").hidden=!(hot||low);$("careText").innerHTML=EN?(hot?"I am so sorry it hurts this much. If you might harm yourself, please don't stay alone. Call now: ":"If this heaviness stays, you don't have to carry it alone. Please talk with someone close to you or a helpline: ")+'US and Canada <a href="tel:988">988</a>, UK and Ireland <a href="tel:116123">116 123</a>, Korea <a href="tel:109">109</a>. In other countries, see <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.':(hot?"많이 힘드셨겠어요. 지금 스스로를 해칠 것 같다면 혼자 있지 말고 바로 전화해 주세요. ":"힘든 마음이 이어진다면 혼자 견디지 않으셔도 돼요. 가까운 사람이나 상담 전화에 이야기해 주세요. ")+'한국 <a href="tel:109">109</a>, 캐나다와 미국 <a href="tel:988">988</a>.';
  $("found").textContent=label;
- $("res").innerHTML=ids.map(i=>`<article class="slip"><p>${A[i][1]}</p><cite>${A[i][0]}</cite><button data-a="open" data-i="${i}">편지로 보기</button><button data-a="share" data-i="${i}">편지로 보내기</button></article>`).join("")}
-let sc="";const url=()=>HOME+"#to-"+sc,msg=()=>{const g=unpack(sc);return[g.to+"에게 말씀 편지가 도착했어요."+(g.d>num(new Date())?"\n"+day(g.d)+"에 열 수 있어요.":""),url(),g.from+" 드림"].join("\n\n")};
+ $("res").innerHTML=ids.map(i=>`<article class="slip"><p>${VS(EN)[i][1]}</p><cite>${VS(EN)[i][0]}</cite><button data-a="open" data-i="${i}">${_("편지로 보기","Open as a letter")}</button><button data-a="share" data-i="${i}">${_("편지로 보내기","Send as a letter")}</button></article>`).join("")}
+const dayE=n=>new Date(n*864e5).toLocaleDateString("en-US",{month:"long",day:"numeric",weekday:"long",timeZone:"UTC"});let sc="";const url=()=>(unpack(sc).l?HOME.replace(/[^/]*$/,"")+"en.html":HOME)+"#to-"+sc,msg=()=>{const g=unpack(sc);if(g.l)return["A letter for "+g.to+" has arrived."+(g.d>num(new Date())?"\nIt opens "+dayE(g.d)+".":""),url(),"With love,\n"+g.from].join("\n\n");return[g.to+"에게 말씀 편지가 도착했어요."+(g.d>num(new Date())?"\n"+day(g.d)+"에 열 수 있어요.":""),url(),g.from+" 드림"].join("\n\n")};
 /* 편지를 그림 한 장으로 그립니다. */
 const pic=(x,w,h)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" ${x}</svg>`)});
 const wrap=(c,t,w)=>t.split("\n").flatMap(p=>{const o=[];let l="";for(const k of p.split(" ")){let q=l?l+" "+k:k;if(c.measureText(q).width<=w){l=q;continue}if(l)o.push(l);l="";for(const z of k){if(c.measureText(l+z).width>w){o.push(l);l=""}l+=z}}o.push(l);return o});
-async function card(code,open){const g=unpack(code),[a,b,d]=OC[g.o].e,W=1080,F='"Gowun Batang","Apple SD Gothic Neo","Malgun Gothic",serif',v=A[g.v],all=g.to+g.msg+v.join("")+g.from+"에게드림말씀편지가도착했어요은혜하루한통열수있습니다0123456789";
+async function card(code,open){const g=unpack(code),[a,b,d]=OC[g.o].e,W=1080,F='"Gowun Batang","Apple SD Gothic Neo","Malgun Gothic",serif',v=VS(g.l)[g.v],all="DearWithloveAGraceLetterforhasarrivedOpens ,.:"+g.to+g.msg+v.join("")+g.from+"에게드림말씀편지가도착했어요은혜하루한통열수있습니다0123456789";
  try{await Promise.race([Promise.all([400,700].map(w=>document.fonts.load(w+' 40px "Gowun Batang"',all))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
  const cv=document.createElement("canvas"),c=cv.getContext("2d"),f=(w,z)=>c.font=w+" "+z+"px "+F;cv.width=W;
  let H=1080,env=360,L=[];
  if(open){let y=236;const add=(t,w,z,lh,al,x,col)=>{f(w,z);for(const l of wrap(c,t,680)){L.push([l,w,z,al,x,y,col]);y+=lh}};
-  add(g.to+"에게",700,42,66,"left",200,"#2a2230");y+=4;add(g.msg,400,38,62,"left",200,"#2a2230");y+=36;add(v[1],400,42,74,"center",540,"#2a2230");y+=6;add(v[0],400,32,54,"center",540,"#6a5a66");y+=14;add(g.from+" 드림",700,38,60,"center",540,"#2a2230");
+  add(Dear(g),700,42,66,"left",200,"#2a2230");y+=4;add(g.msg,400,38,62,"left",200,"#2a2230");y+=36;add(v[1],400,42,74,"center",540,"#2a2230");y+=6;add(v[0],400,32,54,"center",540,"#6a5a66");y+=14;add(By(g),700,38,60,"center",540,"#2a2230");
   env=y-190;if(env<430)env=430;H=env+612+130}
  cv.height=H;seed=77;const ph=PHOTO[OC[g.o].k];
  if(ph){const m=new Image();m.src=ph;await m.decode();const z=Math.max(W/m.width,H/m.height),w=m.width*z,h=m.height*z;c.drawImage(m,(W-w)*.5,(H-h)*.82,w,h);const q=c.createLinearGradient(0,0,0,H);q.addColorStop(0,"#0b122655");q.addColorStop(.3,"#0b12261f");q.addColorStop(.6,"#0b122614");q.addColorStop(1,"#0b122680");c.fillStyle=q;c.fillRect(0,0,W,H)}
@@ -914,18 +1345,18 @@ async function card(code,open){const g=unpack(code),[a,b,d]=OC[g.o].e,W=1080,F='
  const say=(t,w,z,al,X,Y,col)=>{f(w,z);c.textAlign=al;c.fillStyle=col;c.fillText(t,X,Y)};
  for(const[t,w,z,al,X,Y,col]of L)say(t,w,z,al,X,Y,col);
  c.shadowColor="#000b";c.shadowBlur=18;
- if(!open){let z=68;f(700,z);while(c.measureText(g.to+"에게").width>940)f(700,--z);say(g.to+"에게",700,z,"center",540,150,"#fff");say("말씀 편지가 도착했어요",400,44,"center",540,228,"#fff");if(g.d>num(new Date()))say(day(g.d)+"에 열 수 있어요",400,36,"center",540,290,"#ffd98a")}
- say("은혜 한 통",700,32,"center",540,H-44,"#fff");
+ if(!open){let z=68;f(700,z);const who=g.l?"For "+g.to:g.to+"에게";while(c.measureText(who).width>940)f(700,--z);say(who,700,z,"center",540,150,"#fff");say(g.l?"A letter has arrived for you":"말씀 편지가 도착했어요",400,44,"center",540,228,"#fff");if(g.d>num(new Date()))say(g.l?"Opens "+dayE(g.d):day(g.d)+"에 열 수 있어요",400,36,"center",540,290,"#ffd98a")}
+ say(g.l?"Grace Letter":"은혜 한 통",700,32,"center",540,H-44,"#fff");
  return new Promise((ok,no)=>cv.toBlob(q=>q?ok(q):no(Error("canvas")),"image/png"))}
 let shot=null,mode=1,turn=0,dl=null;
-async function fill(){const g=unpack(sc),n=++turn;tabs("modes",[[1,"펼친 편지"],[0,HOME?"직접 여는 링크":"닫힌 봉투"]],mode);$("link").hidden=$("mail").hidden=!!mode||!HOME;$("sheet").classList.toggle("bylink",!mode&&!!HOME);
- $("lockinfo").textContent=mode?(g.d>num(new Date())?"펼친 편지는 정한 날 전에도 바로 읽을 수 있어요.":"쓰신 글과 고른 말씀이 모두 이 그림에 담겨 있어요."):!HOME?"닫힌 봉투를 먼저 보내고, 이어서 펼친 편지를 보내 보세요. 봉투에는 글과 말씀이 보이지 않아요.":"링크를 카카오톡에 붙여넣으면, 받는 분이 봉투를 직접 눌러 열어요. 링크를 가진 사람은 누구나 읽을 수 있어요.";
- $("mail").href="mailto:?subject="+encodeURIComponent(g.to+"에게 온 말씀 편지")+"&body="+encodeURIComponent(msg());
- shot=null;$("shot").style.opacity=.3;try{const q=await card(sc,!!mode);if(n!==turn)return;shot=q;if($("shot").src)URL.revokeObjectURL($("shot").src);$("shot").src=URL.createObjectURL(q);$("shot").style.opacity=1}catch(e){if(n===turn)$("said").textContent="그림을 만들지 못했어요. 창을 닫고 다시 눌러 주세요."}}
+async function fill(){const g=unpack(sc),n=++turn;tabs("modes",[[1,_("펼친 편지","Open letter")],[0,HOME?_("직접 여는 링크","Link to open"):_("닫힌 봉투","Sealed envelope")]],mode);$("link").hidden=$("mail").hidden=!!mode||!HOME;$("sheet").classList.toggle("bylink",!mode&&!!HOME);
+ $("lockinfo").textContent=EN?mode?g.d>num(new Date())?"An open letter can be read right away, even before the date you chose.":"Your words and the verse are both in this picture.":!HOME?"Send the sealed envelope first, then the open letter. The envelope does not show your words.":"Paste the link into a message, and they open the envelope themselves. Anyone with the link can read it.":mode?(g.d>num(new Date())?"펼친 편지는 정한 날 전에도 바로 읽을 수 있어요.":"쓰신 글과 고른 말씀이 모두 이 그림에 담겨 있어요."):!HOME?"닫힌 봉투를 먼저 보내고, 이어서 펼친 편지를 보내 보세요. 봉투에는 글과 말씀이 보이지 않아요.":"링크를 카카오톡에 붙여넣으면, 받는 분이 봉투를 직접 눌러 열어요. 링크를 가진 사람은 누구나 읽을 수 있어요.";
+ $("mail").href="mailto:?subject="+encodeURIComponent(g.l?"A letter for "+g.to:g.to+"에게 온 말씀 편지")+"&body="+encodeURIComponent(msg());
+ shot=null;$("shot").style.opacity=.3;try{const q=await card(sc,!!mode);if(n!==turn)return;shot=q;if($("shot").src)URL.revokeObjectURL($("shot").src);$("shot").src=URL.createObjectURL(q);$("shot").style.opacity=1}catch(e){if(n===turn)$("said").textContent=_("그림을 만들지 못했어요. 창을 닫고 다시 눌러 주세요.","The picture could not be made. Please close this and try again.")}}
 function sheet(c){sc=c;$("said").textContent="";mode=HOME?0:1;fill();$("sheet").showModal()}
 const sentNow=()=>{st.sentAt[sc]=num(new Date());st.sent=[sc,...st.sent.filter(c=>c!==sc)].slice(0,200);if(st.draft.msg&&pack({...letter()})===sc)st.draft.msg="";save()};
-async function put(t,m){sentNow();try{await navigator.clipboard.writeText(t);$("said").textContent=m}catch(e){$("said").textContent="자동 복사가 막혀 있어요. 이메일로 보내 주세요."}}
-function arrive(){const c=/^#to-([0-9A-Za-z]+)$/.exec(location.hash)?.[1];if(c&&unpack(c)){cur="L"+c;mine=gift=false;if(!st.got.includes(c)){st.got=[c,...st.got].slice(0,200);save()}if(!st.read[cur])$("post").dataset.fold=cur;go("today");return true}if(/^#to-/.test(location.hash))toast("편지 링크가 잘렸어요. 보낸 분께 그림으로 다시 받아 주세요.");
+async function put(t,m){sentNow();try{await navigator.clipboard.writeText(t);$("said").textContent=m}catch(e){$("said").textContent=_("자동 복사가 막혀 있어요. 이메일로 보내 주세요.","Copying is blocked here. Please send it by email.")}}
+function arrive(){const c=/^#to-([0-9A-Za-z]+)$/.exec(location.hash)?.[1];if(c&&unpack(c)){cur="L"+c;mine=gift=false;if(!st.got.includes(c)){st.got=[c,...st.got].slice(0,200);save()}if(!st.read[cur])$("post").dataset.fold=cur;go("today");return true}if(/^#to-/.test(location.hash))toast(_("편지 링크가 잘렸어요. 보낸 분께 그림으로 다시 받아 주세요.","This letter link was cut off. Please ask for it again."));
  const m=/^#letter-(\d+)$/.exec(location.hash);if(!m||!A[m[1]])return false;cur="v"+m[1];gift=true;$("post").dataset.fold=cur;go("today");return true}
 addEventListener("hashchange",arrive);
 let tt;const toast=m=>{$("toast").textContent=m;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),1800)};
@@ -940,14 +1371,14 @@ $("groups").onclick=e=>{const v=e.target.dataset.v;if(v){grp=+v;topic=GR[grp][1]
 $("topics").onclick=e=>{const v=e.target.dataset.v;if(v){topic=+v;st.q=$("q").value="";save();find()}};
 $("q").oninput=e=>{st.q=e.target.value;save();find()};$("qf").onsubmit=e=>{e.preventDefault();$("q").blur()};
 $("res").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=b.dataset.i;if(b.dataset.a==="share")return compose(+i);cur="v"+i;gift=false;st.read[cur]=1;delete $("post").dataset.fold;save();go("today")};
-$("kakao").onclick=async()=>{if(!shot)return;sentNow();try{await navigator.clipboard.write([new ClipboardItem({"image/png":shot})]);$("said").textContent="그림을 복사했어요. 카카오톡 대화창에 붙여넣기(Ctrl+V) 하세요."}catch(e){$("said").textContent="복사가 막혀 있어요. 위의 그림을 길게 누르거나 오른쪽 클릭해서 저장한 뒤 보내 주세요."}};
+$("kakao").onclick=async()=>{if(!shot)return;sentNow();try{await navigator.clipboard.write([new ClipboardItem({"image/png":shot})]);$("said").textContent=_("그림을 복사했어요. 카카오톡 대화창에 붙여넣기(Ctrl+V) 하세요.","Picture copied. Paste it into your message.")}catch(e){$("said").textContent=_("복사가 막혀 있어요. 위의 그림을 길게 누르거나 오른쪽 클릭해서 저장한 뒤 보내 주세요.","Copying is blocked here. Press and hold the picture, or right-click it, to save it.")}};
 $("modes").onclick=e=>{const v=e.target.dataset.v;if(v){mode=+v;$("said").textContent="";fill()}};
 window.claude?.use?.("downloads").then(d=>{dl=d;$("keepimg").hidden=!d}).catch(()=>{});
-$("keepimg").onclick=async()=>{if(!shot||!dl)return;sentNow();try{await dl.save({filename:mode?"말씀편지.png":"말씀편지 봉투.png",data:shot});$("said").textContent="그림을 저장했어요. 카카오톡에서 사진으로 보내 주세요."}catch(e){$("said").textContent="저장하지 않았어요."}};
-$("link").onclick=()=>put(msg(),"링크를 복사했어요. 카카오톡 대화창에 붙여넣으세요.");
-$("mail").onclick=()=>{sentNow();$("said").textContent="메일 앱이 열리지 않으면 ‘링크 복사’를 써 주세요."};
+$("keepimg").onclick=async()=>{if(!shot||!dl)return;sentNow();try{await dl.save({filename:EN?mode?"Grace Letter.png":"Grace Letter envelope.png":mode?"말씀편지.png":"말씀편지 봉투.png",data:shot});$("said").textContent=_("그림을 저장했어요. 카카오톡에서 사진으로 보내 주세요.","Picture saved. Send it as a photo.")}catch(e){$("said").textContent=_("저장하지 않았어요.","Not saved.")}};
+$("link").onclick=()=>put(msg(),_("링크를 복사했어요. 카카오톡 대화창에 붙여넣으세요.","Link copied. Paste it into your message."));
+$("mail").onclick=()=>{sentNow();$("said").textContent=_("메일 앱이 열리지 않으면 ‘링크 복사’를 써 주세요.","If your mail app does not open, use Copy link.")};
 $("close").onclick=()=>$("sheet").close();$("sheet").onclick=e=>{if(e.target===$("sheet"))$("sheet").close()};
-$("note").oninput=e=>{st.note[cur]=e.target.value;$("saved").textContent=save()?"저장됨":"이 브라우저에는 저장할 수 없어요"};
+$("note").oninput=e=>{st.note[cur]=e.target.value;$("saved").textContent=save()?_("저장됨","Saved"):_("이 브라우저에는 저장할 수 없어요","This browser cannot save it")};
 $("list").onclick=e=>{const b=e.target.closest("[data-n]");if(b){cur=key(b.dataset.n);gift=mine=false;if(cur[0]==="S")st.read[cur]=1;delete $("post").dataset.fold;go("today")}};
 $("boxes").onclick=e=>{const v=e.target.dataset.v;if(v){tab=v;box()}};
 $("time").onchange=e=>{if(e.target.value){st.time=e.target.value;save();set()}};
@@ -955,5 +1386,10 @@ $("scenes").onclick=e=>{const v=e.target.dataset.v;if(v){st.scene=v;save();set()
 $("sizes").onclick=e=>{const v=e.target.dataset.v;if(v){st.size=+v;save();set()}};
 addEventListener("resize",()=>view==="today"&&size());document.fonts?.ready.then(()=>view==="today"&&size());
 let last=num(new Date());setInterval(()=>{const n=num(new Date());if(n!==last){if(cur===last)cur=n;last=n}if(view==="today"&&($("wait").hidden===false||String(cur)!==$("note").dataset.n))today()},15000);
+function lang(l){st.lang=l;EN=l==="en";document.documentElement.lang=l;document.title=_("은혜 한 통","Grace Letter");
+ for(const[n,a,k]of TXT){const v=EN?DOM[k]:k;a==="data"?n.data=v:n.setAttribute(a,v)}$("lang").textContent=_("English","한국어");$("lang").lang=EN?"ko":"en"}
+const swap=l=>{lang(l);save();$("said").textContent="";go(view)};
+$("lang").onclick=()=>swap(EN?"ko":"en");$("langs").onclick=e=>{const v=e.target.dataset.v;if(v)swap(v)};
+lang(st.lang==="en"?"en":"ko");
 if(!arrive())go("today");
 }</script></body></html>
