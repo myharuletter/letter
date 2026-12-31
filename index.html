@@ -1165,10 +1165,54 @@ const ME=["No music","Amazing Grace","Joyful, Joyful, We Adore Thee","Silent Nig
 /* 편지 내용은 서버 없이 링크 안에 담깁니다. 한 글자를 영문·숫자 세 자로 바꿉니다. */
 const AB="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",D0=Date.UTC(2026,0,1)/864e5;
 const en=(n,l)=>{let o="";while(l--){o=AB[n%62]+o;n=n/62|0}return o},de=t=>[...t].reduce((a,c)=>a*62+AB.indexOf(c),0);
-/* 첫 글자: a 한국어 편지, b 영어 편지(글자당 두 자, 드문 글자는 zz+세 자) */
+/* 짧은 링크: 자주 쓰는 말일수록 적은 칸에 적습니다. 서버를 쓰지 않습니다.
+   PK, PE와 아래 계산은 이미 보낸 편지를 읽는 열쇠라서 한 글자도 바꾸면 안 됩니다. */
+const PK="엄마|딸|엄마, 늘 감사해요. 말로는 잘 못 했지만 정말 많이 사랑해요. 건강하세요.\n아빠|아들|아빠, 저를 키워 주셔서 감사합니다. 요즘 많이 힘드시죠? 항상 건강하시길 기도할게요.\n어머니|며느리|어머니, 날씨가 많이 추워졌어요. 감기 조심하시고 식사 잘 챙겨 드세요. 곧 찾아뵐게요.\n할머니|손녀|할머니 보고 싶어요. 오래오래 건강하세요. 사랑해요!\n목사님|성도|목사님, 말씀으로 늘 큰 위로를 받고 있습니다. 진심으로 감사드립니다.\n권사님|집사|권사님을 위해 기도하고 있어요. 하나님께서 함께하실 거예요. 힘내세요!\n친구에게|친구|요즘 어떻게 지내? 문득 네 생각이 나서 편지를 보내. 우리 조만간 만나자.\n언니|동생|언니야, 힘든 일이 많았지? 혼자 너무 애쓰지 마. 내가 언제나 언니 편이야.\n오빠|나|오빠 고마워. 오빠가 있어서 정말 든든해. 앞으로도 잘 부탁해.\n여보|당신의 아내|여보, 오늘도 수고 많았어요. 당신이 있어서 행복해요. 사랑합니다.\n우리 아들|엄마|우리 아들, 너는 하나님이 주신 귀한 선물이야. 어떤 일이 있어도 엄마는 너를 응원해.\n우리 딸|아빠|사랑하는 우리 딸, 태어나 줘서 고마워. 생일 축하해! 건강하게 잘 자라 줘서 고맙다.\n선생님|제자|선생님 덕분에 여기까지 올 수 있었습니다. 감사합니다. 새해 복 많이 받으세요.\n민지|수진|시험 준비하느라 고생 많았어. 결과에 상관없이 너는 충분히 잘했어. 파이팅!\n지은|은혜|괜찮아, 다 잘될 거야. 너무 걱정하지 말고 오늘은 푹 쉬어. 내일은 더 좋은 날이 될 거야.\n준호|성민|마음이 많이 아프지? 무슨 말을 해야 할지 모르겠지만, 네 곁에 있을게. 필요하면 언제든지 연락해.\n이모|조카|이모, 수술 잘 받으시고 빨리 회복하시길 바라요. 매일 기도하고 있어요.\n사랑하는 친구|네 친구가|결혼 진심으로 축하해! 두 사람의 앞날에 하나님의 축복이 가득하길 기도해.\n새 가족|교회 친구들|만나서 반가워요. 함께 예배드릴 수 있어서 기뻐요. 다음 주에 또 만나요.\n고모|온 가족|메리 크리스마스! 따뜻한 성탄절 보내세요. 예수님의 사랑과 평안이 가득하기를 바랍니다.\n영희|지혜|이 말씀을 읽는데 네 생각이 났어. 너에게 위로가 되면 좋겠다. 항상 너를 위해 기도하고 있어.\n사모님|올림|그동안 베풀어 주신 사랑에 감사드려요. 주님 안에서 평안하세요.\n동생|형|미안해. 그때 내가 너무 심하게 말했어. 용서해 줄래? 늘 고맙고 사랑한다.\n팀장님|드림|그동안 정말 감사했습니다. 많이 배웠습니다. 항상 행복하시길 바랍니다.\n혼자가 아니에요. 외롭고 지칠 때 이 편지를 기억해 주세요. 하나님이 당신을 아주 많이 사랑하세요.\n새로운 직장에서도 잘할 거라고 믿어. 처음이라 떨리겠지만 너라면 할 수 있어.\n불안하고 두려울 때마다 하나님께서 너와 함께하신다는 걸 잊지 마. 나도 같이 기도할게.\n오늘 하루도 고생했어요. 좋은 꿈 꾸고 잘 자요. 내일 아침에 또 이야기해요.\n멀리 있어도 마음은 늘 함께 있어. 이번 주말에 전화할게. 밥 잘 챙겨 먹고, 아프지 말고!\n기다리는 시간이 길어서 많이 답답하지? 때가 되면 가장 좋은 길을 열어 주실 거야.\n많이 울어도 괜찮아요. 천천히, 조금씩 나아질 거예요. 제가 곁에 있을게요.\n새해에는 웃는 일이 더 많았으면 좋겠어. 올해도 함께해 줘서 고마워. 내년에도 잘 지내자!",
+PE="Mom|Your daughter|Mom, thank you for everything. I don't say it enough, but I love you so much. Take care of yourself.\nDad|Your son|Dad, thank you for always being there for me. I am praying for your health.\nGrandma|Emily|I miss you! I hope to see you soon. Love you always.\nSarah|Grace|I was reading this verse and thought of you. I hope it brings you some comfort today.\nDavid|John|I know this has been a hard week. You are not alone. I'm here for you, and I'm praying for you.\nPastor|A friend|Thank you for your kind words and your prayers. They mean so much to our family.\nMy dear friend|Anna|Happy birthday! I'm so thankful for you. I hope your day is filled with joy.\nHoney|Me|Thank you for all you do for us. I love you more every day.\nMy son|Mom|I am so proud of you. Whatever happens, I will always love you. You can do this!\nMy daughter|Dad|You are a gift from God. Congratulations! I can't wait to see what comes next.\nMichael|Rachel|Good luck on your exam tomorrow. Get some rest tonight. You have worked so hard.\nAuntie|Hannah|I hope you feel better soon. We are all praying for a quick recovery.\nUncle|The whole family|Merry Christmas and a happy new year! We wish you peace and joy.\nJenny|Kate|I'm sorry for what I said. Please forgive me. You mean the world to me.\nDaniel|Ruth|I'm so sorry for your loss. There are no words, but please know that I am thinking of you.\nWhen you are worried, remember that God is with you. He will give you strength and peace.\nPlease don't worry about tomorrow. Everything is going to be okay. Take it one day at a time.\nThank you for being such a good friend. Let's get together soon. Call me any time you want to talk.\nI know you must be tired. It's okay to rest. I believe in you, and I'm cheering for you.\nWelcome to our church! It was so nice to meet you. See you next Sunday.";
+const Z62="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+function zmodel(l){const O=[0,1,2,3,4,6],M=O.map(()=>new Map()),K=[.4,2,1.2,.8,.6,.4];let h=[],log=[];
+ /* 편지 하나를 읽거나 쓰고 나면 배운 것을 되돌려, 언제나 같은 상태에서 시작한다 */
+ const reset=keep=>{if(!keep)for(const[e,b]of log)e[b]--;log=[];h=[]};
+ /* code(bit|null, node): 한 칸을 예측하고, 실제 값을 배운다 */
+ const step=(io,b,node,ks)=>{let p=.5;const es=[];for(let i=0;i<O.length;i++){const k=ks[i]+node;let e=M[i].get(k);if(!e){e=[0,0];M[i].set(k,e)}es.push(e);const n=e[0]+e[1];p=(e[1]+K[i]*p)/(n+K[i])}
+  let q=Math.floor(p*65536);q=q<48?48:q>65488?65488:q;b=io(b,q);for(const e of es){e[b]++;log.push([e,b])}return b};
+ const sym=(io,v,bits,tag)=>{const ks=O.map(n=>h.slice(-n||h.length).join(",")+"|"+tag);if(!O[0])ks[0]=tag;let c=1;for(let i=bits-1;i>=0;i--)c=c*2+step(io,v>>i&1,":"+c,ks);h.push(tag+(c-(1<<bits)));if(h.length>6)h.shift();return c-(1<<bits)};
+ /* 글자 하나: 한글은 첫소리, 가운뎃소리, 끝소리로 나눈다. 0은 끝 */
+ const char=(io,c)=>{const a=c-44032,ko=a>=0&&a<11172?1:0;let kind=ko;
+  if(!l){const ks=O.map((n,i)=>i?h.slice(-n).join(",")+"|k":"k");kind=step(io,ko,"",ks)}
+  if(!l&&kind){const i=sym(io,Math.floor(a/588),5,"i"),v=sym(io,Math.floor(a%588/28),5,"v"),t=sym(io,a%28,5,"t");return 44032+i*588+v*28+t}
+  const hi=sym(io,c>>7?1:0,1,"x");if(!hi)return sym(io,c&127,7,"c");
+  const u=sym(io,c>>8,8,"y");return u*256+sym(io,c&255,8,"z")};
+ for(const line of(l?PE:PK).split("\n")){reset(1);const w=line.replace(/\|/g,"\n")+"\0";for(let i=0;i<w.length;i++)char(b=>b,w.charCodeAt(i))}
+ reset(1);return{char,reset}}
+const zkept={},zfresh=l=>{const m=zkept[+l]=zkept[+l]||zmodel(l);m.reset();return m.char};
+function zpack(l,nums,text){const char=zfresh(l),out=[];let lo=0,hi=4294967295;
+ const io=(b,q)=>{const mid=lo+Math.floor((hi-lo)/65536)*q+Math.floor((hi-lo)%65536*q/65536);if(b)hi=mid;else lo=mid+1;while(Math.floor(lo/16777216)===Math.floor(hi/16777216)){out.push(Math.floor(lo/16777216));lo=lo%16777216*256;hi=hi%16777216*256+255}return b};
+ const flat=(v,n)=>{for(let i=n-1;i>=0;i--)io(Math.floor(v/2**i)%2,32768)};
+ flat(zsum(nums,text),10);for(const[v,n]of nums)flat(v,n);for(let i=0;i<=text.length;i++)char(io,i<text.length?text.charCodeAt(i):0);
+ /* 남은 범위를 가리키는 가장 짧은 끝 */
+ for(let k=1;k<=4;k++){const u=256**(4-k),x=Math.ceil(lo/u)*u;if(x+0<=hi){for(let i=0;i<k;i++)out.push(Math.floor(x/256**(3-i))%256);break}}
+ while(out.length&&out[out.length-1]===0)out.pop();
+ return zbase([1].concat(out),256,62).map(d=>Z62[d]).join("")}
+/* 큰 수의 진법 바꾸기 */
+function zbase(d,from,to){const out=[];let n=d.slice();while(n.length){let r=0;const q=[];for(const x of n){const c=r*from+x,k=Math.floor(c/to);r=c%to;if(q.length||k)q.push(k)}out.unshift(r);n=q}return out}
+const zsum=(nums,text)=>{let a=7;for(const[v]of nums)a=(a*31+v)%1021;for(let i=0;i<text.length;i++)a=(a*31+text.charCodeAt(i))%1021;return a};
+function zunpack(l,s,sizes,max){const dg=[];for(let i=0;i<s.length;i++){const k=Z62.indexOf(s[i]);if(k<0)return null;dg.push(k)}const by=zbase(dg,62,256);if(by.shift()!==1)return null;
+ const char=zfresh(l);let p=0,lo=0,hi=4294967295,x=0;const next=()=>p<by.length?by[p++]:(p++,0);for(let i=0;i<4;i++)x=x*256+next();
+ const io=(_,q)=>{const mid=lo+Math.floor((hi-lo)/65536)*q+Math.floor((hi-lo)%65536*q/65536),b=x<=mid?1:0;if(b)hi=mid;else lo=mid+1;while(Math.floor(lo/16777216)===Math.floor(hi/16777216)){lo=lo%16777216*256;hi=hi%16777216*256+255;x=x%16777216*256+next()}return b};
+ const flat=n=>{let v=0;for(let i=0;i<n;i++)v=v*2+io(0,32768);return v};
+ const sum=flat(10),nums=[];for(const f of sizes)nums.push(typeof f==="function"?f(flat,nums):flat(f));
+ let t="";for(;;){const c=char(io,0);if(!c)break;t+=String.fromCharCode(c);if(t.length>max||p>by.length+8)return null}
+ return{sum,nums,text:t}}
+/* 첫 글자: c 한국어 편지, d 영어 편지(짧은 링크). 예전 링크는 a 한국어, b 영어(글자당 두 자, 드문 글자는 zz+세 자) */
 const NL=g=>g?20:12,ML=g=>g?300:150;
-const pack=g=>{const t=g.to+"\n"+g.from+"\n"+g.msg;return(g.l?"b":"a")+AB[g.o]+AB[g.m]+en(g.v,2)+en(g.d?g.d-D0:0,3)+[...Array(t.length)].map((_,i)=>{const c=t.charCodeAt(i);return!g.l?en(c,3):c<3843?en(c,2):"zz"+en(c,3)}).join("")};
-const memo={};function unpack(c){if(memo[c])return memo[c];const l=c[0]==="b";if(l?!/^b[0-9A-Za-z]{7,1800}$/.test(c):!/^a[0-9A-Za-z]{7,900}$/.test(c)||(c.length-8)%3)return null;
+const ZN=[7,6,12,1,(f,n)=>n[3]?f(14):0];
+const pack=g=>{const t=g.to+"\n"+g.from+"\n"+g.msg,d=g.d?g.d-D0:0;if(d>=0&&d<16384)try{const c=(g.l?"d":"c")+zpack(g.l,[[g.o,7],[g.m,6],[g.v,12],[d?1:0,1],d?[d,14]:[0,0]],t),u=unpack(c);if(u&&u.to+"\n"+u.from+"\n"+u.msg===t)return c}catch(e){}return packOld(g)};
+const packOld=g=>{const t=g.to+"\n"+g.from+"\n"+g.msg;return(g.l?"b":"a")+AB[g.o]+AB[g.m]+en(g.v,2)+en(g.d?g.d-D0:0,3)+[...Array(t.length)].map((_,i)=>{const c=t.charCodeAt(i);return!g.l?en(c,3):c<3843?en(c,2):"zz"+en(c,3)}).join("")};
+const memo={};function unpack(c){if(memo[c])return memo[c];
+ if(/^[cd][0-9A-Za-z]{4,1500}$/.test(c)){const l=c[0]==="d",u=zunpack(l,c.slice(1),ZN,ML(l)+60);if(!u||u.sum!==zsum(u.nums.map(x=>[x]),u.text))return null;const[o,m,v,,d]=u.nums,t=u.text.split("\n");if(!OC[o]||m>=MU.length||!A[v]||t.length<3)return null;
+  return memo[c]={l,o,m,v,d:d?d+D0:0,to:t[0].slice(0,NL(l)),from:t[1].slice(0,NL(l)),msg:t.slice(2).join("\n").slice(0,ML(l))}}
+ const l=c[0]==="b";if(l?!/^b[0-9A-Za-z]{7,1800}$/.test(c):!/^a[0-9A-Za-z]{7,900}$/.test(c)||(c.length-8)%3)return null;
  const o=de(c[1]),m=de(c[2]),v=de(c.slice(3,5)),d=de(c.slice(5,8)),q=c.slice(8).match(l?/zz.{3}|.{2}|./g:/.{3}/g)||[];if(!OC[o]||m>=MU.length||!A[v]||q.some(x=>x.length<2))return null;
  const t=String.fromCharCode(...q.map(x=>de(x.length===5?x.slice(2):x))).split("\n");if(t.length<3)return null;
  return memo[c]={l,o,m,v,d:d?d+D0:0,to:t[0].slice(0,NL(l)),from:t[1].slice(0,NL(l)),msg:t.slice(2).join("\n").slice(0,ML(l))}}
@@ -1183,7 +1227,7 @@ const SE={"winter":"Hanok in first snow","sea":"Lighthouse village","field":"Chu
 const K=Object.keys(S);
 let st={read:{},keep:{},note:{},early:{},got:[],sent:[],sentAt:{},draft:{o:0,m:1,to:"",from:"",msg:"",v:-1,d:0},tune:1,time:"07:00",scene:"daily",size:18};
 try{const old=localStorage.getItem("one-letter");Object.assign(st,JSON.parse(old||"{}"));
- if(!st.lang)st.lang=old?"ko":/^#to-a|^#letter-/.test(location.hash)?"ko":/^#to-b/.test(location.hash)?"en":/^ko/i.test(navigator.language||"ko")?"ko":"en"}catch(e){}
+ if(!st.lang)st.lang=old?"ko":/^#to-[ac]|^#letter-/.test(location.hash)?"ko":/^#to-[bd]/.test(location.hash)?"en":/^ko/i.test(navigator.language||"ko")?"ko":"en"}catch(e){}
 const save=()=>{try{localStorage.setItem("one-letter",JSON.stringify(st));return true}catch(e){return false}};
 const num=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5, B=Date.UTC(2026,11,29)/864e5;
 const mod=(a,n)=>((a%n)+n)%n, isV=n=>typeof n==="string",vi=n=>LT(n)?LT(n).v:isV(n)?+n.slice(1):(n<B?mod(n-B,V.length):DAY[(n-B)%DAY.length]),verse=n=>VS(LT(n)?LT(n).l:EN)[vi(n)],kind=n=>LT(n)?OC[LT(n).o].k:st.scene==="daily"?K[mod(isV(n)?vi(n):n-B,K.length)]:st.scene;
